@@ -249,11 +249,7 @@
   .scene{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden}
   .stage{position:absolute;top:0;height:100%;width:100%;left:50%;transform:translateX(calc(-1 * var(--fx,50%)));background:center/100% 100% no-repeat}
   .screen{position:absolute;overflow:hidden;background:#000;cursor:pointer;border-radius:var(--r,4%/6%)}
-  .screen video{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.05) contrast(1.04);transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .2s}
-  .tv-js .screen:not(.on) video{transform:scaleY(.004);opacity:0}
-  .screen::after{content:"";position:absolute;inset:0;pointer-events:none;
-    background:repeating-linear-gradient(0deg,rgba(0,0,0,.13) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.45) 100%);
-    box-shadow:inset 0 0 40px rgba(0,0,0,.55)}
+  .screen video{width:100%;height:100%;object-fit:cover;display:block}
   .screen .play{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transition:opacity .3s;z-index:2}
   .screen .play span{background:rgba(246,241,230,.92);color:var(--teal-deep);font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;font-weight:600;padding:.7rem 1.2rem;border-radius:99px}
   .screen:hover .play,.screen:focus-visible .play{opacity:1}
@@ -291,17 +287,23 @@
   @media (max-width:760px){
     .tv-sec{display:flex;flex-direction:column}
     .tv-copy{position:static;transform:none!important;width:auto!important;padding:1.8rem 1.25rem 2.6rem;text-align:left!important;color:#5b1322!important;background:var(--paper)}
-    .tv-spot .scene{aspect-ratio:4/3}
-    .tv-spot .stage{width:133.33%}
-    #duet{--fx:63%}
-    #road{--fx:63%}
-    #camp-wrap .scene{aspect-ratio:4/3}
-    #camp-wrap .stage{width:133.33%}
+    #duet{aspect-ratio:.92}
+    #duet .stage{width:193%}
+    #duet{--fx:63.6%}
+    #road{aspect-ratio:.72}
+    #road .stage{width:247%}
+    #road{--fx:62.9%}
+    #camp-wrap .scene{display:none}
+    #camp-wrap .camp-list{display:grid;gap:1.6rem;padding:0 1.25rem 2.4rem;background:var(--paper)}
     .cap{display:none}
     .tv-between{grid-template-columns:1fr}
     .tv-btn{background:#5b1322;color:var(--paper)}
   }
-  @media (prefers-reduced-motion:reduce){.screen video{transition:none}}
+  .camp-list{display:none}
+  .camp-list figure{margin:0;cursor:pointer}
+  .camp-list video{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:6px;background:#000}
+  .camp-list figcaption{font-family:var(--serif);color:#5b1322;font-size:1.15rem;margin-top:.5rem}
+  .camp-list figcaption b{font-weight:400;font-style:italic;opacity:.7;margin-right:.4rem}
 
   /* ---------- Responsive ---------- */
   @media (max-width: 960px){
@@ -344,7 +346,6 @@
 </style>
 </head>
 <body>
-<script>document.documentElement.classList.add('tv-js')</script>
 
 <!-- MENU: transparent, over the image. No bar, no background, no border. -->
 <header class="site" id="siteHeader">
@@ -392,13 +393,13 @@
   <!-- WORK: each film plays inside its own television. One screen = The Spot, several = The Campaign -->
   <section class="tv-sec tv-spot" id="duet-wrap" data-theme="dark">
     <div class="scene" id="duet"><div class="stage">
-      <div class="screen" tabindex="0" role="button" aria-label="Play Claude Duet" data-film="duet_v5" data-title="Claude Duet"><video src="media/duet_v5.mp4" poster="media/duet_v5.jpg" muted loop playsinline preload="metadata"></video><div class="play"><span>Play film</span></div></div>
+      <div class="screen" tabindex="0" role="button" aria-label="Play Claude Duet" data-film="duet_yes" data-title="Claude Duet"><video src="media/duet_yes.mp4" poster="media/duet_yes.jpg" muted loop playsinline preload="metadata"></video><div class="play"><span>Play film</span></div></div>
     </div></div>
     <div class="tv-copy">
       <p class="caps tv-label">The Spot · one film</p>
       <h2>Claude Duet</h2>
-      <p class="tv-line">A retro assistant that says yes.</p>
-      <button class="tv-btn" type="button" data-film="duet_v5" data-title="Claude Duet"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
+      <p class="tv-line">The office that learned to say yes.</p>
+      <button class="tv-btn" type="button" data-film="duet_yes" data-title="Claude Duet"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
     </div>
   </section>
 
@@ -420,6 +421,11 @@
       <p class="caps tv-label">The Campaign · Aether Labs</p>
       <h2>The campaign of ideas</h2>
       <p class="tv-line">Three films, one world.</p>
+    </div>
+    <div class="camp-list">
+      <figure data-film="conquien" data-title="Who do you talk to about your ideas?"><video src="media/conquien.mp4" poster="media/conquien.jpg" muted loop playsinline autoplay preload="metadata"></video><figcaption><b>01</b>Who do you talk to about your ideas?</figcaption></figure>
+      <figure data-film="maquina_v4" data-title="The idea machine"><video src="media/maquina_v4.mp4" poster="media/maquina_v4.jpg" muted loop playsinline autoplay preload="metadata"></video><figcaption><b>02</b>The idea machine</figcaption></figure>
+      <figure data-film="cartoon50" data-title="Saturnino draws the method"><video src="media/cartoon50.mp4" poster="media/cartoon50.jpg" muted loop playsinline autoplay preload="metadata"></video><figcaption><b>03</b>Saturnino draws the method</figcaption></figure>
     </div>
   </section>
 
