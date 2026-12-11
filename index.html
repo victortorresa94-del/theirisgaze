@@ -285,25 +285,37 @@
   #tvDlg .tv-bar{display:flex;justify-content:space-between;align-items:center;color:var(--paper);padding:0 0 .8rem;font-family:var(--serif);font-size:1.5rem}
   #tvDlg button{background:none;border:1px solid rgba(246,241,230,.5);color:var(--paper);border-radius:99px;min-height:2.75rem;padding:0 1.2rem;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;cursor:pointer}
   @media (max-width:760px){
-    .tv-sec{display:flex;flex-direction:column}
-    .tv-copy{position:static;transform:none!important;width:auto!important;padding:1.8rem 1.25rem 2.6rem;text-align:left!important;color:#5b1322!important;background:var(--paper)}
-    #duet{aspect-ratio:.92}
-    #duet .stage{width:193%}
-    #duet{--fx:63.6%}
-    #road{aspect-ratio:.72}
-    #road .stage{width:247%}
-    #road{--fx:62.9%}
-    #camp-wrap .scene{display:none}
-    #camp-wrap .camp-list{display:grid;gap:1.6rem;padding:0 1.25rem 2.4rem;background:var(--paper)}
-    .cap{display:none}
+    .tv-sec{display:flex;flex-direction:column;padding:6rem 1.25rem 3.2rem;overflow:hidden;isolation:isolate}
+    .tv-sec::before{content:"";position:absolute;inset:-40px;z-index:-1;background:center/cover no-repeat;filter:blur(14px) saturate(1.1)}
+    .tv-sec::after{content:"";position:absolute;inset:0;z-index:-1}
+    #duet-wrap::before{background-image:url(img/bg_duet.jpg)}
+    #road-wrap::before{background-image:url(img/bg_road.jpg)}
+    #camp-wrap::before{background-image:url(img/bg_camp.jpg)}
+    .tv-spot::after{background:linear-gradient(180deg,rgba(60,22,18,.55),rgba(60,22,18,.25) 45%,rgba(60,22,18,.55))}
+    #camp-wrap::after{background:rgba(246,241,230,.35)}
+    .tv-spot .tv-copy,.tv-spot .tvm figcaption{color:var(--paper)!important}
+    .tv-spot .tv-copy h2,.tv-spot .tvm figcaption{text-shadow:0 2px 18px rgba(40,12,10,.45)!important}
+    .tv-sec .scene{display:none}
+    .tv-copy{position:static;transform:none!important;width:auto!important;padding:0 0 1.8rem;text-align:left!important;color:#5b1322;background:none}
+    .tv-copy h2{text-shadow:none!important;font-size:2.7rem}
+    .tv-copy .tv-line{margin:0}
+    .tv-copy .tv-btn{display:none}
+    .tv-sec .tv-mob{display:grid;gap:2.4rem}
     .tv-between{grid-template-columns:1fr}
-    .tv-btn{background:#5b1322;color:var(--paper)}
+    header.site.on-light.xx{background:rgba(246,241,230,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
   }
-  .camp-list{display:none}
-  .camp-list figure{margin:0;cursor:pointer}
-  .camp-list video{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:6px;background:#000}
-  .camp-list figcaption{font-family:var(--serif);color:#5b1322;font-size:1.15rem;margin-top:.5rem}
-  .camp-list figcaption b{font-weight:400;font-style:italic;opacity:.7;margin-right:.4rem}
+
+  .tv-mob{display:none}
+  .tvm{margin:0;cursor:pointer}
+  .tvm-frame{position:relative;aspect-ratio:1.479;background:center/100% 100% no-repeat;border-radius:14px;overflow:hidden;box-shadow:0 24px 40px -22px rgba(30,10,8,.7)}
+  .tvm.wood .tvm-frame{background-image:url(img/tv_wood.jpg)}
+  .tvm.cream .tvm-frame{background-image:url(img/tv_cream.jpg);aspect-ratio:1.468}
+  .tvm-frame video{position:absolute;object-fit:cover;display:block;background:#000}
+  .tvm.wood .tvm-frame video{left:6.4%;top:7.75%;width:74.07%;height:80.28%;border-radius:8%/11%}
+  .tvm.cream .tvm-frame video{left:8.98%;top:11.86%;width:68.78%;height:71.86%;border-radius:3%/4%}
+  .tvm figcaption{margin-top:1.1rem;font-family:var(--serif);color:#5b1322;font-size:1.2rem;line-height:1.25}
+  .tvm figcaption b{font-weight:400;font-style:italic;opacity:.65;margin-right:.45rem}
+  .tvm figcaption .pl{font-size:.8em;margin-right:.5rem}
 
   /* ---------- Responsive ---------- */
   @media (max-width: 960px){
@@ -401,6 +413,12 @@
       <p class="tv-line">The office that learned to say yes.</p>
       <button class="tv-btn" type="button" data-film="duet_yes" data-title="Claude Duet"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
     </div>
+    <div class="tv-mob">
+      <figure class="tvm wood" data-film="duet_yes" data-title="Claude Duet">
+        <div class="tvm-frame"><video src="media/duet_yes.mp4" poster="media/duet_yes.jpg" muted loop playsinline autoplay preload="metadata"></video></div>
+        <figcaption><span class="pl">▶</span>Play film</figcaption>
+      </figure>
+    </div>
   </section>
 
   <div class="tv-between" data-theme="light">
@@ -422,10 +440,19 @@
       <h2>The campaign of ideas</h2>
       <p class="tv-line">Three films, one world.</p>
     </div>
-    <div class="camp-list">
-      <figure data-film="conquien" data-title="Who do you talk to about your ideas?"><video src="media/conquien.mp4" poster="media/conquien.jpg" muted loop playsinline autoplay preload="metadata"></video><figcaption><b>01</b>Who do you talk to about your ideas?</figcaption></figure>
-      <figure data-film="maquina_v4" data-title="The idea machine"><video src="media/maquina_v4.mp4" poster="media/maquina_v4.jpg" muted loop playsinline autoplay preload="metadata"></video><figcaption><b>02</b>The idea machine</figcaption></figure>
-      <figure data-film="cartoon50" data-title="Saturnino draws the method"><video src="media/cartoon50.mp4" poster="media/cartoon50.jpg" muted loop playsinline autoplay preload="metadata"></video><figcaption><b>03</b>Saturnino draws the method</figcaption></figure>
+    <div class="tv-mob">
+      <figure class="tvm cream" data-film="conquien" data-title="Who do you talk to about your ideas?">
+        <div class="tvm-frame"><video src="media/conquien.mp4" poster="media/conquien.jpg" muted loop playsinline autoplay preload="metadata"></video></div>
+        <figcaption><b>01</b>Who do you talk to about your ideas?</figcaption>
+      </figure>
+      <figure class="tvm wood" data-film="maquina_v4" data-title="The idea machine">
+        <div class="tvm-frame"><video src="media/maquina_v4.mp4" poster="media/maquina_v4.jpg" muted loop playsinline autoplay preload="metadata"></video></div>
+        <figcaption><b>02</b>The idea machine</figcaption>
+      </figure>
+      <figure class="tvm cream" data-film="cartoon50" data-title="Saturnino draws the method">
+        <div class="tvm-frame"><video src="media/cartoon50.mp4" poster="media/cartoon50.jpg" muted loop playsinline autoplay preload="metadata"></video></div>
+        <figcaption><b>03</b>Saturnino draws the method</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -443,6 +470,12 @@
       <h2>The Roadster, 1977</h2>
       <p class="tv-line">A car that didn't exist yet, sold on 70s television.</p>
       <button class="tv-btn" type="button" data-film="tesla_tele" data-title="The Roadster, 1977"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
+    </div>
+    <div class="tv-mob">
+      <figure class="tvm cream" data-film="tesla_tele" data-title="The Roadster, 1977">
+        <div class="tvm-frame"><video src="media/tesla_tele.mp4" poster="media/tesla_tele.jpg" muted loop playsinline autoplay preload="metadata"></video></div>
+        <figcaption><span class="pl">▶</span>Play film</figcaption>
+      </figure>
     </div>
   </section>
 
