@@ -461,6 +461,13 @@
     .fx-stack .tv-sec .mscene{transform-origin:50% 50%;overflow:hidden;box-shadow:0 -24px 50px -20px rgba(40,10,8,.45)}
   }
   /*/FXCSS*/
+  /*DESKFXCSS*/
+  @media (min-width:761px) and (prefers-reduced-motion: no-preference){
+    html.fx-desk .tv-sec{position:sticky!important;top:0;transform-origin:50% 40%;will-change:transform,filter;box-shadow:0 -30px 60px -24px rgba(40,10,8,.45)}
+    html.fx-desk .tv-between{position:relative;z-index:2}
+    html.fx-desk .tv-sec .tv-copy > *{will-change:transform,opacity}
+  }
+  /*/DESKFXCSS*/
   /*CRTCSS*/
   /* curved glass: the picture swells a touch and the glass catches light, no noise or scanlines */
   .screen video,.mscreen video{transform:scale(1.035)}
@@ -1400,6 +1407,41 @@
   window.addEventListener('resize',function(){ W=window.innerWidth; if(!open) set(W,false); });
   window.addEventListener('keydown',function(e){ if(open&&e.key==='Escape') hide(); });
   window.__swipeShow=show;
+})();
+</script>
+<script>/*DESKFXJS*/
+(function(){
+  if(!window.matchMedia('(min-width:761px) and (prefers-reduced-motion: no-preference)').matches) return;
+  var secs=[].slice.call(document.querySelectorAll('.tv-sec')); if(!secs.length) return;
+  document.documentElement.classList.add('fx-desk');
+  var vh=window.innerHeight;
+  function cl(x){return x<0?0:x>1?1:x}
+  function frame(){
+    for(var i=0;i<secs.length;i++){
+      var s=secs[i], top=s.getBoundingClientRect().top;
+      var n=s.nextElementSibling; while(n && !n.offsetHeight) n=n.nextElementSibling;
+      var nt=n?n.getBoundingClientRect().top:vh;
+      var p=cl(1-nt/vh), q=cl(1-top/vh);
+      // covered by what comes next: shrink, darken, round the corners
+      s.style.transform=p>0?'scale('+(1-0.08*p).toFixed(4)+')':'';
+      s.style.filter=p>0?'brightness('+(1-0.55*p).toFixed(3)+')':'';
+      var r=Math.round(32*p); s.style.borderRadius=r?r+'px':''; s.style.overflow=r?'hidden':'';
+      // the copy rises in, line by line, as the banner arrives
+      var kids=s.querySelectorAll('.tv-copy > *');
+      for(var k=0;k<kids.length;k++){
+        var e=cl((q-0.25-k*0.07)/0.45), ease=1-Math.pow(1-e,3);
+        kids[k].style.transform=ease<1?'translateY('+Math.round(36*(1-ease))+'px)':'';
+        kids[k].style.opacity=ease<1?ease.toFixed(3):'';
+      }
+      // a banner fully covered pauses its film; it plays again when uncovered
+      var v=s.querySelector('.screen video');
+      if(v){ if(p>0.995 && !v.paused){ v.pause(); s._fxp=true; } else if(p<0.995 && s._fxp){ s._fxp=false; var pr=v.play(); if(pr&&pr.catch)pr.catch(function(){}); } }
+    }
+  }
+  var t=false;
+  window.addEventListener('scroll',function(){ if(!t){ t=true; requestAnimationFrame(function(){ t=false; frame(); }); } },{passive:true});
+  window.addEventListener('resize',function(){ vh=window.innerHeight; frame(); });
+  frame();
 })();
 </script>
 </body>
