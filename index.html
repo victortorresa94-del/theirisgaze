@@ -396,7 +396,7 @@
   header.site.menu-open .wordmark .wm-white{opacity:1}
   header.site.menu-open .wordmark .wm-black{opacity:0}
   .brand .mark{display:none}.brand .wordmark{display:block}
-  @media (max-width:760px){.brand .wordmark{height:50px;width:126px}.mtop{top:calc(92px + env(safe-area-inset-top,0px))}}
+  @media (max-width:760px){.brand .wordmark{height:50px;width:126px}.mtop{top:calc(84px + env(safe-area-inset-top,0px))}}
   #ideas2-wrap .tv-copy h2{max-width:4.6em}
   /*/LOGOCSS*/
   /*SNDCSS*/
@@ -456,13 +456,6 @@
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
   }
-  /*FXCSS*/
-  @media (max-width:760px) and (prefers-reduced-motion: no-preference){
-    html.fx-stack{scroll-snap-type:none!important}
-    .fx-stack .tv-sec{position:sticky!important;top:0;overflow:visible!important;background:transparent!important}
-    .fx-stack .tv-sec .mscene{will-change:transform,filter;transform-origin:50% 50%;overflow:hidden;box-shadow:0 -24px 50px -20px rgba(40,10,8,.45)}
-  }
-  /*/FXCSS*/
   /*CRTCSS*/
   /* curved glass: the picture swells a touch and the glass catches light, no noise or scanlines */
   .screen video,.mscreen video{transform:scale(1.035)}
@@ -473,6 +466,25 @@
     box-shadow:inset 0 0 28px 6px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.08)}
   .screen .play{z-index:3}
   /*/CRTCSS*/
+  /*FXCSS*/
+  @media (max-width:760px) and (prefers-reduced-motion: no-preference){
+    html.fx-stack{scroll-snap-type:none!important}
+    .fx-stack .tv-sec{position:sticky!important;top:0;overflow:visible!important;background:transparent!important}
+    .fx-stack .tv-sec .mscene{transform-origin:50% 50%;overflow:hidden;box-shadow:0 -24px 50px -20px rgba(40,10,8,.45)}
+  }
+  /*/FXCSS*/
+  /*CARDLOGOCSS*/
+  @media (max-width:760px){
+    /* phones: the logo and menu travel inside each banner instead of a fixed bar */
+    html.card-logo header.site{position:absolute}
+    html.card-logo header.site.menu-open{position:fixed}
+    .mscene .mlogo{position:absolute;z-index:4;left:calc(1.25rem - 2px);top:calc(1.1rem + env(safe-area-inset-top,0px));display:block;width:126px;height:50px}
+    .mscene .mlogo img{width:100%;height:100%;object-fit:contain;display:block}
+    .mscene .mmenu{position:absolute;z-index:4;right:1rem;top:calc(1.1rem + env(safe-area-inset-top,0px));width:44px;height:44px;display:grid;place-items:center;background:none;border:0;padding:0;color:#5b1322;cursor:pointer}
+    .mscene .mmenu.on-dark{color:#fff}
+    .mscene .mmenu svg{width:26px;height:26px}
+  }
+  /*/CARDLOGOCSS*/
 </style>
 </head>
 <body>
@@ -1278,10 +1290,14 @@
       var r=top>1?Math.round(28*(1-q)):Math.round(28*p);
       m.style.borderRadius=r?r+'px':'';
       // a banner fully covered by the next one stops, mutes and rewinds; it plays again when uncovered
-      var v=s.querySelector('.mscreen video');
-      if(v){
-        if(p>0.98){ if(!v.paused||v.currentTime>0){ var b=s.querySelector('.snd.on'); if(b) b.click(); v.pause(); try{v.currentTime=0}catch(_){} s._fxpaused=true; } }
-        else if(s._fxpaused && top<vh){ s._fxpaused=false; var pr=v.play(); if(pr&&pr.catch)pr.catch(function(){}); }
+      // fully covered: hide it (frees its layer) and unload its film (frees the decoder); restore when uncovered
+      var covered=p>0.995, v=s.querySelector('.mscreen video');
+      if(covered && !s._fxoff){
+        s._fxoff=true; s.style.visibility='hidden'; m.style.willChange='auto';
+        if(v){ var b=s.querySelector('.snd.on'); if(b) b.click(); v.pause(); if(v.getAttribute('src')){ v.dataset.src=v.getAttribute('src'); v.removeAttribute('src'); v.load(); } }
+      } else if(!covered && s._fxoff){
+        s._fxoff=false; s.style.visibility=''; m.style.willChange='';
+        if(v && v.dataset.src){ v.setAttribute('src',v.dataset.src); delete v.dataset.src; v.load(); var pr=v.play(); if(pr&&pr.catch)pr.catch(function(){}); }
       }
     }
     if(lead!==cur && meta){ cur=lead; var c=lead>=0?secs[lead].getAttribute('data-top'):null; if(c){ meta.setAttribute('content',c); document.documentElement.style.backgroundColor=c; } }
@@ -1290,6 +1306,22 @@
   window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; requestAnimationFrame(function(){ ticking=false; frame(); }); } },{passive:true});
   window.addEventListener('resize',function(){ vh=window.innerHeight; frame(); });
   frame();
+})();
+</script>
+<script>/*CARDLOGO*/
+(function(){
+  if(!window.matchMedia('(max-width:760px)').matches) return;
+  var tg=document.getElementById('menuToggle');
+  var HB='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>';
+  document.documentElement.classList.add('card-logo');
+  document.querySelectorAll('.tv-sec .mscene').forEach(function(m){
+    var dark=m.classList.contains('ink-dark');
+    var a=document.createElement('a'); a.className='mlogo'; a.href='#top'; a.setAttribute('aria-label','The Iris Gaze — home');
+    a.innerHTML='<img src="img/logo/theirisgaze-logotipo'+(dark?'':'-crema')+'.png" alt="">';
+    var b=document.createElement('button'); b.type='button'; b.className='mmenu'+(dark?'':' on-dark'); b.setAttribute('aria-label','Open menu'); b.innerHTML=HB;
+    b.addEventListener('click',function(e){ e.stopPropagation(); if(tg) tg.click(); });
+    m.appendChild(a); m.appendChild(b);
+  });
 })();
 </script>
 </body>
