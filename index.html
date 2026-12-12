@@ -12,7 +12,7 @@
 <meta name="description" content="The Iris Gaze is a boutique creative studio for brands. We make ideas visible: spots, campaigns and brand films — one impossible object in an otherwise believable world. An Aether Labs Company." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Bowlby+One&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet" />
 <style>
   :root{
     --teal:#15303c;
@@ -142,16 +142,24 @@
       linear-gradient(180deg, rgba(9,24,32,.32), rgba(9,24,32,0) 24%);
   }
   .hero .b-copy{text-align:center;padding-bottom:clamp(3rem,9vh,5.5rem)}
-  .hero .pres{margin:0 0 .9rem;color:var(--paper);font-size:.66rem;letter-spacing:.5em;padding-left:.5em}
   .hero h1{
     font-family:var(--serif);font-weight:400;text-transform:none;letter-spacing:0;
     line-height:.82;max-width:none;margin:0 auto;color:var(--paper);font-size:1rem;
     text-shadow:0 2px 24px rgba(20,4,8,.35);
   }
   .hero h1 .l1{display:block;font-size:clamp(2.5rem,6.2vw,5.6rem);text-transform:uppercase;letter-spacing:.045em}
+  /* «visible»: 70s film-title lettering (dream 3, chosen 12-dec): heavy italic,
+     cream stripe through the letters, burgundy 3D extrusion. Live text, two layers. */
   .hero h1 .l2{
-    display:block;font-style:italic;color:var(--pink);
-    font-size:clamp(5.6rem,15vw,13.5rem);letter-spacing:-.02em;margin-top:-.04em;
+    position:relative;display:table;margin:.16em auto 0;transform:skewX(-11deg);
+    font-family:'Bowlby One',var(--sans);font-style:normal;font-weight:400;
+    font-size:clamp(4.6rem,10.5vw,9.6rem);line-height:1.02;letter-spacing:-.01em;color:#e8838c;
+  }
+  .hero h1 .l2 .sh{position:absolute;left:0;top:0;color:#701b2b;text-shadow:0.01em 0.01em 0 #701b2b,0.02em 0.02em 0 #6c1a29,0.03em 0.03em 0 #681928,0.04em 0.04em 0 #641726,0.05em 0.05em 0 #601624,0.06em 0.06em 0 #5c1523,0.07em 0.07em 0 #581421,0.08em 0.08em 0 #541320,0.09em 0.09em 0 #50121e,0.10em 0.10em 0 #4c111d,0.11em 0.11em 0 #48101b,0.12em 0.12em 0 #440f1a}
+  .hero h1 .l2 .fg{
+    position:relative;
+    background:linear-gradient(180deg,#ea8890 0 50%,#f3e6cf 50% 59%,#e27a84 59% 100%);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
   }
   .hero .bill{
     display:flex;align-items:center;justify-content:center;gap:.9rem;margin:1.3rem auto 0;
@@ -444,7 +452,7 @@
     .banner .b-copy{padding-bottom:2.2rem}
     .banner h2{font-size:clamp(2.1rem,10.5vw,3rem)}
     .hero h1 .l1{font-size:clamp(2.1rem,10.4vw,2.9rem)}
-    .hero h1 .l2{font-size:clamp(5rem,27vw,7.4rem)}
+    .hero h1 .l2{font-size:clamp(3.4rem,18.5vw,5.2rem)}
     .hero .bill{font-size:.6rem;letter-spacing:.2em;gap:.6rem;white-space:nowrap}
     .hero .bill::before,.hero .bill::after{width:1.3rem}
     .banner .b-line{font-size:1rem}
@@ -524,8 +532,7 @@
       </video>
     </div>
     <div class="b-copy">
-      <p class="pres caps">The Iris Gaze presents</p>
-      <h1><span class="l1">We make ideas</span> <span class="l2">visible</span></h1>
+      <h1><span class="l1">We make ideas</span> <span class="l2"><span class="sh" aria-hidden="true">visible</span><span class="fg">visible</span></span></h1>
       <p class="bill caps">Spots · Campaigns · Brand films</p>
       <div class="b-cta">
         <a class="btn" href="#duet-wrap">See the work <svg viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 5h16M12 1l4 4-4 4"/></svg></a>
