@@ -464,6 +464,13 @@
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
   }
+  /*FXCSS*/
+  @media (max-width:760px) and (prefers-reduced-motion: no-preference){
+    html.fx-stack{scroll-snap-type:none!important}
+    .fx-stack .tv-sec{position:sticky!important;top:0;overflow:visible!important;background:transparent!important}
+    .fx-stack .tv-sec .mscene{transform-origin:50% 50%;overflow:hidden;box-shadow:0 -24px 50px -20px rgba(40,10,8,.45)}
+  }
+  /*/FXCSS*/
   /*CRTCSS*/
   /* curved glass: the picture swells a touch and the glass catches light, no noise or scanlines */
   .screen video,.mscreen video{transform:scale(1.035)}
@@ -486,13 +493,6 @@
     .mscene .mmenu svg{width:26px;height:26px}
   }
   /*/CARDLOGOCSS*/
-  /*FXCSS*/
-  @media (max-width:760px) and (prefers-reduced-motion: no-preference){
-    html.fx-stack{scroll-snap-type:none!important}
-    .fx-stack .tv-sec{position:sticky!important;top:0;overflow:visible!important;background:transparent!important}
-    .fx-stack .tv-sec .mscene{transform-origin:50% 50%;overflow:hidden;box-shadow:0 -24px 50px -20px rgba(40,10,8,.45)}
-  }
-  /*/FXCSS*/
 </style>
 </head>
 <body>
@@ -502,8 +502,8 @@
   <div class="bar">
     <a class="brand" href="#top" aria-label="The Iris Gaze — home">
       <span class="mark" aria-hidden="true">
-        <img class="mark-white" src="img/logo/theirisgaze-isotipo-crema.svg" alt="" alt="" />
-        <img class="mark-black" src="img/logo/theirisgaze-isotipo.svg" alt="" alt="" />
+        <img class="mark-white" src="img/logo/theirisgaze-isotipo-crema.svg" alt="" />
+        <img class="mark-black" src="img/logo/theirisgaze-isotipo.svg" alt="" />
       </span>
       <span class="wordmark" aria-hidden="true"><img class="wm-white" src="img/logo/theirisgaze-logotipo-crema.png" alt=""><img class="wm-black" src="img/logo/theirisgaze-logotipo.png" alt=""></span><span class="brand-name">The Iris Gaze</span>
     </a>
@@ -653,6 +653,23 @@
     </div>
       <div class="mtop"><p class="caps">The campaign of ideas · 03</p><h2>Saturnino draws the method</h2></div>
       <button class="mbtn" type="button" data-film="cartoon50" data-title="Saturnino draws the method"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
+    </div><!--/mscene-->
+  </section>
+  <section class="tv-sec gen tv-spot flip" id="aipartner-wrap" data-theme="dark" style="--bgi:url(img/bg_duet_f.jpg)" data-top="#964d47">
+    <div class="scene"><div class="stage">
+      <div class="screen fit-cover" style="left:14.40%;top:15.00%;width:44.00%;height:57.00%;--r:5%/8%;-webkit-mask:url(img/mk/d_duet_0_f.png) center/100% 100% no-repeat;mask:url(img/mk/d_duet_0_f.png) center/100% 100% no-repeat" tabindex="0" role="button" aria-label="Play AI Partner" data-film="aipartner" data-title="AI Partner"><video src="films/aipartner.mp4" poster="media/aipartner.jpg" muted loop playsinline preload="none"></video><div class="play"><span>Play</span></div></div>
+    </div></div>
+    <div class="tv-copy">
+      <p class="caps tv-label">The Spot · Aether Labs</p>
+      <h2>AI Partner</h2>
+      <p class="tv-line">Someone in charge of your AI, every single day.</p>
+      <button class="tv-btn" type="button" data-film="aipartner" data-title="AI Partner"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
+    </div>
+    <div class="mscene ink-light" style="--mbg:url(img/m_duet_f.jpg)"><div class="mstage">
+      <div class="mscreen fit-cover" style="left:21.78%;top:29.95%;width:68.36%;height:30.32%;border-radius:7%/9%;-webkit-mask:url(img/mk/m_duet_0_f.png) center/100% 100% no-repeat;mask:url(img/mk/m_duet_0_f.png) center/100% 100% no-repeat" role="button" tabindex="0" aria-label="Play AI Partner" data-film="aipartner" data-title="AI Partner"><video src="films/aipartner.mp4" poster="media/aipartner.jpg" muted loop playsinline preload="none"></video></div>
+    </div>
+      <div class="mtop"><p class="caps">The Spot · Aether Labs</p><h2>AI Partner</h2></div>
+      <button class="mbtn" type="button" data-film="aipartner" data-title="AI Partner"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
     </div><!--/mscene-->
   </section>
   <section class="tv-sec gen lite" id="auraopus-wrap" data-theme="light" style="--bgi:url(img/bg_egg.jpg)" data-top="#a1645c">
@@ -881,8 +898,6 @@
       <button class="mbtn" type="button" data-film="artiv_sabana" data-title="The savannah"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play the campaign</button>
     </div><!--/mscene-->
   </section>
-  
-  
   <!--/GEN-->
 
   <dialog id="tvDlg" aria-label="Film">
@@ -1243,6 +1258,46 @@
   }
 })();
 </script>
+<script>/*FXJS*/
+(function(){
+  var mq=window.matchMedia('(max-width:760px)');
+  if(!mq.matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.documentElement.classList.add('fx-stack');
+  var secs=[].slice.call(document.querySelectorAll('.tv-sec'));
+  if(!secs.length) return;
+  var meta=document.querySelector('meta[name="theme-color"]'), cur=-1, vh=window.innerHeight;
+  function cl(x){return x<0?0:x>1?1:x}
+  function frame(){
+    var lead=-1;
+    for(var i=0;i<secs.length;i++){
+      var s=secs[i], m=s.querySelector('.mscene'); if(!m) continue;
+      var top=s.getBoundingClientRect().top;
+      var n=secs[i+1], nt=n?n.getBoundingClientRect().top:vh;
+      var p=cl(1-nt/vh), q=cl(1-top/vh);
+      if(top<=vh*0.5) lead=i;
+      m.style.transform=p>0?'scale('+(1-0.09*p).toFixed(4)+')':'';
+      m.style.filter=p>0?'brightness('+(1-0.5*p).toFixed(3)+')':'';
+      var r=top>1?Math.round(28*(1-q)):Math.round(28*p);
+      m.style.borderRadius=r?r+'px':'';
+      // a banner fully covered by the next one stops, mutes and rewinds; it plays again when uncovered
+      // fully covered: hide it (frees its layer) and unload its film (frees the decoder); restore when uncovered
+      var covered=p>0.995, v=s.querySelector('.mscreen video');
+      if(covered && !s._fxoff){
+        s._fxoff=true; s.style.visibility='hidden'; s.classList.remove('near');
+        if(v){ var b=s.querySelector('.snd.on'); if(b) b.click(); v.pause(); if(v.getAttribute('src')){ v.dataset.src=v.getAttribute('src'); v.removeAttribute('src'); v.load(); } }
+      } else if(!covered && s._fxoff){
+        s._fxoff=false; s.style.visibility=''; s.classList.add('near');
+        if(v && v.dataset.src){ v.setAttribute('src',v.dataset.src); delete v.dataset.src; v.load(); var pr=v.play(); if(pr&&pr.catch)pr.catch(function(){}); }
+      }
+    }
+    if(lead!==cur && meta){ cur=lead; var c=lead>=0?secs[lead].getAttribute('data-top'):null; if(c){ meta.setAttribute('content',c); document.documentElement.style.backgroundColor=c; } }
+  }
+  var ticking=false;
+  window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; requestAnimationFrame(function(){ ticking=false; frame(); }); } },{passive:true});
+  window.addEventListener('resize',function(){ vh=window.innerHeight; frame(); });
+  frame();
+})();
+</script>
 <script>/*CARDLOGO*/
 (function(){
   if(!window.matchMedia('(max-width:760px)').matches) return;
@@ -1284,46 +1339,6 @@
   // the hero film only runs while the hero is on screen
   var hv=document.querySelector('.banner.hero video');
   if(hv){ new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var p=hv.play(); if(p&&p.catch)p.catch(function(){}); } else hv.pause(); }); },{threshold:0}).observe(hv); }
-})();
-</script>
-<script>/*FXJS*/
-(function(){
-  var mq=window.matchMedia('(max-width:760px)');
-  if(!mq.matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  document.documentElement.classList.add('fx-stack');
-  var secs=[].slice.call(document.querySelectorAll('.tv-sec'));
-  if(!secs.length) return;
-  var meta=document.querySelector('meta[name="theme-color"]'), cur=-1, vh=window.innerHeight;
-  function cl(x){return x<0?0:x>1?1:x}
-  function frame(){
-    var lead=-1;
-    for(var i=0;i<secs.length;i++){
-      var s=secs[i], m=s.querySelector('.mscene'); if(!m) continue;
-      var top=s.getBoundingClientRect().top;
-      var n=secs[i+1], nt=n?n.getBoundingClientRect().top:vh;
-      var p=cl(1-nt/vh), q=cl(1-top/vh);
-      if(top<=vh*0.5) lead=i;
-      m.style.transform=p>0?'scale('+(1-0.09*p).toFixed(4)+')':'';
-      m.style.filter=p>0?'brightness('+(1-0.5*p).toFixed(3)+')':'';
-      var r=top>1?Math.round(28*(1-q)):Math.round(28*p);
-      m.style.borderRadius=r?r+'px':'';
-      // a banner fully covered by the next one stops, mutes and rewinds; it plays again when uncovered
-      // fully covered: hide it (frees its layer) and unload its film (frees the decoder); restore when uncovered
-      var covered=p>0.995, v=s.querySelector('.mscreen video');
-      if(covered && !s._fxoff){
-        s._fxoff=true; s.style.visibility='hidden'; s.classList.remove('near');
-        if(v){ var b=s.querySelector('.snd.on'); if(b) b.click(); v.pause(); if(v.getAttribute('src')){ v.dataset.src=v.getAttribute('src'); v.removeAttribute('src'); v.load(); } }
-      } else if(!covered && s._fxoff){
-        s._fxoff=false; s.style.visibility=''; s.classList.add('near');
-        if(v && v.dataset.src){ v.setAttribute('src',v.dataset.src); delete v.dataset.src; v.load(); var pr=v.play(); if(pr&&pr.catch)pr.catch(function(){}); }
-      }
-    }
-    if(lead!==cur && meta){ cur=lead; var c=lead>=0?secs[lead].getAttribute('data-top'):null; if(c){ meta.setAttribute('content',c); document.documentElement.style.backgroundColor=c; } }
-  }
-  var ticking=false;
-  window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; requestAnimationFrame(function(){ ticking=false; frame(); }); } },{passive:true});
-  window.addEventListener('resize',function(){ vh=window.innerHeight; frame(); });
-  frame();
 })();
 </script>
 </body>
