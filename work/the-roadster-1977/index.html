@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#f6f1e6" />
-<title>The Roadster, 1977 — Spec spot | The Iris Gaze</title>
+<meta name="theme-color" content="#ba956d" />
+<title>The Roadster, 1977 — Spec ad · Tesla (unofficial) | The Iris Gaze</title>
 <meta name="description" content="A car that didn&#x27;t exist yet, sold on 70s television. A teleshopping spot from 1977 for a car that only arrived decades later. Film grain, a presenter in a wide-lapel suit and one impossible object in a believable world: the way we like our ideas." />
 <link rel="canonical" href="https://theirisgaze.com/work/the-roadster-1977/" />
 <link rel="icon" href="/img/logo/theirisgaze-favicon.svg" type="image/svg+xml" />
@@ -21,47 +21,98 @@
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet" />
-<style>
-:root{--ink:#1d2a2e;--paper:#f6f1e6;--rose:#cf7261;--maroon:#5c1a22;--line:rgba(29,42,46,.16);
+<style>:root{--ink:#1d2a2e;--paper:#f6f1e6;--rose:#cf7261;--maroon:#5c1a22;--line:rgba(92,26,34,.18);
 --serif:"Instrument Serif","Times New Roman",Georgia,serif;--sans:"Archivo","Helvetica Neue",Arial,sans-serif}
-*{box-sizing:border-box}html,body{margin:0}body{background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans)}
-a{color:inherit}
-header{display:flex;align-items:center;justify-content:space-between;padding:calc(18px + env(safe-area-inset-top,0px)) 5vw 18px}
-header img{height:46px;width:auto}
-header nav a{font-size:12px;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;margin-left:22px}
-main{max-width:1180px;margin:0 auto;padding:2vh 5vw 8vh}
-.kick{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--rose);margin:0 0 .6em}
-h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,7vw,96px);line-height:.98;margin:0 0 .25em;letter-spacing:-.01em}
-.line{font-family:var(--serif);font-style:italic;font-size:clamp(20px,2.4vw,28px);margin:0 0 1.4em;opacity:.85}
-.film{margin:0 0 1.2em}
-.film video{display:block;width:100%;max-height:82vh;background:#000;border-radius:18px;object-fit:contain}
-.film.v video{max-width:520px;margin:0 auto}
-.film figcaption{font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-top:.6em;opacity:.7;text-align:center}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:4vw}
-dl{display:grid;grid-template-columns:auto 1fr;gap:.35em 1.6em;margin:2em 0;font-size:14px;border-top:1px solid var(--line);padding-top:1.4em}
-dt{letter-spacing:.18em;text-transform:uppercase;font-size:11px;opacity:.6;padding-top:.25em}dd{margin:0}
-.desc{font-size:18px;max-width:46em}
-.cta{display:inline-flex;align-items:center;gap:.6em;background:var(--maroon);color:var(--paper);text-decoration:none;padding:15px 26px;border-radius:999px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;margin-top:1.6em}
-.more{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);margin-top:6vh;padding-top:2em;font-family:var(--serif);font-size:22px}
-.more a{text-decoration:none}.more span{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.6}
-footer{text-align:center;font-size:12px;letter-spacing:.18em;text-transform:uppercase;opacity:.6;padding:4vh 0 calc(4vh + env(safe-area-inset-bottom,0px))}
-@media(max-width:760px){.two{grid-template-columns:1fr}.more{flex-direction:column}header img{height:38px}header nav a{margin-left:14px}}
+*{box-sizing:border-box}html,body{margin:0}html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:16px/1.65 var(--sans)}
+a{color:inherit}img{max-width:100%;display:block}
+.hero{background:var(--wall);position:relative}
+.hero .bar{position:absolute;z-index:3;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:calc(16px + env(safe-area-inset-top,0px)) 6vw 0;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--maroon)}
+.hero .bar img{height:44px;width:auto}
+.hero .tvw{position:relative;overflow:hidden;aspect-ratio:4/5;width:min(100%,calc(74vh * .8),620px);margin:0 auto}
+.hero .tv{position:absolute;background-size:100% 100%}
+.hero .scr{position:absolute;overflow:hidden}
+.hero .scr video{width:100%;height:100%;object-fit:cover;transform:scale(1.035)}
+.hero .scr::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(120% 90% at 28% 14%,rgba(255,255,255,.2),rgba(255,255,255,0) 42%),radial-gradient(140% 120% at 50% 50%,rgba(0,0,0,0) 52%,rgba(0,0,0,.5) 100%)}
+main{max-width:860px;margin:0 auto;padding:0 6vw}
+.head{padding:44px 0 26px;border-bottom:1px solid var(--line)}
+.kick{font-size:11.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--rose);margin:0 0 .7em}
+h1{font-family:var(--serif);font-weight:400;color:var(--maroon);font-size:clamp(46px,8vw,92px);line-height:.95;margin:0 0 .2em;letter-spacing:-.01em}
+.line{font-family:var(--serif);font-style:italic;font-size:clamp(20px,2.6vw,27px);margin:0 0 1.1em;color:var(--maroon);opacity:.85}
+.pill{display:inline-flex;align-items:center;gap:.6em;background:var(--maroon);color:var(--paper);text-decoration:none;padding:14px 24px;border-radius:999px;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;transition:transform .08s}
+.pill:active{transform:scale(.96)}
+.meta{font-size:12px;letter-spacing:.18em;text-transform:uppercase;opacity:.65;margin:1.6em 0 0}
+.film{margin:34px 0 10px}
+.film video{width:100%;display:block;border-radius:16px;background:#000;max-height:84vh}
+.film.v video{max-width:460px;margin:0 auto}
+.blk{border-top:1px solid var(--line);padding:30px 0 34px;display:grid;grid-template-columns:200px 1fr;gap:10px 28px}
+.blk:first-of-type{border-top:0}
+.blk h2{font-family:var(--serif);font-weight:400;color:var(--maroon);font-size:27px;line-height:1.1;margin:0}
+.blk h2 span{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.2em;color:var(--rose);margin-bottom:.5em}
+.blk p{margin:0 0 .9em}
+.idea{display:grid;grid-template-columns:1fr;gap:18px}
+.cap::first-letter{float:left;font-family:var(--serif);color:var(--maroon);font-size:4.4em;line-height:.8;padding:.06em .1em 0 0}
+blockquote{margin:6px 0 0;font-family:var(--serif);font-style:italic;color:var(--maroon);font-size:clamp(26px,3.4vw,36px);line-height:1.12;position:relative;padding-left:.6em;border-left:2px solid var(--rose)}
+.strip{margin:6px -6vw 0;padding:0 0 30px;border-top:1px solid var(--line)}
+.reel{display:flex;gap:6px;overflow-x:auto;background:#171211;padding:16px 10px;scroll-snap-type:x mandatory;
+background-image:radial-gradient(circle at 6px 6px,#f6f1e6 2.4px,transparent 2.8px),radial-gradient(circle at 6px 6px,#f6f1e6 2.4px,transparent 2.8px);
+background-size:16px 100%,16px 100%;background-position:0 -1px,0 calc(100% + 2px);background-repeat:repeat-x}
+.reel img{height:132px;width:auto;border-radius:3px;scroll-snap-align:start;flex:none}
+.reel img.mark{outline:3px solid #d1382c;outline-offset:-3px;border-radius:50%/40%}
+.strip figcaption{font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.55;text-align:center;margin-top:10px}
+.steps{list-style:none;margin:0;padding:0 0 0 22px;border-left:2px solid var(--rose)}
+.steps li{display:grid;grid-template-columns:132px 1fr;gap:16px;align-items:center;margin:0 0 18px;position:relative}
+.steps li::before{content:"";position:absolute;left:-29px;top:50%;width:12px;height:12px;border-radius:50%;background:var(--rose);transform:translateY(-50%)}
+.steps img{border-radius:8px;aspect-ratio:4/3;object-fit:cover;width:132px}
+.steps h3,.fixes h3{font-family:var(--serif);font-weight:400;color:var(--maroon);font-size:21px;margin:0 0 .15em}
+.steps p,.fixes p{margin:0;font-size:15px}
+.fixes{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.fixes li{padding-left:16px;border-left:2px solid var(--line)}
+.nums{display:flex;gap:40px}.nums b{display:block;font-family:var(--serif);font-weight:400;color:var(--maroon);font-size:54px;line-height:1}.nums span{font-size:13px;opacity:.7}
+.faq{display:block}.faq h2{margin-bottom:12px}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:14px 30px 14px 0;position:relative;font-size:15.5px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:8px;font-size:24px;color:var(--rose);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 16px;font-size:15px;opacity:.85}
+dl{display:grid;grid-template-columns:auto 1fr;gap:0;margin:0}
+dt,dd{padding:9px 0;border-bottom:1px solid var(--line);margin:0}dt{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--rose);padding-right:24px;padding-top:12px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cards a{text-decoration:none;display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:center}
+.cards img{border-radius:8px;aspect-ratio:4/3;object-fit:cover;width:110px}
+.cards b{display:block;font-family:var(--serif);font-weight:400;color:var(--maroon);font-size:19px;line-height:1.1}.cards i{font-style:normal;font-size:12px;opacity:.6}
+.end{background:var(--wall);text-align:center;padding:56px 6vw calc(30px + env(safe-area-inset-bottom,0px));margin-top:30px}
+.end p{font-family:var(--serif);font-style:italic;color:var(--maroon);font-size:clamp(28px,4vw,40px);margin:0 0 18px}
+.end small{display:block;margin-top:34px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--maroon);opacity:.6}
+@media(max-width:760px){
+  .blk{grid-template-columns:1fr}
+  .steps li{grid-template-columns:96px 1fr}.steps img{width:96px}
+  .cards{grid-template-columns:1fr}
+  .hero .bar img{height:36px}
+  .reel img{height:96px}
+}
+@media(min-width:761px){.idea{grid-template-columns:1.2fr 1fr;align-items:start}}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CreativeWork", "@id": "https://theirisgaze.com/work/the-roadster-1977/#work", "name": "The Roadster, 1977", "genre": "Spec spot", "url": "https://theirisgaze.com/work/the-roadster-1977/", "description": "A teleshopping spot from 1977 for a car that only arrived decades later. Film grain, a presenter in a wide-lapel suit and one impossible object in a believable world: the way we like our ideas.", "image": "https://theirisgaze.com/img/og/the-roadster-1977.jpg", "dateCreated": "2026-12-12", "creator": {"@type": "Organization", "name": "The Iris Gaze", "url": "https://theirisgaze.com", "parentOrganization": {"@type": "Organization", "name": "Aether Labs"}}, "video": [{"@type": "VideoObject", "name": "The Roadster, 1977", "description": "A teleshopping spot from 1977 for a car that only arrived decades later. Film grain, a presenter in a wide-lapel suit and one impossible object in a believable world: the way we like our ideas.", "thumbnailUrl": ["https://theirisgaze.com/img/og/the-roadster-1977.jpg", "https://theirisgaze.com/media/tesla_tele.jpg"], "uploadDate": "2026-12-12", "duration": "PT54S", "contentUrl": "https://theirisgaze.com/films/tesla_tele.mp4", "embedUrl": "https://theirisgaze.com/work/the-roadster-1977/", "width": 960, "height": 720, "inLanguage": "es", "creator": {"@type": "Organization", "name": "The Iris Gaze", "url": "https://theirisgaze.com"}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "The Iris Gaze", "item": "https://theirisgaze.com/"}, {"@type": "ListItem", "position": 2, "name": "Work", "item": "https://theirisgaze.com/#work"}, {"@type": "ListItem", "position": 3, "name": "The Roadster, 1977", "item": "https://theirisgaze.com/work/the-roadster-1977/"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CreativeWork", "@id": "https://theirisgaze.com/work/the-roadster-1977/#work", "name": "The Roadster, 1977", "genre": "Spec spot", "url": "https://theirisgaze.com/work/the-roadster-1977/", "description": "A teleshopping spot from 1977 for a car that only arrived decades later. Film grain, a presenter in a wide-lapel suit and one impossible object in a believable world: the way we like our ideas.", "image": "https://theirisgaze.com/img/og/the-roadster-1977.jpg", "dateCreated": "2026-12-12", "keywords": "AI commercial, AI video production, Spec spot, Seedance 2.5, ElevenLabs, Lyria, ffmpeg telecine", "creator": {"@type": "Organization", "name": "The Iris Gaze", "url": "https://theirisgaze.com", "parentOrganization": {"@type": "Organization", "name": "Aether Labs"}}, "video": [{"@type": "VideoObject", "name": "The Roadster, 1977", "description": "A teleshopping spot from 1977 for a car that only arrived decades later. Film grain, a presenter in a wide-lapel suit and one impossible object in a believable world: the way we like our ideas.", "thumbnailUrl": ["https://theirisgaze.com/img/og/the-roadster-1977.jpg", "https://theirisgaze.com/media/tesla_tele.jpg"], "uploadDate": "2026-12-12", "duration": "PT54S", "contentUrl": "https://theirisgaze.com/films/tesla_tele.mp4", "embedUrl": "https://theirisgaze.com/work/the-roadster-1977/", "width": 960, "height": 720, "creator": {"@type": "Organization", "name": "The Iris Gaze", "url": "https://theirisgaze.com"}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "The Iris Gaze", "item": "https://theirisgaze.com/"}, {"@type": "ListItem", "position": 2, "name": "Work", "item": "https://theirisgaze.com/#work"}, {"@type": "ListItem", "position": 3, "name": "The Roadster, 1977", "item": "https://theirisgaze.com/work/the-roadster-1977/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this an official Tesla commercial?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is an unofficial spec ad made by The Iris Gaze to show what a period-style spot for the Roadster could look like. It is not affiliated with or endorsed by Tesla."}}, {"@type": "Question", "name": "How was it made?", "acceptedAnswer": {"@type": "Answer", "text": "With AI video models driven by real photos of the car, then edited, voiced, scored and finished by hand to look like 1977 broadcast film."}}, {"@type": "Question", "name": "Can you make a spot like this for my brand?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Tell us what has to change and we find the one impossible image that says it. Write to us from the contact page."}}]}]}</script>
 </head>
-<body>
-<header><a href="/" aria-label="The Iris Gaze, home"><img src="/img/logo/theirisgaze-logotipo.png" alt="The Iris Gaze" /></a>
-<nav><a href="/#road-wrap">Back to work</a><a href="/#contacto">Contact</a></nav></header>
+<body style="--wall:#ba956d">
+<header class="hero">
+  <div class="bar"><a href="/" aria-label="The Iris Gaze, home"><img src="/img/logo/theirisgaze-logotipo.png" alt="The Iris Gaze" /></a><span>Work 02 / 20</span></div>
+  <div class="tvw"><div class="tv" style="width:135.18%;aspect-ratio:1080/1920;left:-10.35%;top:-35.08%;background-image:url(/img/m_road.jpg)"><div class="scr" style="left:15.79%;top:35.71%;width:57.70%;height:25.41%;border-radius:6%/7%;-webkit-mask:url(/img/mk/m_road_0.png) center/100% 100% no-repeat;mask:url(/img/mk/m_road_0.png) center/100% 100% no-repeat"><video src="/films/tesla_tele.mp4" poster="/media/tesla_tele.jpg" muted loop playsinline autoplay preload="metadata"></video></div></div></div>
+</header>
 <main>
-<p class="kick">Spec spot</p>
+<div class="head">
+<p class="kick">Spec ad · Tesla (unofficial)</p>
 <h1>The Roadster, 1977</h1>
 <p class="line">A car that didn&#x27;t exist yet, sold on 70s television.</p>
-<figure class="film"><video src="/films/tesla_tele.mp4" poster="/media/tesla_tele.jpg" controls playsinline preload="metadata" width="960" height="720"></video></figure>
-<p class="desc">A teleshopping spot from 1977 for a car that only arrived decades later. Film grain, a presenter in a wide-lapel suit and one impossible object in a believable world: the way we like our ideas.</p>
-<dl><dt>Client</dt><dd>Spec work</dd><dt>Format</dt><dd>Spec spot</dd><dt>Studio</dt><dd>The Iris Gaze, an Aether Labs company</dd></dl>
-<a class="cta" href="/#contacto">Make an idea visible</a>
-<nav class="more"><a href="/work/claude-duet/"><span>Previous</span>Claude Duet</a><a href="/work/aether-1977/" style="text-align:right"><span>Next</span>Aether, 1977</a></nav>
+<a class="pill" href="#film">Watch the film · 0:54</a>
+<p class="meta">54 s · 4:3 · TV spot · 2026</p>
+</div>
+<figure class="film" id="film"><video src="/films/tesla_tele.mp4" poster="/media/tesla_tele.jpg" controls playsinline preload="metadata" width="960" height="720"></video></figure>
+<section class="blk "><h2><span>01</span>The idea</h2><div class="bd"><div class="idea"><div class="txt"><p class="cap">The newest Tesla Roadster, sold the way a car was sold in 1977: a teleshopping studio, a presenter in a wide-lapel suit, a live audience and a jingle.</p><p>The joke works because nobody winks. The spot is played completely straight, so the impossible object sits inside a believable world.</p></div><blockquote>Sell tomorrow&#x27;s car with yesterday&#x27;s television.</blockquote></div></div></section><section class="blk "><h2><span>02</span>The challenge</h2><div class="bd"><p>Make a real car that exists today look like it was filmed in a 1977 studio, without it ever looking generated or modern. The car itself had to stay exact: not a Cybertruck, not a DeLorean.</p></div></section><figure class="strip"><div class="reel"><img src="/img/work/the-roadster-1977/f1.jpg" alt="Frame 1 of The Roadster, 1977" loading="lazy" width="560" height="420" /><img src="/img/work/the-roadster-1977/f2.jpg" alt="Frame 2 of The Roadster, 1977" loading="lazy" width="560" height="420" class="mark" /><img src="/img/work/the-roadster-1977/f3.jpg" alt="Frame 3 of The Roadster, 1977" loading="lazy" width="560" height="420" /><img src="/img/work/the-roadster-1977/f4.jpg" alt="Frame 4 of The Roadster, 1977" loading="lazy" width="560" height="420" /><img src="/img/work/the-roadster-1977/f5.jpg" alt="Frame 5 of The Roadster, 1977" loading="lazy" width="560" height="420" /></div><figcaption>Frames from the film</figcaption></figure><section class="blk "><h2><span>03</span>The process</h2><div class="bd"><ol class="steps"><li><img src="/img/work/the-roadster-1977/f6.jpg" alt="" loading="lazy" /><div><h3>The reference</h3><p>1970s teleshopping and period ads: 4:3, film grain, studio light and the rhythm of “But wait, there’s more”.</p></div></li><li><img src="/img/work/the-roadster-1977/f7.jpg" alt="" loading="lazy" /><div><h3>The car, frame-exact</h3><p>Every shot starts from a real photo of the Roadster, from the same angle. No AI-generated images of the car.</p></div></li><li><img src="/img/work/the-roadster-1977/f8.jpg" alt="" loading="lazy" /><div><h3>Shot by shot</h3><p>Seedance 2.5 reference-to-video: the hook in a traffic jam, the studio, the benefits, a testimonial and the end card.</p></div></li><li><img src="/img/work/the-roadster-1977/f9.jpg" alt="" loading="lazy" /><div><h3>Telecine &amp; sound</h3><p>An announcer voice with ElevenLabs, a jingle with Lyria, and a telecine pass with a projector frame so it all feels shot on film.</p></div></li></ol></div></section><section class="blk "><h2><span>04</span>What went wrong</h2><div class="bd"><ul class="fixes"><li><h3>The first version looked digital</h3><p>A cleaner, sharper 1955 version was thrown away: it looked generated. The look moved to 1977 film with grain and a 4:3 frame.</p></li><li><h3>The car came out wrong</h3><p>Some stills showed the car upside down or reshaped. The fix: one real reference per shot, same angle, and a prompt that names what it is not.</p></li></ul></div></section><section class="blk faq"><h2>Questions</h2><details><summary>Is this an official Tesla commercial?</summary><p>No. It is an unofficial spec ad made by The Iris Gaze to show what a period-style spot for the Roadster could look like. It is not affiliated with or endorsed by Tesla.</p></details><details><summary>How was it made?</summary><p>With AI video models driven by real photos of the car, then edited, voiced, scored and finished by hand to look like 1977 broadcast film.</p></details><details><summary>Can you make a spot like this for my brand?</summary><p>Yes. Tell us what has to change and we find the one impossible image that says it. Write to us from the contact page.</p></details></section><section class="blk facts"><h2>Facts</h2><dl><dt>Client</dt><dd>Tesla (unofficial spec)</dd><dt>Format</dt><dd>TV spot</dd><dt>Length</dt><dd>54 s</dd><dt>Made with</dt><dd>Seedance 2.5, ElevenLabs, Lyria, ffmpeg telecine</dd><dt>Studio</dt><dd>The Iris Gaze, an Aether Labs company</dd></dl></section><section class="blk more"><h2>More like this</h2><div class="cards"><a href="/work/aether-1977/"><img src="/img/og/aether-1977.jpg" alt="" loading="lazy" /><span><b>Aether, 1977</b><i>Brand film</i></span></a><a href="/work/who-do-you-talk-to-about-your-ideas/"><img src="/img/og/who-do-you-talk-to-about-your-ideas.jpg" alt="" loading="lazy" /><span><b>Who do you talk to about your ideas?</b><i>Campaign of ideas · 01</i></span></a></div></section>
 </main>
-<footer>The Iris Gaze · We make ideas visible</footer>
+<footer class="end"><p>Got an idea nobody can see yet?</p><a class="pill" href="/#contacto">Make an idea visible</a><small>The Iris Gaze · We make ideas visible</small></footer>
+<script>document.querySelector('.head .pill').addEventListener('click',function(ev){ev.preventDefault();var v=document.querySelector('#film video');document.getElementById('film').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){var p=v.play();if(p&&p.catch)p.catch(function(){});},450);});</script>
 </body>
 </html>
