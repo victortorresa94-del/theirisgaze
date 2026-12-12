@@ -4,6 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
+<meta name="theme-color" content="#f6f1e6" />
 <link rel="icon" href="data:," />
 <title>The Iris Gaze — We make ideas visible</title>
 <meta name="description" content="The Iris Gaze is a boutique creative studio for brands. We make ideas visible: spots, campaigns and brand films — one impossible object in an otherwise believable world. An Aether Labs Company." />
@@ -368,6 +369,23 @@
     .mcap b{display:block;font-weight:400;font-style:italic;opacity:.65;font-size:.85em}
   }
   /*/MCSS*/
+  /*SNDCSS*/
+  .snd{position:absolute;right:4%;bottom:5%;z-index:4;width:40px;height:40px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;background:rgba(28,12,10,.58);color:#f6f1e6;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:transform .2s,background .2s}
+  .snd svg{width:20px;height:20px}
+  .snd:hover{transform:scale(1.08)}
+  .loud .snd{background:#5b1322}
+  .screen .snd{width:34px;height:34px}
+  .screen .snd svg{width:17px;height:17px}
+  .loud .play{opacity:0!important}
+  #camp-wrap .snd{top:5%;bottom:auto;width:30px;height:30px}
+  #camp-wrap .snd svg{width:15px;height:15px}
+  @media (max-width:760px){
+    html{scroll-snap-type:y proximity}
+    .tv-sec{height:100lvh!important;min-height:0!important;scroll-snap-align:start;scroll-snap-stop:always}
+    .tv-between{display:none!important}
+    .mbtn{bottom:calc(100lvh - 100svh + 4.5svh + env(safe-area-inset-bottom,0px))!important}
+  }
+  /*/SNDCSS*/
 
   /* ---------- Responsive ---------- */
   @media (max-width: 960px){
@@ -455,7 +473,7 @@
   </section>
 
   <!-- WORK: each film plays inside its own television. One screen = The Spot, several = The Campaign -->
-  <section class="tv-sec tv-spot" id="duet-wrap" data-theme="dark">
+  <section class="tv-sec tv-spot" id="duet-wrap" data-theme="dark" data-top="#964d47">
     <div class="scene" id="duet"><div class="stage">
       <div class="screen" tabindex="0" role="button" aria-label="Play Claude Duet" data-film="duet_yes" data-title="Claude Duet"><video src="media/duet_yes.mp4" poster="media/duet_yes.jpg" muted loop playsinline preload="metadata"></video><div class="play"><span>Play film</span></div></div>
     </div></div>
@@ -478,7 +496,7 @@
     <p>Some ideas need one film. Others need a whole world. This is a campaign for Aether Labs: three films about where ideas come from and how they become real.</p>
   </div>
 
-  <section class="tv-sec" id="camp-wrap" data-theme="light">
+  <section class="tv-sec" id="camp-wrap" data-theme="light" data-top="#dcd2c5">
     <div class="scene" id="camp"><div class="stage">
       <div class="screen s1" tabindex="0" role="button" aria-label="Play Who do you talk to about your ideas?" data-film="conquien" data-title="Who do you talk to about your ideas?"><video src="media/conquien.mp4" poster="media/conquien.jpg" muted loop playsinline preload="metadata"></video><div class="play"><span>Play</span></div></div>
       <div class="screen s2" tabindex="0" role="button" aria-label="Play The idea machine" data-film="maquina_v4" data-title="The idea machine"><video src="media/maquina_v4.mp4" poster="media/maquina_v4.jpg" muted loop playsinline preload="metadata"></video><div class="play"><span>Play</span></div></div>
@@ -497,7 +515,7 @@
       <div class="mcap chip" style="left:33.11%;top:34.11%;max-width:26.42%" data-film="conquien" data-title="Who do you talk to about your ideas?"><b>01</b> Who do you talk to about your ideas?</div>
       <div class="mscreen fit-cover" style="left:32.43%;top:44.64%;width:29.41%;height:12.39%;border-radius:10%/13%" role="button" tabindex="0" aria-label="Play The idea machine" data-film="maquina_v4" data-title="The idea machine"><video src="media/maquina_v4.mp4" poster="media/maquina_v4.jpg" muted loop playsinline preload="none"></video></div>
       <div class="mcap chip" style="left:33.63%;top:55.83%;max-width:27.01%" data-film="maquina_v4" data-title="The idea machine"><b>02</b> The idea machine</div>
-      <div class="mscreen fit-contain" style="left:34.28%;top:66.82%;width:25.86%;height:11.46%;border-radius:10%/13%" role="button" tabindex="0" aria-label="Play Saturnino draws the method" data-film="cartoon50" data-title="Saturnino draws the method"><video src="media/cartoon50.mp4" poster="media/cartoon50.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="mscreen fit-cover" style="left:34.28%;top:66.82%;width:25.86%;height:11.46%;border-radius:10%/13%" role="button" tabindex="0" aria-label="Play Saturnino draws the method" data-film="cartoon50" data-title="Saturnino draws the method"><video src="media/cartoon50.mp4" poster="media/cartoon50.jpg" muted loop playsinline preload="none"></video></div>
       <div class="mcap chip" style="left:35.48%;top:77.07%;max-width:23.46%" data-film="cartoon50" data-title="Saturnino draws the method"><b>03</b> Saturnino draws the method</div>
     </div>
       <div class="mtop"><p class="caps">The Campaign · Aether Labs</p><h2>The campaign of ideas</h2></div>
@@ -510,7 +528,7 @@
     <p>We take a brand back to the television of the seventies and let it sell there, with the light, the grain and the voice of the time.</p>
   </div>
 
-  <section class="tv-sec tv-spot" id="road-wrap" data-theme="dark">
+  <section class="tv-sec tv-spot" id="road-wrap" data-theme="dark" data-top="#936b48">
     <div class="scene" id="road"><div class="stage">
       <div class="screen" tabindex="0" role="button" aria-label="Play The Roadster, 1977" data-film="tesla_tele" data-title="The Roadster, 1977"><video src="media/tesla_tele.mp4" poster="media/tesla_tele.jpg" muted loop playsinline preload="metadata"></video><div class="play"><span>Play film</span></div></div>
     </div></div>
@@ -532,9 +550,43 @@
     <h3>More from the <em>studio</em></h3>
     <p>Spots, brand films, series and music videos. Each one an idea that didn’t exist until we made it visible.</p>
   </div>
-  <section class="tv-sec gen lite" id="kmeleon-wrap" data-theme="light" style="--bgi:url(img/bg_vert.jpg)">
+  <section class="tv-sec gen lite flip" id="aether1977-wrap" data-theme="light" style="--bgi:url(img/bg_orange_f.jpg)" data-top="#d1bfa6">
     <div class="scene"><div class="stage">
-      <div class="screen fit-contain" style="left:58.52%;top:6.71%;width:14.96%;height:55.20%;--r:7%/3.5%" tabindex="0" role="button" aria-label="Play The signature" data-film="kmeleon" data-title="The signature"><video src="media/kmeleon.mp4" poster="media/kmeleon.jpg" muted loop playsinline preload="none"></video><div class="play"><span>Play</span></div></div>
+      <div class="screen fit-cover" style="left:18.86%;top:23.55%;width:28.35%;height:37.83%;--r:9%/11%" tabindex="0" role="button" aria-label="Play Aether, 1977" data-film="aether1977" data-title="Aether, 1977"><video src="media/aether1977.mp4" poster="media/aether1977.jpg" muted loop playsinline preload="none"></video><div class="play"><span>Play</span></div></div>
+    </div></div>
+    <div class="tv-copy">
+      <p class="caps tv-label">Brand film · Aether Labs</p>
+      <h2>Aether, 1977</h2>
+      <p class="tv-line">The studio, as if it had opened in 1977.</p>
+      <button class="tv-btn" type="button" data-film="aether1977" data-title="Aether, 1977"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
+    </div>
+    <div class="mscene ink-dark" style="--mbg:url(img/m_orange_f.jpg)"><div class="mstage">
+      <div class="mscreen fit-cover" style="left:28.16%;top:38.32%;width:48.95%;height:21.88%;border-radius:9%/11%" role="button" tabindex="0" aria-label="Play Aether, 1977" data-film="aether1977" data-title="Aether, 1977"><video src="media/aether1977.mp4" poster="media/aether1977.jpg" muted loop playsinline preload="none"></video></div>
+    </div>
+      <div class="mtop"><p class="caps">Brand film · Aether Labs</p><h2>Aether, 1977</h2></div>
+      <button class="mbtn" type="button" data-film="aether1977" data-title="Aether, 1977"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
+    </div><!--/mscene-->
+  </section>
+  <section class="tv-sec gen lite" id="auraopus-wrap" data-theme="light" style="--bgi:url(img/bg_egg.jpg)" data-top="#a1645c">
+    <div class="scene"><div class="stage">
+      <div class="screen fit-cover" style="left:50.37%;top:29.80%;width:32.55%;height:35.46%;--r:22%/28%" tabindex="0" role="button" aria-label="Play Aura × Opus" data-film="higgsopus" data-title="Aura × Opus"><video src="media/higgsopus.mp4" poster="media/higgsopus.jpg" muted loop playsinline preload="none"></video><div class="play"><span>Play</span></div></div>
+    </div></div>
+    <div class="tv-copy">
+      <p class="caps tv-label">The Spot · Aura Studio</p>
+      <h2>Aura × Opus</h2>
+      <p class="tv-line">Our answer to Higgsfield: Aura, driven by Claude Opus.</p>
+      <button class="tv-btn" type="button" data-film="higgsopus" data-title="Aura × Opus"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
+    </div>
+    <div class="mscene ink-dark" style="--mbg:url(img/m_egg.jpg)"><div class="mstage">
+      <div class="mscreen fit-cover" style="left:17.63%;top:37.72%;width:63.82%;height:24.44%;border-radius:22%/30%" role="button" tabindex="0" aria-label="Play Aura × Opus" data-film="higgsopus" data-title="Aura × Opus"><video src="media/higgsopus.mp4" poster="media/higgsopus.jpg" muted loop playsinline preload="none"></video></div>
+    </div>
+      <div class="mtop"><p class="caps">The Spot · Aura Studio</p><h2>Aura × Opus</h2></div>
+      <button class="mbtn" type="button" data-film="higgsopus" data-title="Aura × Opus"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
+    </div><!--/mscene-->
+  </section>
+  <section class="tv-sec gen lite" id="kmeleon-wrap" data-theme="light" style="--bgi:url(img/bg_arch2.jpg)" data-top="#944423">
+    <div class="scene"><div class="stage">
+      <div class="screen fit-cover" style="left:60.64%;top:22.89%;width:13.80%;height:25.33%;--r:26% 26% 5% 5%/30% 30% 5% 5%" tabindex="0" role="button" aria-label="Play The signature" data-film="kmeleon" data-title="The signature"><video src="media/kmeleon.mp4" poster="media/kmeleon.jpg" muted loop playsinline preload="none"></video><div class="play"><span>Play</span></div></div>
     </div></div>
     <div class="tv-copy">
       <p class="caps tv-label">The Spot · Kmeleon</p>
@@ -542,14 +594,31 @@
       <p class="tv-line">One signature. The whole story in a single cut.</p>
       <button class="tv-btn" type="button" data-film="kmeleon" data-title="The signature"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
     </div>
-    <div class="mscene ink-dark" style="--mbg:url(img/m_vert.jpg)"><div class="mstage">
-      <div class="mscreen fit-contain" style="left:34.14%;top:22.36%;width:31.78%;height:39.62%;border-radius:3%/2%" role="button" tabindex="0" aria-label="Play The signature" data-film="kmeleon" data-title="The signature"><video src="media/kmeleon.mp4" poster="media/kmeleon.jpg" muted loop playsinline preload="none"></video></div>
+    <div class="mscene ink-dark" style="--mbg:url(img/m_arch2.jpg)"><div class="mstage">
+      <div class="mscreen fit-cover" style="left:34.34%;top:31.88%;width:29.34%;height:17.22%;border-radius:26% 26% 5% 5%/30% 30% 5% 5%" role="button" tabindex="0" aria-label="Play The signature" data-film="kmeleon" data-title="The signature"><video src="media/kmeleon.mp4" poster="media/kmeleon.jpg" muted loop playsinline preload="none"></video></div>
     </div>
       <div class="mtop"><p class="caps">The Spot · Kmeleon</p><h2>The signature</h2></div>
       <button class="mbtn" type="button" data-film="kmeleon" data-title="The signature"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
     </div><!--/mscene-->
   </section>
-  <section class="tv-sec gen lite" id="casalumen-wrap" data-theme="light" style="--bgi:url(img/bg_wide.jpg)">
+  <section class="tv-sec gen lite flip" id="hombre-wrap" data-theme="light" style="--bgi:url(img/bg_wide_f.jpg)" data-top="#a7674d">
+    <div class="scene"><div class="stage">
+      <div class="screen fit-cover" style="left:6.96%;top:19.28%;width:51.04%;height:42.63%;--r:1%/2%" tabindex="0" role="button" aria-label="Play The man of the future" data-film="hombre01" data-title="The man of the future"><video src="media/hombre01.mp4" poster="media/hombre01.jpg" muted loop playsinline preload="none"></video><div class="play"><span>Play</span></div></div>
+    </div></div>
+    <div class="tv-copy">
+      <p class="caps tv-label">Series · Aether Labs</p>
+      <h2>The man of the future</h2>
+      <p class="tv-line">A 70s talk show about a future that already arrived.</p>
+      <button class="tv-btn" type="button" data-film="hombre01" data-title="The man of the future"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
+    </div>
+    <div class="mscene ink-dark" style="--mbg:url(img/m_wide_f.jpg)"><div class="mstage">
+      <div class="mscreen fit-cover" style="left:6.25%;top:29.91%;width:87.43%;height:26.34%;border-radius:1%/2%" role="button" tabindex="0" aria-label="Play The man of the future" data-film="hombre01" data-title="The man of the future"><video src="media/hombre01.mp4" poster="media/hombre01.jpg" muted loop playsinline preload="none"></video></div>
+    </div>
+      <div class="mtop"><p class="caps">Series · Aether Labs</p><h2>The man of the future</h2></div>
+      <button class="mbtn" type="button" data-film="hombre01" data-title="The man of the future"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
+    </div><!--/mscene-->
+  </section>
+  <section class="tv-sec gen lite" id="casalumen-wrap" data-theme="light" style="--bgi:url(img/bg_wide.jpg)" data-top="#a7674d">
     <div class="scene"><div class="stage">
       <div class="screen fit-cover" style="left:42.00%;top:19.28%;width:51.04%;height:42.63%;--r:1%/2%" tabindex="0" role="button" aria-label="Play Casa Lumen" data-film="casalumen" data-title="Casa Lumen"><video src="media/casalumen.mp4" poster="media/casalumen.jpg" muted loop playsinline preload="none"></video><div class="play"><span>Play</span></div></div>
     </div></div>
@@ -566,9 +635,9 @@
       <button class="mbtn" type="button" data-film="casalumen" data-title="Casa Lumen"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
     </div><!--/mscene-->
   </section>
-  <section class="tv-sec gen lite" id="elagua-wrap" data-theme="light" style="--bgi:url(img/bg_totem.jpg)">
+  <section class="tv-sec gen lite" id="elagua-wrap" data-theme="light" style="--bgi:url(img/bg_tall.jpg)" data-top="#964e35">
     <div class="scene"><div class="stage">
-      <div class="screen fit-contain" style="left:62.31%;top:5.86%;width:11.46%;height:66.25%;--r:9%/2.6%" tabindex="0" role="button" aria-label="Play El agua" data-film="elagua" data-title="El agua"><video src="media/elagua.mp4" poster="media/elagua.jpg" muted loop playsinline preload="none"></video><div class="play"><span>Play</span></div></div>
+      <div class="screen fit-cover" style="left:64.73%;top:12.04%;width:15.55%;height:54.21%;--r:4%/2%" tabindex="0" role="button" aria-label="Play El agua" data-film="elagua" data-title="El agua"><video src="media/elagua.mp4" poster="media/elagua.jpg" muted loop playsinline preload="none"></video><div class="play"><span>Play</span></div></div>
     </div></div>
     <div class="tv-copy">
       <p class="caps tv-label">Short film · Vertical</p>
@@ -576,31 +645,31 @@
       <p class="tv-line">A summer afternoon, told vertically.</p>
       <button class="tv-btn" type="button" data-film="elagua" data-title="El agua"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
     </div>
-    <div class="mscene ink-dark" style="--mbg:url(img/m_totem.jpg)"><div class="mstage">
-      <div class="mscreen fit-contain" style="left:36.05%;top:21.50%;width:27.57%;height:51.08%;border-radius:6%/2%" role="button" tabindex="0" aria-label="Play El agua" data-film="elagua" data-title="El agua"><video src="media/elagua.mp4" poster="media/elagua.jpg" muted loop playsinline preload="none"></video></div>
+    <div class="mscene ink-dark" style="--mbg:url(img/m_tall.jpg)"><div class="mstage">
+      <div class="mscreen fit-cover" style="left:33.88%;top:25.82%;width:31.91%;height:37.43%;border-radius:4%/2%" role="button" tabindex="0" aria-label="Play El agua" data-film="elagua" data-title="El agua"><video src="media/elagua.mp4" poster="media/elagua.jpg" muted loop playsinline preload="none"></video></div>
     </div>
       <div class="mtop"><p class="caps">Short film · Vertical</p><h2>El agua</h2></div>
       <button class="mbtn" type="button" data-film="elagua" data-title="El agua"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
     </div><!--/mscene-->
   </section>
-  <section class="tv-sec gen lite" id="ultimahora-wrap" data-theme="light" style="--bgi:url(img/bg_orange.jpg)">
+  <section class="tv-sec gen lite" id="joker-wrap" data-theme="light" style="--bgi:url(img/bg_orange.jpg)" data-top="#d1bfa6">
     <div class="scene"><div class="stage">
-      <div class="screen fit-cover" style="left:52.79%;top:23.55%;width:28.35%;height:37.83%;--r:9%/11%" tabindex="0" role="button" aria-label="Play Breaking news" data-film="ultimahora" data-title="Breaking news"><video src="media/ultimahora.mp4" poster="media/ultimahora.jpg" muted loop playsinline preload="none"></video><div class="play"><span>Play</span></div></div>
+      <div class="screen fit-cover" style="left:52.79%;top:23.55%;width:28.35%;height:37.83%;--r:9%/11%" tabindex="0" role="button" aria-label="Play Joker vs. Gangster" data-film="joker" data-title="Joker vs. Gangster"><video src="media/joker.mp4" poster="media/joker.jpg" muted loop playsinline preload="none"></video><div class="play"><span>Play</span></div></div>
     </div></div>
     <div class="tv-copy">
-      <p class="caps tv-label">The Spot · Aether Labs</p>
-      <h2>Breaking news</h2>
-      <p class="tv-line">A 1970s bulletin announcing an AI partner.</p>
-      <button class="tv-btn" type="button" data-film="ultimahora" data-title="Breaking news"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
+      <p class="caps tv-label">Trend · COLORS</p>
+      <h2>Joker vs. Gangster</h2>
+      <p class="tv-line">The same stairs, a different colour every cut.</p>
+      <button class="tv-btn" type="button" data-film="joker" data-title="Joker vs. Gangster"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
     </div>
     <div class="mscene ink-dark" style="--mbg:url(img/m_orange.jpg)"><div class="mstage">
-      <div class="mscreen fit-cover" style="left:22.89%;top:38.32%;width:48.95%;height:21.88%;border-radius:9%/11%" role="button" tabindex="0" aria-label="Play Breaking news" data-film="ultimahora" data-title="Breaking news"><video src="media/ultimahora.mp4" poster="media/ultimahora.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="mscreen fit-cover" style="left:22.89%;top:38.32%;width:48.95%;height:21.88%;border-radius:9%/11%" role="button" tabindex="0" aria-label="Play Joker vs. Gangster" data-film="joker" data-title="Joker vs. Gangster"><video src="media/joker.mp4" poster="media/joker.jpg" muted loop playsinline preload="none"></video></div>
     </div>
-      <div class="mtop"><p class="caps">The Spot · Aether Labs</p><h2>Breaking news</h2></div>
-      <button class="mbtn" type="button" data-film="ultimahora" data-title="Breaking news"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
+      <div class="mtop"><p class="caps">Trend · COLORS</p><h2>Joker vs. Gangster</h2></div>
+      <button class="mbtn" type="button" data-film="joker" data-title="Joker vs. Gangster"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
     </div><!--/mscene-->
   </section>
-  <section class="tv-sec gen lite flip" id="elarte-wrap" data-theme="light" style="--bgi:url(img/bg_vert_f.jpg)">
+  <section class="tv-sec gen lite flip" id="elarte-wrap" data-theme="light" style="--bgi:url(img/bg_vert_f.jpg)" data-top="#b47262">
     <div class="scene"><div class="stage">
       <div class="screen fit-cover" style="left:26.53%;top:6.71%;width:14.96%;height:55.20%;--r:7%/3.5%" tabindex="0" role="button" aria-label="Play El arte" data-film="elarte" data-title="El arte"><video src="media/elarte.mp4" poster="media/elarte.jpg" muted loop playsinline preload="none"></video><div class="play"><span>Play</span></div></div>
     </div></div>
@@ -617,7 +686,7 @@
       <button class="mbtn" type="button" data-film="elarte" data-title="El arte"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
     </div><!--/mscene-->
   </section>
-  <section class="tv-sec gen lite" id="products-wrap" data-theme="light" style="--bgi:url(img/bg_two.jpg)">
+  <section class="tv-sec gen lite" id="products-wrap" data-theme="light" style="--bgi:url(img/bg_two.jpg)" data-top="#b58767">
     <div class="scene"><div class="stage">
       <div class="screen fit-cover" style="left:52.46%;top:9.28%;width:10.57%;height:39.67%;--r:9%/4%" tabindex="0" role="button" aria-label="Play The biscuits" data-film="galletas" data-title="The biscuits"><video src="media/galletas.mp4" poster="media/galletas.jpg" muted loop playsinline preload="none"></video><div class="play"><span>Play</span></div></div>
       <div class="screen fit-cover" style="left:72.81%;top:12.96%;width:10.12%;height:37.89%;--r:9%/4%" tabindex="0" role="button" aria-label="Play Tiritas, waiting list" data-film="tiritas" data-title="Tiritas, waiting list"><video src="media/tiritas.mp4" poster="media/tiritas.jpg" muted loop playsinline preload="none"></video><div class="play"><span>Play</span></div></div>
@@ -639,9 +708,9 @@
       <button class="mbtn" type="button" data-film="galletas" data-title="The biscuits"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play the campaign</button>
     </div><!--/mscene-->
   </section>
-  <section class="tv-sec gen lite" id="munchs-wrap" data-theme="light" style="--bgi:url(img/bg_egg.jpg)">
+  <section class="tv-sec gen lite" id="munchs-wrap" data-theme="light" style="--bgi:url(img/bg_console.jpg)" data-top="#c3a88d">
     <div class="scene"><div class="stage">
-      <div class="screen fit-cover" style="left:50.37%;top:29.80%;width:32.55%;height:35.46%;--r:22%/28%" tabindex="0" role="button" aria-label="Play Munch’s ASMR" data-film="munchs_asmr" data-title="Munch’s ASMR"><video src="media/munchs_asmr.mp4" poster="media/munchs_asmr.jpg" muted loop playsinline preload="none"></video><div class="play"><span>Play</span></div></div>
+      <div class="screen fit-cover" style="left:55.69%;top:29.21%;width:20.09%;height:27.96%;--r:12%/14%" tabindex="0" role="button" aria-label="Play Munch’s ASMR" data-film="munchs_asmr" data-title="Munch’s ASMR"><video src="media/munchs_asmr.mp4" poster="media/munchs_asmr.jpg" muted loop playsinline preload="none"></video><div class="play"><span>Play</span></div></div>
     </div></div>
     <div class="tv-copy">
       <p class="caps tv-label">The Spot · Food</p>
@@ -649,31 +718,14 @@
       <p class="tv-line">Close enough to hear it.</p>
       <button class="tv-btn" type="button" data-film="munchs_asmr" data-title="Munch’s ASMR"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
     </div>
-    <div class="mscene ink-dark" style="--mbg:url(img/m_egg.jpg)"><div class="mstage">
-      <div class="mscreen fit-cover" style="left:17.63%;top:37.72%;width:63.82%;height:24.44%;border-radius:22%/30%" role="button" tabindex="0" aria-label="Play Munch’s ASMR" data-film="munchs_asmr" data-title="Munch’s ASMR"><video src="media/munchs_asmr.mp4" poster="media/munchs_asmr.jpg" muted loop playsinline preload="none"></video></div>
+    <div class="mscene ink-dark" style="--mbg:url(img/m_console.jpg)"><div class="mstage">
+      <div class="mscreen fit-cover" style="left:26.97%;top:36.05%;width:40.20%;height:18.42%;border-radius:10%/12%" role="button" tabindex="0" aria-label="Play Munch’s ASMR" data-film="munchs_asmr" data-title="Munch’s ASMR"><video src="media/munchs_asmr.mp4" poster="media/munchs_asmr.jpg" muted loop playsinline preload="none"></video></div>
     </div>
       <div class="mtop"><p class="caps">The Spot · Food</p><h2>Munch’s ASMR</h2></div>
       <button class="mbtn" type="button" data-film="munchs_asmr" data-title="Munch’s ASMR"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
     </div><!--/mscene-->
   </section>
-  <section class="tv-sec gen lite flip" id="hombre-wrap" data-theme="light" style="--bgi:url(img/bg_wide_f.jpg)">
-    <div class="scene"><div class="stage">
-      <div class="screen fit-cover" style="left:6.96%;top:19.28%;width:51.04%;height:42.63%;--r:1%/2%" tabindex="0" role="button" aria-label="Play The man of the future" data-film="hombre01" data-title="The man of the future"><video src="media/hombre01.mp4" poster="media/hombre01.jpg" muted loop playsinline preload="none"></video><div class="play"><span>Play</span></div></div>
-    </div></div>
-    <div class="tv-copy">
-      <p class="caps tv-label">Series · Aether Labs</p>
-      <h2>The man of the future</h2>
-      <p class="tv-line">A 70s talk show about a future that already arrived.</p>
-      <button class="tv-btn" type="button" data-film="hombre01" data-title="The man of the future"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
-    </div>
-    <div class="mscene ink-dark" style="--mbg:url(img/m_wide_f.jpg)"><div class="mstage">
-      <div class="mscreen fit-cover" style="left:6.25%;top:29.91%;width:87.43%;height:26.34%;border-radius:1%/2%" role="button" tabindex="0" aria-label="Play The man of the future" data-film="hombre01" data-title="The man of the future"><video src="media/hombre01.mp4" poster="media/hombre01.jpg" muted loop playsinline preload="none"></video></div>
-    </div>
-      <div class="mtop"><p class="caps">Series · Aether Labs</p><h2>The man of the future</h2></div>
-      <button class="mbtn" type="button" data-film="hombre01" data-title="The man of the future"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
-    </div><!--/mscene-->
-  </section>
-  <section class="tv-sec gen tv-spot flip" id="encarna-wrap" data-theme="dark" style="--bgi:url(img/bg_road_f.jpg)">
+  <section class="tv-sec gen tv-spot flip" id="encarna-wrap" data-theme="dark" style="--bgi:url(img/bg_road_f.jpg)" data-top="#936b48">
     <div class="scene"><div class="stage">
       <div class="screen fit-cover" style="left:20.30%;top:20.60%;width:33.70%;height:42.40%;--r:3%/4%" tabindex="0" role="button" aria-label="Play Encarna" data-film="encarna" data-title="Encarna"><video src="media/encarna.mp4" poster="media/encarna.jpg" muted loop playsinline preload="none"></video><div class="play"><span>Play</span></div></div>
     </div></div>
@@ -690,9 +742,9 @@
       <button class="mbtn" type="button" data-film="encarna" data-title="Encarna"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
     </div><!--/mscene-->
   </section>
-  <section class="tv-sec gen lite" id="robin-wrap" data-theme="light" style="--bgi:url(img/bg_arch.jpg)">
+  <section class="tv-sec gen lite" id="robin-wrap" data-theme="light" style="--bgi:url(img/bg_vert.jpg)" data-top="#b47262">
     <div class="scene"><div class="stage">
-      <div class="screen fit-contain" style="left:61.50%;top:8.03%;width:10.97%;height:61.71%;--r:50% 50% 7% 7%/16% 16% 2% 2%" tabindex="0" role="button" aria-label="Play Robin" data-film="robin" data-title="Robin"><video src="media/robin.mp4" poster="media/robin.jpg" muted loop playsinline preload="none"></video><div class="play"><span>Play</span></div></div>
+      <div class="screen fit-cover" style="left:58.52%;top:6.71%;width:14.96%;height:55.20%;--r:7%/3.5%" tabindex="0" role="button" aria-label="Play Robin" data-film="robin" data-title="Robin"><video src="media/robin.mp4" poster="media/robin.jpg" muted loop playsinline preload="none"></video><div class="play"><span>Play</span></div></div>
     </div></div>
     <div class="tv-copy">
       <p class="caps tv-label">The Spot · Aether Labs</p>
@@ -700,14 +752,14 @@
       <p class="tv-line">Robin reads your website so you don’t have to.</p>
       <button class="tv-btn" type="button" data-film="robin" data-title="Robin"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
     </div>
-    <div class="mscene ink-dark" style="--mbg:url(img/m_arch.jpg)"><div class="mstage">
-      <div class="mscreen fit-contain" style="left:36.91%;top:25.89%;width:23.62%;height:44.57%;border-radius:50% 50% 6% 6%/14% 14% 2% 2%" role="button" tabindex="0" aria-label="Play Robin" data-film="robin" data-title="Robin"><video src="media/robin.mp4" poster="media/robin.jpg" muted loop playsinline preload="none"></video></div>
+    <div class="mscene ink-dark" style="--mbg:url(img/m_vert.jpg)"><div class="mstage">
+      <div class="mscreen fit-cover" style="left:34.14%;top:22.36%;width:31.78%;height:39.62%;border-radius:3%/2%" role="button" tabindex="0" aria-label="Play Robin" data-film="robin" data-title="Robin"><video src="media/robin.mp4" poster="media/robin.jpg" muted loop playsinline preload="none"></video></div>
     </div>
       <div class="mtop"><p class="caps">The Spot · Aether Labs</p><h2>Robin</h2></div>
       <button class="mbtn" type="button" data-film="robin" data-title="Robin"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
     </div><!--/mscene-->
   </section>
-  <section class="tv-sec gen lite flip" id="espana-wrap" data-theme="light" style="--bgi:url(img/bg_egg_f.jpg)">
+  <section class="tv-sec gen lite flip" id="espana-wrap" data-theme="light" style="--bgi:url(img/bg_egg_f.jpg)" data-top="#a1645c">
     <div class="scene"><div class="stage">
       <div class="screen fit-cover" style="left:17.08%;top:29.80%;width:32.55%;height:35.46%;--r:22%/28%" tabindex="0" role="button" aria-label="Play Spain, in light" data-film="espana_luz" data-title="Spain, in light"><video src="media/espana_luz.mp4" poster="media/espana_luz.jpg" muted loop playsinline preload="none"></video><div class="play"><span>Play</span></div></div>
     </div></div>
@@ -724,24 +776,24 @@
       <button class="mbtn" type="button" data-film="espana_luz" data-title="Spain, in light"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
     </div><!--/mscene-->
   </section>
-  <section class="tv-sec gen lite" id="sapena-wrap" data-theme="light" style="--bgi:url(img/bg_console.jpg)">
+  <section class="tv-sec gen lite flip" id="clips-wrap" data-theme="light" style="--bgi:url(img/bg_console_f.jpg)" data-top="#c3a88d">
     <div class="scene"><div class="stage">
-      <div class="screen fit-contain" style="left:55.69%;top:29.21%;width:20.09%;height:27.96%;--r:12%/14%" tabindex="0" role="button" aria-label="Play Sa Pena" data-film="sapena_clip" data-title="Sa Pena"><video src="media/sapena_clip.mp4" poster="media/sapena_clip.jpg" muted loop playsinline preload="none"></video><div class="play"><span>Play</span></div></div>
+      <div class="screen fit-cover" style="left:24.22%;top:29.21%;width:20.09%;height:27.96%;--r:12%/14%" tabindex="0" role="button" aria-label="Play One band, in clay" data-film="clay_sing" data-title="One band, in clay"><video src="media/clay_sing.mp4" poster="media/clay_sing.jpg" muted loop playsinline preload="none"></video><div class="play"><span>Play</span></div></div>
     </div></div>
     <div class="tv-copy">
-      <p class="caps tv-label">Music video · Animation</p>
-      <h2>Sa Pena</h2>
-      <p class="tv-line">A wall, a lighthouse and a guide: family.</p>
-      <button class="tv-btn" type="button" data-film="sapena_clip" data-title="Sa Pena"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
+      <p class="caps tv-label">Music video · Claymation</p>
+      <h2>One band, in clay</h2>
+      <p class="tv-line">A garage band, sung and shot in plasticine.</p>
+      <button class="tv-btn" type="button" data-film="clay_sing" data-title="One band, in clay"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
     </div>
-    <div class="mscene ink-dark" style="--mbg:url(img/m_console.jpg)"><div class="mstage">
-      <div class="mscreen fit-contain" style="left:26.97%;top:36.05%;width:40.20%;height:18.42%;border-radius:10%/12%" role="button" tabindex="0" aria-label="Play Sa Pena" data-film="sapena_clip" data-title="Sa Pena"><video src="media/sapena_clip.mp4" poster="media/sapena_clip.jpg" muted loop playsinline preload="none"></video></div>
+    <div class="mscene ink-dark" style="--mbg:url(img/m_console_f.jpg)"><div class="mstage">
+      <div class="mscreen fit-cover" style="left:32.83%;top:36.05%;width:40.20%;height:18.42%;border-radius:10%/12%" role="button" tabindex="0" aria-label="Play One band, in clay" data-film="clay_sing" data-title="One band, in clay"><video src="media/clay_sing.mp4" poster="media/clay_sing.jpg" muted loop playsinline preload="none"></video></div>
     </div>
-      <div class="mtop"><p class="caps">Music video · Animation</p><h2>Sa Pena</h2></div>
-      <button class="mbtn" type="button" data-film="sapena_clip" data-title="Sa Pena"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
+      <div class="mtop"><p class="caps">Music video · Claymation</p><h2>One band, in clay</h2></div>
+      <button class="mbtn" type="button" data-film="clay_sing" data-title="One band, in clay"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
     </div><!--/mscene-->
   </section>
-  <section class="tv-sec gen lite flip" id="artiverse-wrap" data-theme="light" style="--bgi:url(img/bg_two_f.jpg)">
+  <section class="tv-sec gen lite flip" id="artiverse-wrap" data-theme="light" style="--bgi:url(img/bg_two_f.jpg)" data-top="#b58767">
     <div class="scene"><div class="stage">
       <div class="screen fit-cover" style="left:17.08%;top:12.96%;width:10.12%;height:37.89%;--r:9%/4%" tabindex="0" role="button" aria-label="Play The savannah" data-film="artiv_sabana" data-title="The savannah"><video src="media/artiv_sabana.mp4" poster="media/artiv_sabana.jpg" muted loop playsinline preload="none"></video><div class="play"><span>Play</span></div></div>
       <div class="screen fit-cover" style="left:36.98%;top:9.28%;width:10.57%;height:39.67%;--r:9%/4%" tabindex="0" role="button" aria-label="Play The western" data-film="artiv_western" data-title="The western"><video src="media/artiv_western.mp4" poster="media/artiv_western.jpg" muted loop playsinline preload="none"></video><div class="play"><span>Play</span></div></div>
@@ -763,9 +815,9 @@
       <button class="mbtn" type="button" data-film="artiv_sabana" data-title="The savannah"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play the campaign</button>
     </div><!--/mscene-->
   </section>
-  <section class="tv-sec gen lite flip" id="estacasa-wrap" data-theme="light" style="--bgi:url(img/bg_totem_f.jpg)">
+  <section class="tv-sec gen lite flip" id="estacasa-wrap" data-theme="light" style="--bgi:url(img/bg_tall_f.jpg)" data-top="#964e35">
     <div class="scene"><div class="stage">
-      <div class="screen fit-contain" style="left:26.23%;top:5.86%;width:11.46%;height:66.25%;--r:9%/2.6%" tabindex="0" role="button" aria-label="Play This house doesn’t exist" data-film="estacasa" data-title="This house doesn’t exist"><video src="media/estacasa.mp4" poster="media/estacasa.jpg" muted loop playsinline preload="none"></video><div class="play"><span>Play</span></div></div>
+      <div class="screen fit-cover" style="left:19.72%;top:12.04%;width:15.55%;height:54.21%;--r:4%/2%" tabindex="0" role="button" aria-label="Play This house doesn’t exist" data-film="estacasa" data-title="This house doesn’t exist"><video src="media/estacasa.mp4" poster="media/estacasa.jpg" muted loop playsinline preload="none"></video><div class="play"><span>Play</span></div></div>
     </div></div>
     <div class="tv-copy">
       <p class="caps tv-label">Brand film · Real estate</p>
@@ -773,31 +825,14 @@
       <p class="tv-line">Walk through it anyway.</p>
       <button class="tv-btn" type="button" data-film="estacasa" data-title="This house doesn’t exist"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
     </div>
-    <div class="mscene ink-dark" style="--mbg:url(img/m_totem_f.jpg)"><div class="mstage">
-      <div class="mscreen fit-contain" style="left:36.38%;top:21.50%;width:27.57%;height:51.08%;border-radius:6%/2%" role="button" tabindex="0" aria-label="Play This house doesn’t exist" data-film="estacasa" data-title="This house doesn’t exist"><video src="media/estacasa.mp4" poster="media/estacasa.jpg" muted loop playsinline preload="none"></video></div>
+    <div class="mscene ink-dark" style="--mbg:url(img/m_tall_f.jpg)"><div class="mstage">
+      <div class="mscreen fit-cover" style="left:34.21%;top:25.82%;width:31.91%;height:37.43%;border-radius:4%/2%" role="button" tabindex="0" aria-label="Play This house doesn’t exist" data-film="estacasa" data-title="This house doesn’t exist"><video src="media/estacasa.mp4" poster="media/estacasa.jpg" muted loop playsinline preload="none"></video></div>
     </div>
       <div class="mtop"><p class="caps">Brand film · Real estate</p><h2>This house doesn’t exist</h2></div>
       <button class="mbtn" type="button" data-film="estacasa" data-title="This house doesn’t exist"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
     </div><!--/mscene-->
   </section>
-  <section class="tv-sec gen lite flip" id="aether1977-wrap" data-theme="light" style="--bgi:url(img/bg_orange_f.jpg)">
-    <div class="scene"><div class="stage">
-      <div class="screen fit-cover" style="left:18.86%;top:23.55%;width:28.35%;height:37.83%;--r:9%/11%" tabindex="0" role="button" aria-label="Play Aether, 1977" data-film="aether1977" data-title="Aether, 1977"><video src="media/aether1977.mp4" poster="media/aether1977.jpg" muted loop playsinline preload="none"></video><div class="play"><span>Play</span></div></div>
-    </div></div>
-    <div class="tv-copy">
-      <p class="caps tv-label">Brand film · Aether Labs</p>
-      <h2>Aether, 1977</h2>
-      <p class="tv-line">The studio, as if it had opened in 1977.</p>
-      <button class="tv-btn" type="button" data-film="aether1977" data-title="Aether, 1977"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
-    </div>
-    <div class="mscene ink-dark" style="--mbg:url(img/m_orange_f.jpg)"><div class="mstage">
-      <div class="mscreen fit-cover" style="left:28.16%;top:38.32%;width:48.95%;height:21.88%;border-radius:9%/11%" role="button" tabindex="0" aria-label="Play Aether, 1977" data-film="aether1977" data-title="Aether, 1977"><video src="media/aether1977.mp4" poster="media/aether1977.jpg" muted loop playsinline preload="none"></video></div>
-    </div>
-      <div class="mtop"><p class="caps">Brand film · Aether Labs</p><h2>Aether, 1977</h2></div>
-      <button class="mbtn" type="button" data-film="aether1977" data-title="Aether, 1977"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
-    </div><!--/mscene-->
-  </section>
-  <section class="tv-sec gen tv-spot flip" id="logistia-wrap" data-theme="dark" style="--bgi:url(img/bg_duet_f.jpg)">
+  <section class="tv-sec gen tv-spot flip" id="logistia-wrap" data-theme="dark" style="--bgi:url(img/bg_duet_f.jpg)" data-top="#964d47">
     <div class="scene"><div class="stage">
       <div class="screen fit-cover" style="left:14.40%;top:15.00%;width:44.00%;height:57.00%;--r:5%/8%" tabindex="0" role="button" aria-label="Play LogístIA" data-film="logistia" data-title="LogístIA"><video src="media/logistia.mp4" poster="media/logistia.jpg" muted loop playsinline preload="none"></video><div class="play"><span>Play</span></div></div>
     </div></div>
@@ -808,36 +843,10 @@
       <button class="tv-btn" type="button" data-film="logistia" data-title="LogístIA"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
     </div>
     <div class="mscene ink-light" style="--mbg:url(img/m_duet_f.jpg)"><div class="mstage">
-      <div class="mscreen fit-contain" style="left:21.78%;top:29.95%;width:68.36%;height:30.32%;border-radius:7%/9%" role="button" tabindex="0" aria-label="Play LogístIA" data-film="logistia" data-title="LogístIA"><video src="media/logistia.mp4" poster="media/logistia.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="mscreen fit-cover" style="left:21.78%;top:29.95%;width:68.36%;height:30.32%;border-radius:7%/9%" role="button" tabindex="0" aria-label="Play LogístIA" data-film="logistia" data-title="LogístIA"><video src="media/logistia.mp4" poster="media/logistia.jpg" muted loop playsinline preload="none"></video></div>
     </div>
       <div class="mtop"><p class="caps">The Spot</p><h2>LogístIA</h2></div>
       <button class="mbtn" type="button" data-film="logistia" data-title="LogístIA"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
-    </div><!--/mscene-->
-  </section>
-  <section class="tv-sec gen lite top" id="clips-wrap" data-theme="light" style="--bgi:url(img/bg_tres.jpg)">
-    <div class="scene"><div class="stage">
-      <div class="screen fit-cover" style="left:38.13%;top:41.32%;width:10.38%;height:13.62%;--r:9%/11%" tabindex="0" role="button" aria-label="Play Clay" data-film="clip_clay" data-title="Clay"><video src="media/clip_clay.mp4" poster="media/clip_clay.jpg" muted loop playsinline preload="none"></video><div class="play"><span>Play</span></div></div>
-      <div class="screen fit-cover" style="left:56.06%;top:35.86%;width:11.35%;height:15.13%;--r:9%/11%" tabindex="0" role="button" aria-label="Play Fantasy" data-film="clip_fantasia" data-title="Fantasy"><video src="media/clip_fantasia.mp4" poster="media/clip_fantasia.jpg" muted loop playsinline preload="none"></video><div class="play"><span>Play</span></div></div>
-      <div class="screen fit-cover" style="left:76.26%;top:36.78%;width:12.39%;height:14.61%;--r:9%/11%" tabindex="0" role="button" aria-label="Play Anime" data-film="clip_anime" data-title="Anime"><video src="media/clip_anime.mp4" poster="media/clip_anime.jpg" muted loop playsinline preload="none"></video><div class="play"><span>Play</span></div></div>
-      <div class="cap" style="left:43.32%;top:58.93%" data-film="clip_clay" data-title="Clay"><b>01</b>Clay</div>
-      <div class="cap" style="left:61.74%;top:54.99%" data-film="clip_fantasia" data-title="Fantasy"><b>02</b>Fantasy</div>
-      <div class="cap" style="left:82.46%;top:55.38%" data-film="clip_anime" data-title="Anime"><b>03</b>Anime</div>
-    </div></div>
-    <div class="tv-copy">
-      <p class="caps tv-label">Music video lab · Three styles</p>
-      <h2>Three worlds, one band</h2>
-      <p class="tv-line">The same band in clay, fantasy and anime.</p>
-    </div>
-    <div class="mscene ink-dark" style="--mbg:url(img/m_tres.jpg)"><div class="mstage">
-      <div class="mscreen fit-cover" style="left:33.36%;top:24.26%;width:25.72%;height:10.31%;border-radius:10%/13%" role="button" tabindex="0" aria-label="Play Clay" data-film="clip_clay" data-title="Clay"><video src="media/clip_clay.mp4" poster="media/clip_clay.jpg" muted loop playsinline preload="none"></video></div>
-      <div class="mcap chip" style="left:34.56%;top:33.36%;max-width:23.32%" data-film="clip_clay" data-title="Clay"><b>01</b> Clay</div>
-      <div class="mscreen fit-cover" style="left:33.42%;top:42.49%;width:25.66%;height:10.45%;border-radius:10%/13%" role="button" tabindex="0" aria-label="Play Fantasy" data-film="clip_fantasia" data-title="Fantasy"><video src="media/clip_fantasia.mp4" poster="media/clip_fantasia.jpg" muted loop playsinline preload="none"></video></div>
-      <div class="mcap chip" style="left:34.62%;top:51.74%;max-width:23.26%" data-film="clip_fantasia" data-title="Fantasy"><b>02</b> Fantasy</div>
-      <div class="mscreen fit-cover" style="left:33.42%;top:60.83%;width:25.66%;height:10.53%;border-radius:10%/13%" role="button" tabindex="0" aria-label="Play Anime" data-film="clip_anime" data-title="Anime"><video src="media/clip_anime.mp4" poster="media/clip_anime.jpg" muted loop playsinline preload="none"></video></div>
-      <div class="mcap chip" style="left:34.62%;top:70.15%;max-width:23.26%" data-film="clip_anime" data-title="Anime"><b>03</b> Anime</div>
-    </div>
-      <div class="mtop"><p class="caps">Music video lab · Three styles</p><h2>Three worlds, one band</h2></div>
-      <button class="mbtn" type="button" data-film="clip_clay" data-title="Clay"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play the campaign</button>
     </div><!--/mscene-->
   </section>
   <!--/GEN-->
@@ -1150,6 +1159,54 @@
     dlg.addEventListener('click', function(e){ if (e.target === dlg) closeFilm(); });
     dlg.addEventListener('cancel', function(e){ e.preventDefault(); closeFilm(); });
   })();
+})();
+</script>
+<script>/*SNDJS*/
+(function(){
+  var OFF='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+  var ON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+  var live=null;
+  function quiet(box){
+    if(!box) return; var v=box.querySelector('video'), b=box.querySelector('.snd');
+    v.onended=null; v.muted=true; v.loop=true; v.src=box.getAttribute('data-prev');
+    var p=v.play(); if(p&&p.catch)p.catch(function(){});
+    box.classList.remove('loud'); b.innerHTML=OFF; b.setAttribute('aria-label','Sound on');
+    if(live===box) live=null;
+  }
+  function loud(box){
+    if(live&&live!==box) quiet(live);
+    var v=box.querySelector('video'), b=box.querySelector('.snd');
+    if(!box.getAttribute('data-prev')) box.setAttribute('data-prev', v.getAttribute('src'));
+    v.src='films/'+box.getAttribute('data-film')+'.mp4'; v.loop=false; v.muted=false;
+    var p=v.play(); if(p&&p.catch)p.catch(function(){});
+    v.onended=function(){ quiet(box); };
+    box.classList.add('loud'); b.innerHTML=ON; b.setAttribute('aria-label','Sound off'); live=box;
+  }
+  var boxes=document.querySelectorAll('.screen[data-film],.mscreen[data-film]');
+  var io='IntersectionObserver' in window ? new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(!e.isIntersecting && e.target===live) quiet(live); });
+  },{threshold:0}) : null;
+  boxes.forEach(function(box){
+    var b=document.createElement('button'); b.type='button'; b.className='snd'; b.innerHTML=OFF; b.setAttribute('aria-label','Sound on');
+    b.addEventListener('click',function(e){ e.stopPropagation(); e.preventDefault(); if(live===box) quiet(box); else loud(box); });
+    b.addEventListener('keydown',function(e){ e.stopPropagation(); });
+    box.appendChild(b); if(io) io.observe(box);
+  });
+  document.querySelectorAll('[data-film]').forEach(function(el){ el.addEventListener('click',function(){ if(live) quiet(live); }); });
+  // phone: paint Safari's bars and the page edge with the visible banner's wall colour
+  var meta=document.querySelector('meta[name="theme-color"]'), base=meta.getAttribute('content');
+  var mq=window.matchMedia('(max-width:760px)');
+  if('IntersectionObserver' in window){
+    var tio=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(!mq.matches) return;
+        if(e.isIntersecting){ var c=e.target.getAttribute('data-top')||base; meta.setAttribute('content',c); document.documentElement.style.backgroundColor=c; }
+      });
+    },{rootMargin:'-45% 0px -45% 0px'});
+    document.querySelectorAll('.tv-sec[data-top]').forEach(function(s){ tio.observe(s); });
+    var hero=document.querySelector('.banner.hero');
+    if(hero){ new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ meta.setAttribute('content',base); document.documentElement.style.backgroundColor=''; } }); },{rootMargin:'-45% 0px -45% 0px'}).observe(hero); }
+  }
 })();
 </script>
 </body>
