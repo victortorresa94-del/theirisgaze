@@ -395,7 +395,8 @@
   header.site.on-light .wordmark .wm-white{opacity:0}
   header.site.menu-open .wordmark .wm-white{opacity:1}
   header.site.menu-open .wordmark .wm-black{opacity:0}
-  @media (min-width:761px){.brand .mark{display:none}.brand .wordmark{display:block}}
+  .brand .mark{display:none}.brand .wordmark{display:block}
+  @media (max-width:760px){.brand .wordmark{height:50px;width:126px}.mtop{top:calc(92px + env(safe-area-inset-top,0px))}}
   #ideas2-wrap .tv-copy h2{max-width:4.6em}
   /*/LOGOCSS*/
   /*SNDCSS*/
@@ -462,6 +463,16 @@
     .fx-stack .tv-sec .mscene{will-change:transform,filter;transform-origin:50% 50%;overflow:hidden;box-shadow:0 -24px 50px -20px rgba(40,10,8,.45)}
   }
   /*/FXCSS*/
+  /*CRTCSS*/
+  /* curved glass: the picture swells a touch and the glass catches light, no noise or scanlines */
+  .screen video,.mscreen video{transform:scale(1.035)}
+  .screen::after,.mscreen::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;border-radius:inherit;
+    background:
+      radial-gradient(120% 90% at 28% 14%,rgba(255,255,255,.20) 0,rgba(255,255,255,.07) 22%,rgba(255,255,255,0) 42%),
+      radial-gradient(140% 120% at 50% 50%,rgba(0,0,0,0) 52%,rgba(0,0,0,.22) 78%,rgba(0,0,0,.55) 100%);
+    box-shadow:inset 0 0 28px 6px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.08)}
+  .screen .play{z-index:3}
+  /*/CRTCSS*/
 </style>
 </head>
 <body>
@@ -576,7 +587,7 @@
   </section>
   <section class="tv-sec gen lite" id="ideas1-wrap" data-theme="light" style="--bgi:url(img/bg_plinth.jpg)" data-top="#af7d69">
     <div class="scene"><div class="stage">
-      <div class="screen fit-contain" style="left:55.10%;top:38.82%;width:26.34%;height:25.07%;--r:2%/3%;-webkit-mask:url(img/mk/d_plinth_0.png) center/100% 100% no-repeat;mask:url(img/mk/d_plinth_0.png) center/100% 100% no-repeat" tabindex="0" role="button" aria-label="Play Who do you talk to about your ideas?" data-film="conquien" data-title="Who do you talk to about your ideas?"><video src="films/conquien.mp4" poster="media/conquien.jpg" muted loop playsinline preload="none"></video><div class="play"><span>Play</span></div></div>
+      <div class="screen fit-cover" style="left:55.10%;top:38.82%;width:26.34%;height:25.07%;--r:2%/3%;-webkit-mask:url(img/mk/d_plinth_0.png) center/100% 100% no-repeat;mask:url(img/mk/d_plinth_0.png) center/100% 100% no-repeat" tabindex="0" role="button" aria-label="Play Who do you talk to about your ideas?" data-film="conquien" data-title="Who do you talk to about your ideas?"><video src="films/conquien.mp4" poster="media/conquien.jpg" muted loop playsinline preload="none"></video><div class="play"><span>Play</span></div></div>
     </div></div>
     <div class="tv-copy">
       <p class="caps tv-label">The campaign of ideas · 01</p>
@@ -585,7 +596,7 @@
       <button class="tv-btn" type="button" data-film="conquien" data-title="Who do you talk to about your ideas?"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
     </div>
     <div class="mscene ink-dark" style="--mbg:url(img/m_plinth.jpg)"><div class="mstage">
-      <div class="mscreen fit-contain" style="left:20.13%;top:41.11%;width:56.32%;height:16.15%;border-radius:2%/3%;-webkit-mask:url(img/mk/m_plinth_0.png) center/100% 100% no-repeat;mask:url(img/mk/m_plinth_0.png) center/100% 100% no-repeat" role="button" tabindex="0" aria-label="Play Who do you talk to about your ideas?" data-film="conquien" data-title="Who do you talk to about your ideas?"><video src="films/conquien.mp4" poster="media/conquien.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="mscreen fit-cover" style="left:20.13%;top:41.11%;width:56.32%;height:16.15%;border-radius:2%/3%;-webkit-mask:url(img/mk/m_plinth_0.png) center/100% 100% no-repeat;mask:url(img/mk/m_plinth_0.png) center/100% 100% no-repeat" role="button" tabindex="0" aria-label="Play Who do you talk to about your ideas?" data-film="conquien" data-title="Who do you talk to about your ideas?"><video src="films/conquien.mp4" poster="media/conquien.jpg" muted loop playsinline preload="none"></video></div>
     </div>
       <div class="mtop"><p class="caps">The campaign of ideas · 01</p><h2>Who do you talk to about your ideas?</h2></div>
       <button class="mbtn" type="button" data-film="conquien" data-title="Who do you talk to about your ideas?"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
@@ -610,7 +621,7 @@
   </section>
   <section class="tv-sec gen lite flip" id="ideas3-wrap" data-theme="light" style="--bgi:url(img/bg_plinth_f.jpg)" data-top="#af7d69">
     <div class="scene"><div class="stage">
-      <div class="screen fit-contain" style="left:18.56%;top:38.82%;width:26.34%;height:25.07%;--r:2%/3%;-webkit-mask:url(img/mk/d_plinth_0_f.png) center/100% 100% no-repeat;mask:url(img/mk/d_plinth_0_f.png) center/100% 100% no-repeat" tabindex="0" role="button" aria-label="Play Saturnino draws the method" data-film="cartoon50" data-title="Saturnino draws the method"><video src="films/cartoon50.mp4" poster="media/cartoon50.jpg" muted loop playsinline preload="none"></video><div class="play"><span>Play</span></div></div>
+      <div class="screen fit-cover" style="left:18.56%;top:38.82%;width:26.34%;height:25.07%;--r:2%/3%;-webkit-mask:url(img/mk/d_plinth_0_f.png) center/100% 100% no-repeat;mask:url(img/mk/d_plinth_0_f.png) center/100% 100% no-repeat" tabindex="0" role="button" aria-label="Play Saturnino draws the method" data-film="cartoon50" data-title="Saturnino draws the method"><video src="films/cartoon50.mp4" poster="media/cartoon50.jpg" muted loop playsinline preload="none"></video><div class="play"><span>Play</span></div></div>
     </div></div>
     <div class="tv-copy">
       <p class="caps tv-label">The campaign of ideas · 03</p>
@@ -619,7 +630,7 @@
       <button class="tv-btn" type="button" data-film="cartoon50" data-title="Saturnino draws the method"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
     </div>
     <div class="mscene ink-dark" style="--mbg:url(img/m_plinth_f.jpg)"><div class="mstage">
-      <div class="mscreen fit-contain" style="left:23.55%;top:41.11%;width:56.32%;height:16.15%;border-radius:2%/3%;-webkit-mask:url(img/mk/m_plinth_0_f.png) center/100% 100% no-repeat;mask:url(img/mk/m_plinth_0_f.png) center/100% 100% no-repeat" role="button" tabindex="0" aria-label="Play Saturnino draws the method" data-film="cartoon50" data-title="Saturnino draws the method"><video src="films/cartoon50.mp4" poster="media/cartoon50.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="mscreen fit-cover" style="left:23.55%;top:41.11%;width:56.32%;height:16.15%;border-radius:2%/3%;-webkit-mask:url(img/mk/m_plinth_0_f.png) center/100% 100% no-repeat;mask:url(img/mk/m_plinth_0_f.png) center/100% 100% no-repeat" role="button" tabindex="0" aria-label="Play Saturnino draws the method" data-film="cartoon50" data-title="Saturnino draws the method"><video src="films/cartoon50.mp4" poster="media/cartoon50.jpg" muted loop playsinline preload="none"></video></div>
     </div>
       <div class="mtop"><p class="caps">The campaign of ideas · 03</p><h2>Saturnino draws the method</h2></div>
       <button class="mbtn" type="button" data-film="cartoon50" data-title="Saturnino draws the method"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
@@ -627,7 +638,7 @@
   </section>
   <section class="tv-sec gen lite" id="auraopus-wrap" data-theme="light" style="--bgi:url(img/bg_egg.jpg)" data-top="#a1645c">
     <div class="scene"><div class="stage">
-      <div class="screen fit-contain" style="left:50.37%;top:29.80%;width:32.55%;height:35.46%;--r:22%/28%;-webkit-mask:url(img/mk/d_egg_0.png) center/100% 100% no-repeat;mask:url(img/mk/d_egg_0.png) center/100% 100% no-repeat" tabindex="0" role="button" aria-label="Play Aura × Opus" data-film="higgsopus" data-title="Aura × Opus"><video src="films/higgsopus.mp4" poster="media/higgsopus.jpg" muted loop playsinline preload="none"></video><div class="play"><span>Play</span></div></div>
+      <div class="screen fit-cover" style="left:50.37%;top:29.80%;width:32.55%;height:35.46%;--r:22%/28%;-webkit-mask:url(img/mk/d_egg_0.png) center/100% 100% no-repeat;mask:url(img/mk/d_egg_0.png) center/100% 100% no-repeat" tabindex="0" role="button" aria-label="Play Aura × Opus" data-film="higgsopus" data-title="Aura × Opus"><video src="films/higgsopus.mp4" poster="media/higgsopus.jpg" muted loop playsinline preload="none"></video><div class="play"><span>Play</span></div></div>
     </div></div>
     <div class="tv-copy">
       <p class="caps tv-label">The Spot · Aura Studio</p>
@@ -636,7 +647,7 @@
       <button class="tv-btn" type="button" data-film="higgsopus" data-title="Aura × Opus"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
     </div>
     <div class="mscene ink-dark" style="--mbg:url(img/m_egg.jpg)"><div class="mstage">
-      <div class="mscreen fit-contain" style="left:17.63%;top:37.72%;width:63.82%;height:24.44%;border-radius:22%/30%;-webkit-mask:url(img/mk/m_egg_0.png) center/100% 100% no-repeat;mask:url(img/mk/m_egg_0.png) center/100% 100% no-repeat" role="button" tabindex="0" aria-label="Play Aura × Opus" data-film="higgsopus" data-title="Aura × Opus"><video src="films/higgsopus.mp4" poster="media/higgsopus.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="mscreen fit-cover" style="left:17.63%;top:37.72%;width:63.82%;height:24.44%;border-radius:22%/30%;-webkit-mask:url(img/mk/m_egg_0.png) center/100% 100% no-repeat;mask:url(img/mk/m_egg_0.png) center/100% 100% no-repeat" role="button" tabindex="0" aria-label="Play Aura × Opus" data-film="higgsopus" data-title="Aura × Opus"><video src="films/higgsopus.mp4" poster="media/higgsopus.jpg" muted loop playsinline preload="none"></video></div>
     </div>
       <div class="mtop"><p class="caps">The Spot · Aura Studio</p><h2>Aura × Opus</h2></div>
       <button class="mbtn" type="button" data-film="higgsopus" data-title="Aura × Opus"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
@@ -742,28 +753,6 @@
     </div>
       <div class="mtop"><p class="caps">Artiverse · Side B</p><h2>El arte</h2></div>
       <button class="mbtn" type="button" data-film="elarte" data-title="El arte"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
-    </div><!--/mscene-->
-  </section>
-  <section class="tv-sec gen lite" id="products-wrap" data-theme="light" style="--bgi:url(img/bg_two.jpg)" data-top="#b58767">
-    <div class="scene"><div class="stage">
-      <div class="screen fit-cover" style="left:52.46%;top:9.28%;width:10.57%;height:39.67%;--r:9%/4%;-webkit-mask:url(img/mk/d_two_0.png) center/100% 100% no-repeat;mask:url(img/mk/d_two_0.png) center/100% 100% no-repeat" tabindex="0" role="button" aria-label="Play The biscuits" data-film="galletas" data-title="The biscuits"><video src="films/galletas.mp4" poster="media/galletas.jpg" muted loop playsinline preload="none"></video><div class="play"><span>Play</span></div></div>
-      <div class="screen fit-cover" style="left:72.81%;top:12.96%;width:10.12%;height:37.89%;--r:9%/4%;-webkit-mask:url(img/mk/d_two_1.png) center/100% 100% no-repeat;mask:url(img/mk/d_two_1.png) center/100% 100% no-repeat" tabindex="0" role="button" aria-label="Play Tiritas, waiting list" data-film="tiritas" data-title="Tiritas, waiting list"><video src="films/tiritas.mp4" poster="media/tiritas.jpg" muted loop playsinline preload="none"></video><div class="play"><span>Play</span></div></div>
-      <div class="cap" style="left:57.74%;top:61.95%" data-film="galletas" data-title="The biscuits"><b>01</b>The biscuits</div>
-      <div class="cap" style="left:77.86%;top:63.86%" data-film="tiritas" data-title="Tiritas, waiting list"><b>02</b>Tiritas, waiting list</div>
-    </div></div>
-    <div class="tv-copy">
-      <p class="caps tv-label">The Campaign · Two films</p>
-      <h2>Products that don’t exist</h2>
-      <p class="tv-line">Ads for things nobody has made. Yet.</p>
-    </div>
-    <div class="mscene ink-dark" style="--mbg:url(img/m_two.jpg)"><div class="mstage">
-      <div class="mscreen fit-cover" style="left:22.76%;top:29.99%;width:21.05%;height:24.37%;border-radius:5%/4%;-webkit-mask:url(img/mk/m_two_0.png) center/100% 100% no-repeat;mask:url(img/mk/m_two_0.png) center/100% 100% no-repeat" role="button" tabindex="0" aria-label="Play The biscuits" data-film="galletas" data-title="The biscuits"><video src="films/galletas.mp4" poster="media/galletas.jpg" muted loop playsinline preload="none"></video></div>
-      <div class="mcap below" style="left:33.29%;top:62.35%" data-film="galletas" data-title="The biscuits"><b>01</b>The biscuits</div>
-      <div class="mscreen fit-cover" style="left:55.99%;top:29.99%;width:21.18%;height:24.33%;border-radius:5%/4%;-webkit-mask:url(img/mk/m_two_1.png) center/100% 100% no-repeat;mask:url(img/mk/m_two_1.png) center/100% 100% no-repeat" role="button" tabindex="0" aria-label="Play Tiritas, waiting list" data-film="tiritas" data-title="Tiritas, waiting list"><video src="films/tiritas.mp4" poster="media/tiritas.jpg" muted loop playsinline preload="none"></video></div>
-      <div class="mcap below" style="left:66.58%;top:62.32%" data-film="tiritas" data-title="Tiritas, waiting list"><b>02</b>Tiritas, waiting list</div>
-    </div>
-      <div class="mtop"><p class="caps">The Campaign · Two films</p><h2>Products that don’t exist</h2></div>
-      <button class="mbtn" type="button" data-film="galletas" data-title="The biscuits"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play the campaign</button>
     </div><!--/mscene-->
   </section>
   <section class="tv-sec gen lite" id="munchs-wrap" data-theme="light" style="--bgi:url(img/bg_console.jpg)" data-top="#c3a88d">
