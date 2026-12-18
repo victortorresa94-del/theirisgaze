@@ -1,18 +1,16 @@
 #!/usr/bin/env python3
-"""Social page: grid of every social video + a full-screen vertical feed
-(tap a card, swipe up for the next one, like reels).
+"""Work pages: grid of every piece + a full-screen feed (tap a card, swipe up
+for the next one, like reels). Used on /work/social/ and /work/advertising/.
 
-Idempotent: rewrites the blocks between <!--REELS--> markers in
-work/social/index.html and updates the Social count in the category chips.
-Run from the repo root:  python3 social_reels.py
+Idempotent: rewrites the blocks between <!--REELS--> markers and updates the
+counts in the category chips. Run from the repo root:  python3 reels.py
 """
-import json, re, pathlib, html
+import json, re, pathlib, html, subprocess
 
 ROOT = pathlib.Path(__file__).resolve().parent
-PAGE = ROOT / "work/social/index.html"
 
 # slug, video, poster, title, label (format), client / line
-REELS = [
+SOCIAL = [
     ("elagua", "films/elagua.mp4", "media/elagua.jpg", "El agua", "Short film", "A summer afternoon, told vertically."),
     ("joker", "films/joker.mp4", "media/s_joker.jpg", "Joker vs. Gangster", "Trend · COLORS", "The same stairs, a different colour every cut."),
     ("tobogan", "films/s_tobogan.mp4", "media/s_tobogan.jpg", "Slide over Barcelona", "POV · Phonk", "Jump off a rooftop and land in the pool."),
@@ -33,10 +31,49 @@ REELS = [
     ("monito", "films/s_monito.mp4", "media/s_monito.jpg", "Monito Día · Mollet", "UGC · Monito Día", "Empanadas, a street and a lot of charm."),
 ]
 
+ADVERTISING = [
+    ("duet", "films/duet_yes_v36.mp4", "media/duet_yes.jpg", "Claude Duet", "The Spot · Anthropic (unofficial spec)", "The office that learned to say yes."),
+    ("roadster", "films/tesla_tele.mp4", "media/tesla_tele.jpg", "The Roadster, 1977", "The Spot · Tesla (unofficial spec)", "A car that didn't exist yet, sold on 70s television."),
+    ("ultimahora", "films/a_ultimahora.mp4", "media/a_ultimahora.jpg", "Breaking news", "The Spot · Aether Labs", "The news bulletin that announces your AI partner."),
+    ("conquien", "films/conquien.mp4", "media/conquien.jpg", "Who do you talk to about your ideas?", "The campaign of ideas · 01", "Aether Labs, on the people who listen."),
+    ("maquina", "films/a_maquina.mp4", "media/a_maquina.jpg", "The idea machine", "The campaign of ideas · 02", "An idea, made real before it was finished."),
+    ("saturnino", "films/a_saturnino.mp4", "media/a_saturnino.jpg", "Saturnino draws the method", "The campaign of ideas · 03", "The method, drawn by hand."),
+    ("especialistas", "films/a_especialistas.mp4", "media/a_especialistas.jpg", "You're all AI specialists now", "The Spot · Aether Labs", "A course, the diplomas and the people who took it."),
+    ("encarna", "films/encarna.mp4", "media/encarna.jpg", "Encarna", "The Spot · Aether Labs", "The receptionist who picks up every call."),
+    ("robin", "films/robin.mp4", "media/robin.jpg", "Robin", "The Spot · Aether Labs", "Robin reads your website so you don't have to."),
+    ("aether1977", "films/aether1977.mp4", "media/aether1977.jpg", "Aether, 1977", "Brand film · Aether Labs", "The studio, as if it had opened in 1977."),
+    ("aipartner", "films/aipartner.mp4", "media/aipartner.jpg", "AI Partner", "The Spot · Aether Labs", "Someone in charge of your AI, every single day."),
+    ("auraopus", "films/higgsopus.mp4", "media/higgsopus.jpg", "Aura × Opus", "The Spot · Aura Studio", "Our answer to Higgsfield: Aura, driven by Claude Opus."),
+    ("kmeleon", "films/kmeleon.mp4", "media/kmeleon.jpg", "The signature", "The Spot · Kmeleon", "One signature. The whole story in a single cut."),
+    ("munchs", "films/munchs_v5.mp4", "media/munchs_v5.jpg", "Munch's ASMR", "The Spot · Food", "Close enough to hear it."),
+    ("casalumen", "films/casalumen.mp4", "media/casalumen.jpg", "Casa Lumen", "Brand film · Architecture", "A house told through its light."),
+    ("espana", "films/espana_luz.mp4", "media/espana_luz.jpg", "Spain, in light", "Brand film", "A country seen from above, one light at a time."),
+    ("sabana", "films/artiv_sabana.mp4", "media/artiv_sabana.jpg", "The savannah", "Artiverse · Side B", "A manager hunts a gig; the theatre runs away."),
+    ("western", "films/artiv_western.mp4", "media/artiv_western.jpg", "The western", "Artiverse · Side B", "Wanted: a band. Won by drawing Artiverse."),
+]
+
+# page, list, chip label, card aspect, heading caps
+PAGES = [
+    ("work/social/index.html", SOCIAL, "social", "Social", "9/16", "All social"),
+    ("work/advertising/index.html", ADVERTISING, "advertising", "Advertising", "4/5", "All advertising"),
+]
+# banners that now play the latest cut
+BANNER_SWAP = {"maquina_v4": "a_maquina", "cartoon50": "a_saturnino"}
+
+
+def aspect(path):
+    try:
+        o = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
+                            "-of", "csv=s=x:p=0", str(ROOT / path)], capture_output=True, text=True).stdout.strip()
+        w, h = map(int, o.split("x")[:2])
+        return round(w / h, 4)
+    except Exception:
+        return 0.5625
+
 PLAY = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>'
 
 CSS = r"""<style>/*REELSCSS*/
-#all-social{background:var(--paper);padding:clamp(3.5rem,8vw,6.5rem) clamp(1.25rem,6vw,5rem);position:relative;z-index:2}
+#all-reels{background:var(--paper);padding:clamp(3.5rem,8vw,6.5rem) clamp(1.25rem,6vw,5rem);position:relative;z-index:2}
 .rs-head{max-width:1320px;margin:0 auto 2.2rem}
 .rs-head .caps{margin:0 0 .8rem;color:#5b1322}
 .rs-head h3{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,3.8vw,3.3rem);line-height:1.05;color:#5b1322;margin:0}
@@ -44,7 +81,7 @@ CSS = r"""<style>/*REELSCSS*/
 .rs-grid{max-width:1320px;margin:auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(.7rem,1.4vw,1.2rem)}
 .rs-card{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;color:#5b1322;min-width:0}
 .rs-card:focus-visible .rs-img{outline:3px solid var(--rose);outline-offset:3px}
-.rs-img{position:relative;display:block;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:#e9dccb}
+.rs-img{position:relative;display:block;aspect-ratio:var(--card,9/16);border-radius:12px;overflow:hidden;background:#e9dccb}
 .rs-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
 .rs-card:hover .rs-img img{transform:scale(1.04)}
 .rs-img .rs-p{position:absolute;left:.6rem;bottom:.6rem;width:2rem;height:2rem;border-radius:50%;background:rgba(246,241,230,.92);color:#5b1322;display:flex;align-items:center;justify-content:center}
@@ -81,12 +118,12 @@ CSS = r"""<style>/*REELSCSS*/
 .rv-ui button:focus-visible,.rv-nav button:focus-visible{outline:2px solid #fff}
 .rv-ui svg,.rv-nav svg{width:20px;height:20px}
 .rv-ui .on{display:none}.rv.sound .rv-ui .on{display:block}.rv.sound .rv-ui .off{display:none}
-.rv-nav{position:fixed;right:max(1.2rem,calc(50vw - 26.5dvh - 4.6rem));top:50%;transform:translateY(-50%);z-index:310;display:none;flex-direction:column;gap:.7rem}
+.rv-nav{position:fixed;right:1.4rem;top:50%;transform:translateY(-50%);z-index:310;display:none;flex-direction:column;gap:.7rem}
 .rv-hint{position:fixed;left:50%;bottom:calc(6.5rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:310;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;background:rgba(20,8,6,.55);padding:.55rem .9rem;border-radius:99px;pointer-events:none;transition:opacity .6s ease}
 .rv-hint.gone{opacity:0}
 .rv-hint .k{display:none}
 @media (min-width:761px){
-  .rv-frame{height:94dvh;border-radius:14px}
+  .rv-frame{aspect-ratio:var(--a,.5625);height:auto;width:min(92vw,calc(94dvh * var(--a,.5625)));border-radius:14px}
   .rv-nav{display:flex}
   .rv-hint .t{display:none}.rv-hint .k{display:inline}
   .rv-n{top:1rem}
@@ -99,18 +136,21 @@ html.rv-open,html.rv-open body{overflow:hidden}
 def card(i, r):
     slug, vid, poster, title, label, line = r
     t = html.escape(title)
+    cp = f"media/c_{slug}.jpg"
+    if (ROOT / cp).exists():
+        poster = cp
     return (f'<button class="rs-card" type="button" data-reel="{i}" aria-label="Watch {t}">'
             f'<span class="rs-img"><img src="{poster}" alt="" loading="lazy" decoding="async"><span class="rs-p">{PLAY}</span></span>'
             f'<span class="rs-t">{t}</span><span class="rs-c">{html.escape(label)}</span></button>')
 
 
-def block():
+def block(REELS, ratio, caps):
     cards = "\n      ".join(card(i, r) for i, r in enumerate(REELS))
-    data = json.dumps([dict(s=r[0], v=r[1], p=r[2], t=r[3], l=r[4], d=r[5]) for r in REELS], ensure_ascii=False)
+    data = json.dumps([dict(s=r[0], v=r[1], p=r[2], t=r[3], l=r[4], d=r[5], a=aspect(r[1])) for r in REELS], ensure_ascii=False)
     return f"""<!--REELS-->
-  <section id="all-social" data-theme="light">
+  <section id="all-reels" data-theme="light" style="--card:{ratio}">
     <div class="rs-head">
-      <p class="caps">All social · {len(REELS)} pieces</p>
+      <p class="caps">{caps} · {len(REELS)} pieces</p>
       <h3>Tap one. <em>Swipe up for the next.</em></h3>
     </div>
     <div class="rs-grid">
@@ -118,7 +158,7 @@ def block():
     </div>
   </section>
 
-  <div class="rv" id="rv" hidden role="dialog" aria-modal="true" aria-label="Social reels">
+  <div class="rv" id="rv" hidden role="dialog" aria-modal="true" aria-label="{caps}">
     <div class="rv-feed" id="rvFeed"></div>
     <div class="rv-ui">
       <button type="button" id="rvSnd" aria-label="Sound on or off"><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 8.5a5 5 0 0 1 0 7M19.5 6a8.5 8.5 0 0 1 0 12"/></svg></button>
@@ -152,6 +192,7 @@ JS = r"""<script>/*REELSJS*/
         '<div class="rv-paused">'+PLAY+'</div><div class="rv-bar"><i></i></div>'+
         '<span class="rv-n">'+String(i+1).padStart(2,'0')+' / '+String(R.length).padStart(2,'0')+'</span>'+
         '<div class="rv-info"><p class="caps"></p><h4></h4><p class="d"></p></div></div>';
+      var fr0 = it.querySelector('.rv-frame'); fr0.style.setProperty('--a', r.a || .5625); if((r.a||0) > 1) fr0.classList.add('wide');
       it.querySelector('.caps').textContent = r.l; it.querySelector('h4').textContent = r.t; it.querySelector('.d').textContent = r.d;
       it.querySelector('.rv-frame').addEventListener('click', function(){
         if(+it.dataset.i !== cur) return;
@@ -174,7 +215,6 @@ JS = r"""<script>/*REELSJS*/
     if(cur >= 0) items[cur].classList.remove('paused');
     cur = i;
     var fr = items[i].querySelector('.rv-frame');
-    fr.classList.remove('wide');
     v.pause(); fr.appendChild(v);
     v.src = R[i].v; v.currentTime = 0;
     v.onloadedmetadata = function(){ if(v.videoWidth > v.videoHeight) fr.classList.add('wide'); };
@@ -233,27 +273,29 @@ JS = r"""<script>/*REELSJS*/
 
 
 def main():
-    s = PAGE.read_text(encoding="utf-8")
-    s = re.sub(r"<style>/\*REELSCSS\*/.*?</style>\n?", "", s, flags=re.S)
-    s = re.sub(r"<script>/\*REELSJS\*/.*?</script>\n?", "", s, flags=re.S)
-    s = re.sub(r"<!--REELS-->.*?<!--/REELS-->\n?", "", s, flags=re.S)
-    s = s.replace("</head>", CSS + "\n</head>", 1)
-    assert "<!--/GEN-->" in s
-    s = s.replace("<!--/GEN-->", "<!--/GEN-->\n\n  " + block() + "\n", 1)
-    s = s.replace("</body>", JS + "\n</body>", 1)
-    PAGE.write_text(s, encoding="utf-8")
-    # Social count in the category chips, on every page that has them
-    n = len(REELS)
-    for p in [ROOT / "index.html", *ROOT.glob("work/**/index.html")]:
-        t = p.read_text(encoding="utf-8")
-        t2 = re.sub(r'(href="(?:/work/social/|#social)"[^>]*>Social <span>)\d+(</span>)', rf"\g<1>{n}\2", t)
-        t2 = re.sub(r'(href="/work/social/">See all )\d+', rf"\g<1>{n}", t2)
-        t2 = re.sub(r'(<section class="cat-div" id="social"[^>]*><div class="in">\s*<p class="caps">)[^<]*(</p>)',
-                    rf"\g<1>{n} pieces · swipe through them all\2", t2)
-        if t2 != t:
-            p.write_text(t2, encoding="utf-8")
-            print("count", p.relative_to(ROOT))
-    print("ok", n)
+    for rel, REELS, slug, label, ratio, caps in PAGES:
+        page = ROOT / rel
+        s = page.read_text(encoding="utf-8")
+        s = re.sub(r"<style>/\*REELSCSS\*/.*?</style>\n?", "", s, flags=re.S)
+        s = re.sub(r"<script>/\*REELSJS\*/.*?</script>\n?", "", s, flags=re.S)
+        s = re.sub(r"<!--REELS-->.*?<!--/REELS-->\n?", "", s, flags=re.S)
+        s = s.replace("</head>", CSS + "\n</head>", 1)
+        assert "<!--/GEN-->" in s
+        s = s.replace("<!--/GEN-->", "<!--/GEN-->\n\n  " + block(REELS, ratio, caps) + "\n", 1)
+        s = s.replace("</body>", JS + "\n</body>", 1)
+        page.write_text(s, encoding="utf-8")
+        n = len(REELS)
+        for p in [ROOT / "index.html", *ROOT.glob("work/**/index.html")]:
+            t = p.read_text(encoding="utf-8")
+            t2 = re.sub(rf'(href="(?:/work/{slug}/|#{slug})"[^>]*>{label} <span>)\d+(</span>)', rf"\g<1>{n}\2", t)
+            t2 = re.sub(rf'(href="/work/{slug}/">See all )\d+', rf"\g<1>{n}", t2)
+            t2 = re.sub(rf'(<section class="cat-div" id="{slug}"[^>]*><div class="in">\s*<p class="caps">)[^<]*(</p>)',
+                        rf"\g<1>{n} pieces · swipe through them all\2", t2)
+            for a, b in BANNER_SWAP.items():
+                t2 = t2.replace(f'data-film="{a}"', f'data-film="{b}"').replace(f"films/{a}.mp4", f"films/{b}.mp4").replace(f"media/{a}.jpg", f"media/{b}.jpg")
+            if t2 != t:
+                p.write_text(t2, encoding="utf-8")
+        print("ok", rel, n)
 
 
 if __name__ == "__main__":

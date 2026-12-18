@@ -562,7 +562,7 @@ header.site .mark-white,header.site .wm-white{filter:brightness(0) invert(1)}
 }
 </style>
 <style>/*REELSCSS*/
-#all-social{background:var(--paper);padding:clamp(3.5rem,8vw,6.5rem) clamp(1.25rem,6vw,5rem);position:relative;z-index:2}
+#all-reels{background:var(--paper);padding:clamp(3.5rem,8vw,6.5rem) clamp(1.25rem,6vw,5rem);position:relative;z-index:2}
 .rs-head{max-width:1320px;margin:0 auto 2.2rem}
 .rs-head .caps{margin:0 0 .8rem;color:#5b1322}
 .rs-head h3{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,3.8vw,3.3rem);line-height:1.05;color:#5b1322;margin:0}
@@ -570,7 +570,7 @@ header.site .mark-white,header.site .wm-white{filter:brightness(0) invert(1)}
 .rs-grid{max-width:1320px;margin:auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(.7rem,1.4vw,1.2rem)}
 .rs-card{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;color:#5b1322;min-width:0}
 .rs-card:focus-visible .rs-img{outline:3px solid var(--rose);outline-offset:3px}
-.rs-img{position:relative;display:block;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:#e9dccb}
+.rs-img{position:relative;display:block;aspect-ratio:var(--card,9/16);border-radius:12px;overflow:hidden;background:#e9dccb}
 .rs-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
 .rs-card:hover .rs-img img{transform:scale(1.04)}
 .rs-img .rs-p{position:absolute;left:.6rem;bottom:.6rem;width:2rem;height:2rem;border-radius:50%;background:rgba(246,241,230,.92);color:#5b1322;display:flex;align-items:center;justify-content:center}
@@ -607,12 +607,12 @@ header.site .mark-white,header.site .wm-white{filter:brightness(0) invert(1)}
 .rv-ui button:focus-visible,.rv-nav button:focus-visible{outline:2px solid #fff}
 .rv-ui svg,.rv-nav svg{width:20px;height:20px}
 .rv-ui .on{display:none}.rv.sound .rv-ui .on{display:block}.rv.sound .rv-ui .off{display:none}
-.rv-nav{position:fixed;right:max(1.2rem,calc(50vw - 26.5dvh - 4.6rem));top:50%;transform:translateY(-50%);z-index:310;display:none;flex-direction:column;gap:.7rem}
+.rv-nav{position:fixed;right:1.4rem;top:50%;transform:translateY(-50%);z-index:310;display:none;flex-direction:column;gap:.7rem}
 .rv-hint{position:fixed;left:50%;bottom:calc(6.5rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:310;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;background:rgba(20,8,6,.55);padding:.55rem .9rem;border-radius:99px;pointer-events:none;transition:opacity .6s ease}
 .rv-hint.gone{opacity:0}
 .rv-hint .k{display:none}
 @media (min-width:761px){
-  .rv-frame{height:94dvh;border-radius:14px}
+  .rv-frame{aspect-ratio:var(--a,.5625);height:auto;width:min(92vw,calc(94dvh * var(--a,.5625)));border-radius:14px}
   .rv-nav{display:flex}
   .rv-hint .t{display:none}.rv-hint .k{display:inline}
   .rv-n{top:1rem}
@@ -651,7 +651,7 @@ html.rv-open,html.rv-open body{overflow:hidden}
       <p class="caps"><a href="/">The Iris Gaze</a> · The work</p>
       <h1>Social</h1>
       <p class="lead">Vertical, short, made to be watched twice.</p>
-      <nav class="cat-chips" aria-label="Work by category"><a href="/work/advertising/">Advertising <span>15</span></a><a href="/work/social/" aria-current="page">Social <span>18</span></a><a href="/work/films/">Films <span>1</span></a><a href="/work/series/">Series <span>1</span></a><a href="/work/music-videos/">Music videos <span>1</span></a></nav>
+      <nav class="cat-chips" aria-label="Work by category"><a href="/work/advertising/">Advertising <span>18</span></a><a href="/work/social/" aria-current="page">Social <span>18</span></a><a href="/work/films/">Films <span>1</span></a><a href="/work/series/">Series <span>1</span></a><a href="/work/music-videos/">Music videos <span>1</span></a></nav>
     </div></section>
 
   <!-- WORK: each film plays inside its own television. One screen = The Spot, several = The Campaign -->
@@ -693,7 +693,7 @@ html.rv-open,html.rv-open body{overflow:hidden}
   <!--/GEN-->
 
   <!--REELS-->
-  <section id="all-social" data-theme="light">
+  <section id="all-reels" data-theme="light" style="--card:9/16">
     <div class="rs-head">
       <p class="caps">All social · 18 pieces</p>
       <h3>Tap one. <em>Swipe up for the next.</em></h3>
@@ -720,7 +720,7 @@ html.rv-open,html.rv-open body{overflow:hidden}
     </div>
   </section>
 
-  <div class="rv" id="rv" hidden role="dialog" aria-modal="true" aria-label="Social reels">
+  <div class="rv" id="rv" hidden role="dialog" aria-modal="true" aria-label="All social">
     <div class="rv-feed" id="rvFeed"></div>
     <div class="rv-ui">
       <button type="button" id="rvSnd" aria-label="Sound on or off"><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 8.5a5 5 0 0 1 0 7M19.5 6a8.5 8.5 0 0 1 0 12"/></svg></button>
@@ -732,9 +732,11 @@ html.rv-open,html.rv-open body{overflow:hidden}
     </div>
     <div class="rv-hint" id="rvHint"><span class="t">Swipe up for the next</span><span class="k">Scroll or press ↓ for the next</span></div>
   </div>
-  <script>window.REELS=[{"s": "elagua", "v": "films/elagua.mp4", "p": "media/elagua.jpg", "t": "El agua", "l": "Short film", "d": "A summer afternoon, told vertically."}, {"s": "joker", "v": "films/joker.mp4", "p": "media/s_joker.jpg", "t": "Joker vs. Gangster", "l": "Trend · COLORS", "d": "The same stairs, a different colour every cut."}, {"s": "tobogan", "v": "films/s_tobogan.mp4", "p": "media/s_tobogan.jpg", "t": "Slide over Barcelona", "l": "POV · Phonk", "d": "Jump off a rooftop and land in the pool."}, {"s": "teslaep1", "v": "films/s_teslaep1.mp4", "p": "media/s_teslaep1.jpg", "t": "Tesla explains · Ep. 1", "l": "AI character · Aether Labs", "d": "Nikola Tesla on wireless light, in 20 seconds."}, {"s": "tuex", "v": "films/s_tuex.mp4", "p": "media/s_tuex.jpg", "t": "Your ex", "l": "Comic · Artiverse", "d": "The dossier that turned into a ghost."}, {"s": "lasal", "v": "films/s_lasal.mp4", "p": "media/s_lasal.jpg", "t": "Does salt boil faster?", "l": "Explainer · @aprendiendocosas.ai", "d": "A kitchen myth, settled in a minute."}, {"s": "richy", "v": "films/s_richy.mp4", "p": "media/s_richy.jpg", "t": "Richy's friends · Ep. 1", "l": "Series · Animals", "d": "A parking space with a view."}, {"s": "luisma", "v": "films/s_luisma.mp4", "p": "media/s_luisma.jpg", "t": "Micro naranja", "l": "Trend", "d": "The orange-wall trend, our way."}, {"s": "sebusca", "v": "films/s_sebusca.mp4", "p": "media/s_sebusca.jpg", "t": "Wanted: a fed-up company", "l": "Ad · 1975 · Aether Labs", "d": "A manager from 1975 who has typed it five times."}, {"s": "auraknows", "v": "films/s_auraknows.mp4", "p": "media/s_auraknows.jpg", "t": "Aura knows everything", "l": "Launch · Aura Studio", "d": "Cold open, real office, one product."}, {"s": "maquetitis", "v": "films/s_maquetitis.mp4", "p": "media/s_maquetitis.jpg", "t": "Demo-itis", "l": "Cartoon · Dani Boada", "d": "When you love the demo more than the record."}, {"s": "aetherson", "v": "films/s_aetherson.mp4", "p": "media/s_aetherson.jpg", "t": "Dr. Aetherson dances", "l": "Motion transfer · Aether Labs", "d": "Our AI influencer takes the street."}, {"s": "jomo", "v": "films/s_jomo.mp4", "p": "media/s_jomo.jpg", "t": "JOMO", "l": "Music campaign · Paule", "d": "The glass on the cover fills with the wave."}, {"s": "barba", "v": "films/s_barba.mp4", "p": "media/s_barba.jpg", "t": "15 seconds", "l": "Cartoon · Artiverse", "d": "Day 93, 94, 95… still waiting for the venue."}, {"s": "respuesta", "v": "films/s_respuesta.mp4", "p": "media/s_respuesta.jpg", "t": "Reply to the AI reel", "l": "Reply · Aether Labs", "d": "Somebody said it; we answered in 70s style."}, {"s": "auralogo", "v": "films/s_auralogo.mp4", "p": "media/s_auralogo.jpg", "t": "Our logo, according to AI", "l": "Launch · Aura Studio", "d": "No AI redraws your logo. Aura pastes it."}, {"s": "flaco", "v": "films/s_flaco.mp4", "p": "media/s_flaco.jpg", "t": "El flaco favor", "l": "Talking head + cartoon · Dani Boada", "d": "Thirty cuts, checked word by word."}, {"s": "monito", "v": "films/s_monito.mp4", "p": "media/s_monito.jpg", "t": "Monito Día · Mollet", "l": "UGC · Monito Día", "d": "Empanadas, a street and a lot of charm."}];</script>
+  <script>window.REELS=[{"s": "elagua", "v": "films/elagua.mp4", "p": "media/elagua.jpg", "t": "El agua", "l": "Short film", "d": "A summer afternoon, told vertically.", "a": 0.5625}, {"s": "joker", "v": "films/joker.mp4", "p": "media/s_joker.jpg", "t": "Joker vs. Gangster", "l": "Trend · COLORS", "d": "The same stairs, a different colour every cut.", "a": 1.7778}, {"s": "tobogan", "v": "films/s_tobogan.mp4", "p": "media/s_tobogan.jpg", "t": "Slide over Barcelona", "l": "POV · Phonk", "d": "Jump off a rooftop and land in the pool.", "a": 0.5625}, {"s": "teslaep1", "v": "films/s_teslaep1.mp4", "p": "media/s_teslaep1.jpg", "t": "Tesla explains · Ep. 1", "l": "AI character · Aether Labs", "d": "Nikola Tesla on wireless light, in 20 seconds.", "a": 0.5625}, {"s": "tuex", "v": "films/s_tuex.mp4", "p": "media/s_tuex.jpg", "t": "Your ex", "l": "Comic · Artiverse", "d": "The dossier that turned into a ghost.", "a": 0.5625}, {"s": "lasal", "v": "films/s_lasal.mp4", "p": "media/s_lasal.jpg", "t": "Does salt boil faster?", "l": "Explainer · @aprendiendocosas.ai", "d": "A kitchen myth, settled in a minute.", "a": 0.5625}, {"s": "richy", "v": "films/s_richy.mp4", "p": "media/s_richy.jpg", "t": "Richy's friends · Ep. 1", "l": "Series · Animals", "d": "A parking space with a view.", "a": 0.5625}, {"s": "luisma", "v": "films/s_luisma.mp4", "p": "media/s_luisma.jpg", "t": "Micro naranja", "l": "Trend", "d": "The orange-wall trend, our way.", "a": 0.5625}, {"s": "sebusca", "v": "films/s_sebusca.mp4", "p": "media/s_sebusca.jpg", "t": "Wanted: a fed-up company", "l": "Ad · 1975 · Aether Labs", "d": "A manager from 1975 who has typed it five times.", "a": 0.5625}, {"s": "auraknows", "v": "films/s_auraknows.mp4", "p": "media/s_auraknows.jpg", "t": "Aura knows everything", "l": "Launch · Aura Studio", "d": "Cold open, real office, one product.", "a": 0.5625}, {"s": "maquetitis", "v": "films/s_maquetitis.mp4", "p": "media/s_maquetitis.jpg", "t": "Demo-itis", "l": "Cartoon · Dani Boada", "d": "When you love the demo more than the record.", "a": 0.5625}, {"s": "aetherson", "v": "films/s_aetherson.mp4", "p": "media/s_aetherson.jpg", "t": "Dr. Aetherson dances", "l": "Motion transfer · Aether Labs", "d": "Our AI influencer takes the street.", "a": 0.5625}, {"s": "jomo", "v": "films/s_jomo.mp4", "p": "media/s_jomo.jpg", "t": "JOMO", "l": "Music campaign · Paule", "d": "The glass on the cover fills with the wave.", "a": 0.5625}, {"s": "barba", "v": "films/s_barba.mp4", "p": "media/s_barba.jpg", "t": "15 seconds", "l": "Cartoon · Artiverse", "d": "Day 93, 94, 95… still waiting for the venue.", "a": 0.5625}, {"s": "respuesta", "v": "films/s_respuesta.mp4", "p": "media/s_respuesta.jpg", "t": "Reply to the AI reel", "l": "Reply · Aether Labs", "d": "Somebody said it; we answered in 70s style.", "a": 0.5625}, {"s": "auralogo", "v": "films/s_auralogo.mp4", "p": "media/s_auralogo.jpg", "t": "Our logo, according to AI", "l": "Launch · Aura Studio", "d": "No AI redraws your logo. Aura pastes it.", "a": 0.5625}, {"s": "flaco", "v": "films/s_flaco.mp4", "p": "media/s_flaco.jpg", "t": "El flaco favor", "l": "Talking head + cartoon · Dani Boada", "d": "Thirty cuts, checked word by word.", "a": 0.5625}, {"s": "monito", "v": "films/s_monito.mp4", "p": "media/s_monito.jpg", "t": "Monito Día · Mollet", "l": "UGC · Monito Día", "d": "Empanadas, a street and a lot of charm.", "a": 0.5625}];</script>
   <!--/REELS-->
 
+
+  
 
   
 
@@ -1117,6 +1119,7 @@ html.rv-open,html.rv-open body{overflow:hidden}
         '<div class="rv-paused">'+PLAY+'</div><div class="rv-bar"><i></i></div>'+
         '<span class="rv-n">'+String(i+1).padStart(2,'0')+' / '+String(R.length).padStart(2,'0')+'</span>'+
         '<div class="rv-info"><p class="caps"></p><h4></h4><p class="d"></p></div></div>';
+      var fr0 = it.querySelector('.rv-frame'); fr0.style.setProperty('--a', r.a || .5625); if((r.a||0) > 1) fr0.classList.add('wide');
       it.querySelector('.caps').textContent = r.l; it.querySelector('h4').textContent = r.t; it.querySelector('.d').textContent = r.d;
       it.querySelector('.rv-frame').addEventListener('click', function(){
         if(+it.dataset.i !== cur) return;
@@ -1139,7 +1142,6 @@ html.rv-open,html.rv-open body{overflow:hidden}
     if(cur >= 0) items[cur].classList.remove('paused');
     cur = i;
     var fr = items[i].querySelector('.rv-frame');
-    fr.classList.remove('wide');
     v.pause(); fr.appendChild(v);
     v.src = R[i].v; v.currentTime = 0;
     v.onloadedmetadata = function(){ if(v.videoWidth > v.videoHeight) fr.classList.add('wide'); };
