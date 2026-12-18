@@ -493,6 +493,20 @@
     .mscene .mmenu svg{width:26px;height:26px}
   }
   /*/CARDLOGOCSS*/
+  /*POSTALESCSS*/
+  #postales{position:relative;background:var(--paper);color:var(--ink);padding:clamp(3.5rem,7vw,5.5rem) 0 clamp(2.5rem,5vw,4rem);overflow:hidden}
+  #postales .p-head{text-align:center;padding:0 1.25rem;margin-bottom:clamp(1.6rem,3vw,2.4rem)}
+  #postales .p-head .caps{color:#E25468;margin:0}
+  #postales .p-head h2{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(1.5rem,3.2vw,2.3rem);margin:.5rem 0 0;line-height:1.2}
+  #postales .p-track{display:flex;gap:clamp(.7rem,1.4vw,1.1rem);width:max-content;animation:postales 90s linear infinite}
+  #postales:hover .p-track{animation-play-state:paused}
+  #postales figure{margin:0;flex:0 0 auto;width:clamp(200px,22vw,290px);aspect-ratio:4/5;border-radius:6px;overflow:hidden;background:#eadfcd;box-shadow:0 10px 30px -18px rgba(29,42,46,.55)}
+  #postales figure:nth-child(odd){transform:rotate(-1.2deg)}
+  #postales figure:nth-child(even){transform:rotate(1deg) translateY(10px)}
+  #postales img{width:100%;height:100%;object-fit:cover;display:block}
+  @keyframes postales{to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){#postales .p-track{animation:none;overflow-x:auto;width:auto;padding:0 1.25rem}#postales .p-track [aria-hidden="true"]{display:none}}
+  /*/POSTALESCSS*/
 </style>
 </head>
 <body>
@@ -1045,6 +1059,10 @@
         </div>
       </div>
     </div>
+  </section>
+  <section id="postales" data-theme="light" aria-label="Postcards from The Iris Gaze">
+    <div class="p-head"><p class="caps">Postcards</p><h2>Wherever there is an idea, we leave our gaze.</h2></div>
+    <div class="p-track"><figure><img src="img/ambient/01-shutter.webp" alt="The Iris Gaze seal painted on a shop shutter, butane bottles on the pavement" loading="lazy" decoding="async" width="544" height="680"></figure><figure><img src="img/ambient/02-neon.webp" alt="The Iris Gaze seal in pink neon over an orange vintage TV" loading="lazy" decoding="async" width="544" height="680"></figure><figure><img src="img/ambient/03-van.webp" alt="Cream camper van with The Iris Gaze seal, ready for a shoot" loading="lazy" decoding="async" width="544" height="680"></figure><figure><img src="img/ambient/04-popcorn.webp" alt="Striped popcorn tub with The Iris Gaze seal, film reels and tickets" loading="lazy" decoding="async" width="544" height="680"></figure><figure><img src="img/ambient/05-cafe.webp" alt="Coffee and newspaper at a Madrid café window with The Iris Gaze sticker" loading="lazy" decoding="async" width="544" height="680"></figure><figure><img src="img/ambient/06-clapper.webp" alt="Clapperboard with The Iris Gaze seal on a pink film set" loading="lazy" decoding="async" width="544" height="680"></figure><figure><img src="img/ambient/07-sweatshirt.webp" alt="Cream sweatshirt with The Iris Gaze seal in a 70s living room" loading="lazy" decoding="async" width="544" height="680"></figure><figure><img src="img/ambient/08-poster.webp" alt="The Iris Gaze poster pasted on a green wall with a bicycle" loading="lazy" decoding="async" width="544" height="680"></figure><figure><img src="img/ambient/09-editing.webp" alt="Vintage TV with The Iris Gaze seal on an editing desk" loading="lazy" decoding="async" width="544" height="680"></figure><figure><img src="img/ambient/10-studio.webp" alt="Pink studio with The Iris Gaze rug" loading="lazy" decoding="async" width="544" height="680"></figure><figure><img src="img/ambient/11-linen.webp" alt="Linen shirt with The Iris Gaze label drying in the sun" loading="lazy" decoding="async" width="544" height="680"></figure><figure><img src="img/ambient/12-plaza.webp" alt="Camera bag with The Iris Gaze patch on a bench in a Spanish square" loading="lazy" decoding="async" width="544" height="680"></figure><figure><img src="img/ambient/13-lens.webp" alt="Cinema camera with The Iris Gaze sticker on the lens" loading="lazy" decoding="async" width="544" height="680"></figure><figure><img src="img/ambient/14-livingroom.webp" alt="70s living room with a cream TV set" loading="lazy" decoding="async" width="544" height="680"></figure><figure aria-hidden="true"><img src="img/ambient/01-shutter.webp" alt="" loading="lazy" decoding="async" width="544" height="680"></figure><figure aria-hidden="true"><img src="img/ambient/02-neon.webp" alt="" loading="lazy" decoding="async" width="544" height="680"></figure><figure aria-hidden="true"><img src="img/ambient/03-van.webp" alt="" loading="lazy" decoding="async" width="544" height="680"></figure><figure aria-hidden="true"><img src="img/ambient/04-popcorn.webp" alt="" loading="lazy" decoding="async" width="544" height="680"></figure><figure aria-hidden="true"><img src="img/ambient/05-cafe.webp" alt="" loading="lazy" decoding="async" width="544" height="680"></figure><figure aria-hidden="true"><img src="img/ambient/06-clapper.webp" alt="" loading="lazy" decoding="async" width="544" height="680"></figure><figure aria-hidden="true"><img src="img/ambient/07-sweatshirt.webp" alt="" loading="lazy" decoding="async" width="544" height="680"></figure><figure aria-hidden="true"><img src="img/ambient/08-poster.webp" alt="" loading="lazy" decoding="async" width="544" height="680"></figure><figure aria-hidden="true"><img src="img/ambient/09-editing.webp" alt="" loading="lazy" decoding="async" width="544" height="680"></figure><figure aria-hidden="true"><img src="img/ambient/10-studio.webp" alt="" loading="lazy" decoding="async" width="544" height="680"></figure><figure aria-hidden="true"><img src="img/ambient/11-linen.webp" alt="" loading="lazy" decoding="async" width="544" height="680"></figure><figure aria-hidden="true"><img src="img/ambient/12-plaza.webp" alt="" loading="lazy" decoding="async" width="544" height="680"></figure><figure aria-hidden="true"><img src="img/ambient/13-lens.webp" alt="" loading="lazy" decoding="async" width="544" height="680"></figure><figure aria-hidden="true"><img src="img/ambient/14-livingroom.webp" alt="" loading="lazy" decoding="async" width="544" height="680"></figure></div>
   </section>
 </main>
 
