@@ -468,6 +468,7 @@
   @media (max-width:760px) and (prefers-reduced-motion: no-preference){
     html.fx-stack{scroll-snap-type:none!important}
     .fx-stack .tv-sec{position:sticky!important;top:0;overflow:visible!important;background:transparent!important}
+    .fx-stack .banner.hero{position:sticky!important;top:0;z-index:0;transform-origin:50% 50%;will-change:transform}
     .fx-stack .tv-sec .mscene{transform-origin:50% 50%;overflow:hidden;box-shadow:0 -24px 50px -20px rgba(40,10,8,.45)}
   }
   /*/FXCSS*/
@@ -1072,7 +1073,18 @@ header.site .mark-white,header.site .wm-white{filter:brightness(0) invert(1)}
   if(!secs.length) return;
   var meta=document.querySelector('meta[name="theme-color"]'), cur=-1, vh=window.innerHeight;
   function cl(x){return x<0?0:x>1?1:x}
+  var hero=document.querySelector('.banner.hero');
+  function heroFx(){
+    if(!hero) return;
+    var p=cl(1-secs[0].getBoundingClientRect().top/vh);
+    hero.style.transform=p>0?'scale('+(1-0.09*p).toFixed(4)+')':'';
+    hero.style.filter=p>0?'brightness('+(1-0.5*p).toFixed(3)+')':'';
+    hero.style.borderRadius=p>0?Math.round(28*p)+'px':'';
+    hero.style.overflow=p>0?'hidden':'';
+    hero.style.visibility=p>0.995?'hidden':'';
+  }
   function frame(){
+    heroFx();
     var lead=-1;
     for(var i=0;i<secs.length;i++){
       var s=secs[i], m=s.querySelector('.mscene'); if(!m) continue;
@@ -1115,7 +1127,7 @@ header.site .mark-white,header.site .wm-white{filter:brightness(0) invert(1)}
     a.innerHTML='<img src="img/logo/theirisgaze-sello'+(dark?'-granate':'-crema')+'.svg" alt="">';
     var b=document.createElement('button'); b.type='button'; b.className='mmenu'+(dark?'':' on-dark'); b.setAttribute('aria-label','Open menu'); b.innerHTML=HB;
     b.addEventListener('click',function(e){ e.stopPropagation(); if(tg) tg.click(); });
-    m.appendChild(a); m.appendChild(b);
+    m.appendChild(b);
   });
 })();
 </script>
