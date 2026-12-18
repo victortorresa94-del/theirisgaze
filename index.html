@@ -545,6 +545,11 @@
 .tv-sec.lite.w5.flip .scene::before{background:linear-gradient(270deg,rgba(40,14,10,.42),transparent 52%)}
 header.site .mark-white,header.site .wm-white{filter:brightness(0) invert(1)}
 .w5 .tv-copy h2{font-size:clamp(3.6rem,7.4vw,7.4rem)!important;line-height:.92;letter-spacing:-.02em}
+/* the 70s scenes: no cream veil, a warm shade behind the copy */
+.tv-sec.w5n .scene::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(30,12,8,.55),rgba(30,12,8,.18) 42%,transparent 60%)}
+.tv-sec.w5n .tv-copy{z-index:3}
+.tv-sec.w5n::before{background-image:var(--bgi)!important}
+.mshade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(30,12,8,.55),rgba(30,12,8,.12) 30%,transparent 42%,transparent 78%,rgba(30,12,8,.45))}
 @media (max-width:760px){
   .w5 .mtop h2{font-size:clamp(3.2rem,15vw,4.4rem)!important;line-height:.92;letter-spacing:-.02em}
   .tv-sec.lite.w5::after{background:linear-gradient(180deg,rgba(40,14,10,.45),transparent 34%)}
@@ -600,9 +605,9 @@ header.site .mark-white,header.site .wm-white{filter:brightness(0) invert(1)}
   </section>
 
   <!-- WORK: each film plays inside its own television. One screen = The Spot, several = The Campaign -->
-  <section class="tv-sec tv-spot w5" id="duet-wrap" data-theme="dark" data-top="#964d47">
-    <div class="scene" id="duet"><div class="stage">
-      <div class="screen" tabindex="0" role="button" aria-label="Play the advertising showreel" data-film="reel_advertising" data-title="Advertising — showreel"><video src="films/reel_advertising.mp4" poster="media/reel_advertising.jpg" muted loop playsinline preload="metadata"></video><div class="play"><span>Play film</span></div></div>
+  <section class="tv-sec gen w5 w5n" id="duet-wrap" data-theme="dark" style="--bgi:url(img/n_advertising.jpg)" data-top="#dac4af">
+    <div class="scene"><div class="stage">
+      <div class="screen fit-cover" style="left:56.88%;top:19.61%;width:15.16%;height:19.75%;--r:0;-webkit-mask:url(img/mk/n_advertising.png) center/100% 100% no-repeat;mask:url(img/mk/n_advertising.png) center/100% 100% no-repeat" tabindex="0" role="button" aria-label="Play the advertising showreel" data-film="reel_advertising" data-title="Advertising — showreel"><video src="films/reel_advertising.mp4" poster="media/reel_advertising.jpg" muted loop playsinline preload="metadata"></video><div class="play"><span>Play film</span></div></div>
     </div></div>
     <div class="tv-copy">
       <p class="caps tv-label">Showreel</p>
@@ -611,17 +616,17 @@ header.site .mark-white,header.site .wm-white{filter:brightness(0) invert(1)}
       <button class="tv-btn" type="button" data-film="reel_advertising" data-title="Advertising — showreel"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
       <a class="tv-cat" href="/work/advertising/">See all 15 <svg viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 5h16M12 1l4 4-4 4"/></svg></a>
     </div>
-    <div class="mscene ink-light" style="--mbg:url(img/m_duet.jpg)"><div class="mstage">
-      <div class="mscreen fit-cover" style="left:9.87%;top:29.95%;width:68.36%;height:30.32%;border-radius:7%/9%;-webkit-mask:url(img/mk/m_duet_0.png) center/100% 100% no-repeat;mask:url(img/mk/m_duet_0.png) center/100% 100% no-repeat" role="button" tabindex="0" aria-label="Play the advertising showreel" data-film="reel_advertising" data-title="Advertising — showreel"><video src="films/reel_advertising.mp4" poster="media/reel_advertising.jpg" muted loop playsinline preload="none"></video></div>
-    </div>
+    <div class="mscene ink-light" style="--mbg:url(img/nm_advertising.jpg)"><div class="mstage">
+      <div class="mscreen fit-cover" style="left:38.95%;top:45.08%;width:25.41%;height:10.23%;-webkit-mask:url(img/mk/nm_advertising.png) center/100% 100% no-repeat;mask:url(img/mk/nm_advertising.png) center/100% 100% no-repeat" role="button" tabindex="0" aria-label="Play the advertising showreel" data-film="reel_advertising" data-title="Advertising — showreel"><video src="films/reel_advertising.mp4" poster="media/reel_advertising.jpg" muted loop playsinline preload="none"></video></div>
+    </div><i class="mshade"></i>
       <div class="mtop"><p class="caps">Showreel</p><h2>Advertising</h2><a class="mcat" href="/work/advertising/">See all 15 <svg viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 5h16M12 1l4 4-4 4"/></svg></a></div>
       <button class="mbtn" type="button" data-film="reel_advertising" data-title="Advertising — showreel"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
     </div><!--/mscene-->
   </section>
 
-  <section class="tv-sec gen lite w5" id="elagua-wrap" data-theme="dark" style="--bgi:url(img/bg_tall.jpg)" data-top="#964e35">
+  <section class="tv-sec gen w5 w5n" id="elagua-wrap" data-theme="dark" style="--bgi:url(img/n_social.jpg)" data-top="#a46b43">
     <div class="scene"><div class="stage">
-      <div class="screen fit-cover" style="left:64.73%;top:12.04%;width:15.55%;height:54.21%;--r:4%/2%;-webkit-mask:url(img/mk/d_tall_0.png) center/100% 100% no-repeat;mask:url(img/mk/d_tall_0.png) center/100% 100% no-repeat" tabindex="0" role="button" aria-label="Play the social showreel" data-film="reel_social" data-title="Social — showreel"><video src="films/reel_social.mp4" poster="media/reel_social.jpg" muted loop playsinline preload="none"></video><div class="play"><span>Play</span></div></div>
+      <div class="screen fit-cover" style="left:67.11%;top:12.02%;width:7.89%;height:30.66%;--r:0;-webkit-mask:url(img/mk/n_social.png) center/100% 100% no-repeat;mask:url(img/mk/n_social.png) center/100% 100% no-repeat" tabindex="0" role="button" aria-label="Play the social showreel" data-film="reel_social" data-title="Social — showreel"><video src="films/reel_social.mp4" poster="media/reel_social.jpg" muted loop playsinline preload="none"></video><div class="play"><span>Play</span></div></div>
     </div></div>
     <div class="tv-copy">
       <p class="caps tv-label">Showreel</p>
@@ -630,64 +635,67 @@ header.site .mark-white,header.site .wm-white{filter:brightness(0) invert(1)}
       <button class="tv-btn" type="button" data-film="reel_social" data-title="Social — showreel"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
       <a class="tv-cat" href="/work/social/">See all 2 <svg viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 5h16M12 1l4 4-4 4"/></svg></a>
     </div>
-    <div class="mscene ink-light" style="--mbg:url(img/m_tall.jpg)"><div class="mstage">
-      <div class="mscreen fit-cover" style="left:33.88%;top:25.82%;width:31.91%;height:37.43%;border-radius:4%/2%;-webkit-mask:url(img/mk/m_tall_0.png) center/100% 100% no-repeat;mask:url(img/mk/m_tall_0.png) center/100% 100% no-repeat" role="button" tabindex="0" aria-label="Play the social showreel" data-film="reel_social" data-title="Social — showreel"><video src="films/reel_social.mp4" poster="media/reel_social.jpg" muted loop playsinline preload="none"></video></div>
-    </div>
+    <div class="mscene ink-light" style="--mbg:url(img/nm_social.jpg)"><div class="mstage">
+      <div class="mscreen fit-cover" style="left:54.7%;top:39.69%;width:14.23%;height:17.89%;-webkit-mask:url(img/mk/nm_social.png) center/100% 100% no-repeat;mask:url(img/mk/nm_social.png) center/100% 100% no-repeat" role="button" tabindex="0" aria-label="Play the social showreel" data-film="reel_social" data-title="Social — showreel"><video src="films/reel_social.mp4" poster="media/reel_social.jpg" muted loop playsinline preload="none"></video></div>
+    </div><i class="mshade"></i>
       <div class="mtop"><p class="caps">Showreel</p><h2>Social</h2><a class="mcat" href="/work/social/">See all 2 <svg viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 5h16M12 1l4 4-4 4"/></svg></a></div>
       <button class="mbtn" type="button" data-film="reel_social" data-title="Social — showreel"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
     </div><!--/mscene-->
   </section>
 
-  <section class="tv-sec gen lite flip w5" id="elarte-wrap" data-theme="dark" style="--bgi:url(img/bg_vert_f.jpg)" data-top="#b47262">
+  <section class="tv-sec gen w5 w5n" id="elarte-wrap" data-theme="dark" style="--bgi:url(img/n_films.jpg)" data-top="#050c19">
     <div class="scene"><div class="stage">
-      <div class="screen fit-cover" style="left:26.53%;top:6.71%;width:14.96%;height:55.20%;--r:7%/3.5%;-webkit-mask:url(img/mk/d_vert_0_f.png) center/100% 100% no-repeat;mask:url(img/mk/d_vert_0_f.png) center/100% 100% no-repeat" tabindex="0" role="button" aria-label="Play the films showreel" data-film="reel_films" data-title="Films — showreel"><video src="films/reel_films.mp4" poster="media/reel_films.jpg" muted loop playsinline preload="none"></video><div class="play"><span>Play</span></div></div>
+      <div class="screen fit-cover" style="left:68.12%;top:8.15%;width:31.87%;height:45.17%;--r:0;-webkit-mask:url(img/mk/n_films.png) center/100% 100% no-repeat;mask:url(img/mk/n_films.png) center/100% 100% no-repeat" tabindex="0" role="button" aria-label="Play the films showreel" data-film="reel_films" data-title="Films — showreel"><video src="films/reel_films.mp4" poster="media/reel_films.jpg" muted loop playsinline preload="none"></video><div class="play"><span>Play</span></div></div>
     </div></div>
     <div class="tv-copy">
       <p class="caps tv-label">Showreel</p>
       <h2>Films</h2>
       <p class="tv-line">Stories shot like cinema.</p>
       <button class="tv-btn" type="button" data-film="reel_films" data-title="Films — showreel"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
+      <a class="tv-cat" href="/work/films/">See more <svg viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 5h16M12 1l4 4-4 4"/></svg></a>
     </div>
-    <div class="mscene ink-light" style="--mbg:url(img/m_vert_f.jpg)"><div class="mstage">
-      <div class="mscreen fit-cover" style="left:34.08%;top:22.36%;width:31.78%;height:39.62%;border-radius:3%/2%;-webkit-mask:url(img/mk/m_vert_0_f.png) center/100% 100% no-repeat;mask:url(img/mk/m_vert_0_f.png) center/100% 100% no-repeat" role="button" tabindex="0" aria-label="Play the films showreel" data-film="reel_films" data-title="Films — showreel"><video src="films/reel_films.mp4" poster="media/reel_films.jpg" muted loop playsinline preload="none"></video></div>
-    </div>
-      <div class="mtop"><p class="caps">Showreel</p><h2>Films</h2></div>
+    <div class="mscene ink-light" style="--mbg:url(img/nm_films.jpg)"><div class="mstage">
+      <div class="mscreen fit-cover" style="left:24.17%;top:39.53%;width:65.33%;height:22.11%;-webkit-mask:url(img/mk/nm_films.png) center/100% 100% no-repeat;mask:url(img/mk/nm_films.png) center/100% 100% no-repeat" role="button" tabindex="0" aria-label="Play the films showreel" data-film="reel_films" data-title="Films — showreel"><video src="films/reel_films.mp4" poster="media/reel_films.jpg" muted loop playsinline preload="none"></video></div>
+    </div><i class="mshade"></i>
+      <div class="mtop"><p class="caps">Showreel</p><h2>Films</h2><a class="mcat" href="/work/films/">See more <svg viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 5h16M12 1l4 4-4 4"/></svg></a></div>
       <button class="mbtn" type="button" data-film="reel_films" data-title="Films — showreel"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
     </div><!--/mscene-->
   </section>
 
-  <section class="tv-sec gen lite flip w5" id="hombre-wrap" data-theme="dark" style="--bgi:url(img/bg_wide_f.jpg)" data-top="#a7674d">
+  <section class="tv-sec gen w5 w5n" id="hombre-wrap" data-theme="dark" style="--bgi:url(img/n_series.jpg)" data-top="#bc9677">
     <div class="scene"><div class="stage">
-      <div class="screen fit-cover" style="left:6.96%;top:19.28%;width:51.04%;height:42.63%;--r:1%/2%;-webkit-mask:url(img/mk/d_wide_0_f.png) center/100% 100% no-repeat;mask:url(img/mk/d_wide_0_f.png) center/100% 100% no-repeat" tabindex="0" role="button" aria-label="Play the series showreel" data-film="reel_series" data-title="Series — showreel"><video src="films/reel_series.mp4" poster="media/reel_series.jpg" muted loop playsinline preload="none"></video><div class="play"><span>Play</span></div></div>
+      <div class="screen fit-cover" style="left:82.89%;top:20.72%;width:16.25%;height:38.67%;--r:0;-webkit-mask:url(img/mk/n_series.png) center/100% 100% no-repeat;mask:url(img/mk/n_series.png) center/100% 100% no-repeat" tabindex="0" role="button" aria-label="Play the series showreel" data-film="reel_series" data-title="Series — showreel"><video src="films/reel_series.mp4" poster="media/reel_series.jpg" muted loop playsinline preload="none"></video><div class="play"><span>Play</span></div></div>
     </div></div>
     <div class="tv-copy">
       <p class="caps tv-label">Showreel</p>
       <h2>Series</h2>
       <p class="tv-line">Stories that come back every week.</p>
       <button class="tv-btn" type="button" data-film="reel_series" data-title="Series — showreel"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
+      <a class="tv-cat" href="/work/series/">See more <svg viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 5h16M12 1l4 4-4 4"/></svg></a>
     </div>
-    <div class="mscene ink-light" style="--mbg:url(img/m_wide_f.jpg)"><div class="mstage">
-      <div class="mscreen fit-cover" style="left:6.25%;top:29.91%;width:87.43%;height:26.34%;border-radius:1%/2%;-webkit-mask:url(img/mk/m_wide_0_f.png) center/100% 100% no-repeat;mask:url(img/mk/m_wide_0_f.png) center/100% 100% no-repeat" role="button" tabindex="0" aria-label="Play the series showreel" data-film="reel_series" data-title="Series — showreel"><video src="films/reel_series.mp4" poster="media/reel_series.jpg" muted loop playsinline preload="none"></video></div>
-    </div>
-      <div class="mtop"><p class="caps">Showreel</p><h2>Series</h2></div>
+    <div class="mscene ink-light" style="--mbg:url(img/nm_series.jpg)"><div class="mstage">
+      <div class="mscreen fit-cover" style="left:50.83%;top:39.22%;width:32.32%;height:11.95%;-webkit-mask:url(img/mk/nm_series.png) center/100% 100% no-repeat;mask:url(img/mk/nm_series.png) center/100% 100% no-repeat" role="button" tabindex="0" aria-label="Play the series showreel" data-film="reel_series" data-title="Series — showreel"><video src="films/reel_series.mp4" poster="media/reel_series.jpg" muted loop playsinline preload="none"></video></div>
+    </div><i class="mshade"></i>
+      <div class="mtop"><p class="caps">Showreel</p><h2>Series</h2><a class="mcat" href="/work/series/">See more <svg viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 5h16M12 1l4 4-4 4"/></svg></a></div>
       <button class="mbtn" type="button" data-film="reel_series" data-title="Series — showreel"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
     </div><!--/mscene-->
   </section>
 
-  <section class="tv-sec gen lite flip w5" id="clips-wrap" data-theme="dark" style="--bgi:url(img/bg_console_f.jpg)" data-top="#c3a88d">
+  <section class="tv-sec gen w5 w5n" id="clips-wrap" data-theme="dark" style="--bgi:url(img/n_music.jpg)" data-top="#d6b799">
     <div class="scene"><div class="stage">
-      <div class="screen fit-cover" style="left:24.22%;top:29.21%;width:20.09%;height:27.96%;--r:12%/14%;-webkit-mask:url(img/mk/d_console_0_f.png) center/100% 100% no-repeat;mask:url(img/mk/d_console_0_f.png) center/100% 100% no-repeat" tabindex="0" role="button" aria-label="Play the music videos showreel" data-film="reel_music" data-title="Music videos — showreel"><video src="films/reel_music.mp4" poster="media/reel_music.jpg" muted loop playsinline preload="none"></video><div class="play"><span>Play</span></div></div>
+      <div class="screen fit-cover" style="left:84.22%;top:18.23%;width:13.36%;height:27.76%;--r:0;-webkit-mask:url(img/mk/n_music.png) center/100% 100% no-repeat;mask:url(img/mk/n_music.png) center/100% 100% no-repeat" tabindex="0" role="button" aria-label="Play the music videos showreel" data-film="reel_music" data-title="Music videos — showreel"><video src="films/reel_music.mp4" poster="media/reel_music.jpg" muted loop playsinline preload="none"></video><div class="play"><span>Play</span></div></div>
     </div></div>
     <div class="tv-copy">
       <p class="caps tv-label">Showreel</p>
       <h2>Music videos</h2>
       <p class="tv-line">Songs, sung and shot like nothing else.</p>
       <button class="tv-btn" type="button" data-film="reel_music" data-title="Music videos — showreel"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
+      <a class="tv-cat" href="/work/music-videos/">See more <svg viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 5h16M12 1l4 4-4 4"/></svg></a>
     </div>
-    <div class="mscene ink-light" style="--mbg:url(img/m_console_f.jpg)"><div class="mstage">
-      <div class="mscreen fit-cover" style="left:32.83%;top:36.05%;width:40.20%;height:18.42%;border-radius:10%/12%;-webkit-mask:url(img/mk/m_console_0_f.png) center/100% 100% no-repeat;mask:url(img/mk/m_console_0_f.png) center/100% 100% no-repeat" role="button" tabindex="0" aria-label="Play the music videos showreel" data-film="reel_music" data-title="Music videos — showreel"><video src="films/reel_music.mp4" poster="media/reel_music.jpg" muted loop playsinline preload="none"></video></div>
-    </div>
-      <div class="mtop"><p class="caps">Showreel</p><h2>Music videos</h2></div>
+    <div class="mscene ink-light" style="--mbg:url(img/nm_music.jpg)"><div class="mstage">
+      <div class="mscreen fit-cover" style="left:79.97%;top:43.44%;width:13.95%;height:12.81%;-webkit-mask:url(img/mk/nm_music.png) center/100% 100% no-repeat;mask:url(img/mk/nm_music.png) center/100% 100% no-repeat" role="button" tabindex="0" aria-label="Play the music videos showreel" data-film="reel_music" data-title="Music videos — showreel"><video src="films/reel_music.mp4" poster="media/reel_music.jpg" muted loop playsinline preload="none"></video></div>
+    </div><i class="mshade"></i>
+      <div class="mtop"><p class="caps">Showreel</p><h2>Music videos</h2><a class="mcat" href="/work/music-videos/">See more <svg viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 5h16M12 1l4 4-4 4"/></svg></a></div>
       <button class="mbtn" type="button" data-film="reel_music" data-title="Music videos — showreel"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
     </div><!--/mscene-->
   </section>
