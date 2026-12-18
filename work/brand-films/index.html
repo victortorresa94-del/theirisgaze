@@ -1,0 +1,993 @@
+<!doctype html>
+<html lang="en">
+<head>
+<base href="/" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="theme-color" content="#f6f1e6" />
+<link rel="icon" href="img/logo/theirisgaze-sello.svg" type="image/svg+xml" />
+<link rel="icon" href="img/logo/sello-favicon-32.png" sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" href="img/logo/sello-favicon-180.png" />
+<title>Brand films — The Iris Gaze</title>
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="The Iris Gaze" />
+<meta property="og:title" content="Brand films — The Iris Gaze" />
+<meta property="og:description" content="A boutique creative studio for brands. Spots, campaigns and brand films. An Aether Labs Company." />
+<meta property="og:url" content="https://theirisgaze.com/work/brand-films/" />
+<meta property="og:image" content="https://theirisgaze.com/img/logo/og-sello.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://theirisgaze.com/img/logo/og-sello.jpg" />
+<meta name="description" content="The Iris Gaze is a boutique creative studio for brands. We make ideas visible: spots, campaigns and brand films — one impossible object in an otherwise believable world. An Aether Labs Company." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --teal:#15303c;
+    --teal-deep:#0d212b;
+    --ink:#1d2a2e;
+    --paper:#f6f1e6;
+    --white:#ffffff;
+    --rose:#cf7261;
+    --rose-soft:#e9a794;
+    --pink:#eda9c2;
+    --pink-cloud:#eec0ae;
+    --gold:#c9a24b;
+    --line:rgba(29,42,46,.16);
+    --line-light:rgba(246,241,230,.24);
+    --serif:"Instrument Serif", "Times New Roman", Georgia, serif;
+    --sans:"Archivo", "Helvetica Neue", Arial, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--sans);font-size:16px;line-height:1.6;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  button,[role="button"],select,input,textarea,summary{font-family:inherit}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  ::selection{background:var(--rose);color:#fff}
+
+  .caps{font-family:var(--sans);text-transform:uppercase;letter-spacing:.3em;font-size:.72rem;font-weight:600}
+  .wrap{max-width:1320px;margin:0 auto;padding:0 clamp(1.25rem,4vw,3.5rem)}
+
+  /* ---------- Header: transparent, inside the image ---------- */
+  header.site{
+    position:fixed;top:0;left:0;right:0;z-index:60;
+    background:transparent;border:none;color:#fff;
+    transition:color .45s ease;
+  }
+  header.site.on-light{color:var(--ink)}
+  header.site .bar{
+    display:flex;align-items:center;justify-content:space-between;gap:1rem;
+    padding:1.1rem clamp(1.25rem,4vw,3.5rem);max-width:1440px;margin:0 auto;
+  }
+  .brand{display:inline-flex;align-items:center;gap:.85rem;text-decoration:none;min-height:2.75rem}
+  .brand .mark{position:relative;width:52px;height:34px;flex:0 0 auto}
+  .brand .mark img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .45s ease}
+  .brand .mark .mark-black{opacity:0}
+  header.site.on-light .mark .mark-black{opacity:1}
+  header.site.on-light .mark .mark-white{opacity:0}
+  .brand .brand-name{
+    font-family:var(--sans);font-size:.78rem;font-weight:600;
+    letter-spacing:.34em;text-transform:uppercase;white-space:nowrap;
+  }
+  nav.main{display:flex;gap:clamp(1rem,2.6vw,2.4rem);align-items:center}
+  nav.main a{
+    text-decoration:none;font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;font-weight:500;
+    padding:.6rem .05rem;min-height:2.75rem;display:inline-flex;align-items:center;white-space:nowrap;
+    border-bottom:1px solid transparent;
+  }
+  nav.main a:hover{border-bottom-color:currentColor}
+  .menu-toggle{
+    display:none;background:transparent;border:none;color:inherit;
+    width:2.75rem;height:2.75rem;min-height:2.75rem;cursor:pointer;align-items:center;justify-content:center;flex:0 0 auto;
+  }
+  .menu-toggle svg{width:22px;height:22px;display:block}
+  .menu-toggle .icon-close{display:none}
+  .menu-toggle[aria-expanded="true"] .icon-open{display:none}
+  .menu-toggle[aria-expanded="true"] .icon-close{display:block}
+  header.site.menu-open{color:#fff}
+  header.site.menu-open .mark .mark-white{opacity:1}
+  header.site.menu-open .mark .mark-black{opacity:0}
+
+  /* ---------- Full-screen video banners ---------- */
+  .banner{
+    position:relative;min-height:100svh;overflow:hidden;background:#0a1a22;color:#fff;
+    display:flex;flex-direction:column;justify-content:flex-end;
+  }
+  .banner .b-media{position:absolute;inset:0;z-index:0}
+  .banner .b-media img,.banner .b-media video{
+    width:100%;height:100%;object-fit:cover;object-position:center;display:block;position:absolute;inset:0;
+  }
+  .banner .b-media video{z-index:1}
+  .banner::after{
+    content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:
+      linear-gradient(0deg, rgba(9,24,32,.55), rgba(9,24,32,0) 46%),
+      linear-gradient(180deg, rgba(9,24,32,.30), rgba(9,24,32,0) 26%);
+  }
+  .banner .b-copy{
+    position:relative;z-index:2;width:100%;max-width:1440px;margin:0 auto;
+    padding:6.5rem clamp(1.25rem,4vw,3.5rem) clamp(2.6rem,6vh,4.5rem);
+  }
+  .banner .b-label{
+    margin:0 0 1.1rem;color:rgba(255,255,255,.85);
+    display:flex;align-items:center;gap:1rem;flex-wrap:wrap;
+  }
+  .banner .b-label .dot{width:5px;height:5px;border-radius:50%;background:var(--gold);flex:0 0 auto}
+  .banner h2,.banner h1{
+    font-family:var(--sans);font-weight:600;margin:0;line-height:1.02;letter-spacing:.03em;
+    text-transform:uppercase;
+    font-size:clamp(2.6rem,7vw,5.6rem);max-width:12em;
+  }
+  .banner h2 em,.banner h1 em{font-style:normal}
+  .banner .b-line{
+    font-family:var(--sans);font-weight:400;
+    font-size:clamp(1rem,1.6vw,1.15rem);line-height:1.45;letter-spacing:.01em;
+    margin:1.2rem 0 0;max-width:30em;color:rgba(255,255,255,.92);
+  }
+  .banner .b-cta{margin-top:2.2rem}
+  .btn{
+    display:inline-flex;align-items:center;gap:.7rem;text-decoration:none;cursor:pointer;
+    border:1px solid rgba(255,255,255,.85);border-radius:999px;padding:.85rem 1.7rem;
+    font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;font-weight:600;
+    background:transparent;color:#fff;min-height:2.75rem;
+  }
+  .btn:hover{background:#fff;color:var(--teal-deep)}
+  .btn .arr{font-size:.85rem;letter-spacing:0}
+
+  /* Hero: exactly one phone screen. Version C "cartel de cine" (chosen 12-dec):
+     centred billing like a 70s film poster over the showreel. */
+  .hero{height:100svh;min-height:100svh}
+  .hero::after{
+    background:
+      radial-gradient(ellipse 70% 42% at 50% 72%, rgba(24,5,10,.62), rgba(24,5,10,0) 100%),
+      linear-gradient(0deg, rgba(14,4,8,.62), rgba(14,4,8,0) 48%),
+      linear-gradient(180deg, rgba(9,24,32,.32), rgba(9,24,32,0) 24%);
+  }
+  .hero .b-copy{text-align:center;padding-bottom:clamp(3rem,9vh,5.5rem)}
+  .hero h1{
+    font-family:var(--serif);font-weight:400;text-transform:none;letter-spacing:0;
+    line-height:.82;max-width:none;margin:0 auto;color:var(--paper);font-size:1rem;
+    text-shadow:0 2px 24px rgba(20,4,8,.35);
+  }
+  .hero h1 .l1{display:block;font-size:clamp(1.4rem,3.4vw,3.1rem);text-transform:uppercase;letter-spacing:.045em}
+  /* «visible»: lettering cut straight from dream 3 (chosen 12-dec), transparent WebP/PNG. */
+  .hero h1 .l2{display:block;width:min(25.3vw,25.3rem);margin:.12em auto 0;line-height:0}
+  .hero h1 .l2 img{display:block;width:100%;height:auto}
+  .hero .bill{
+    display:flex;align-items:center;justify-content:center;gap:.9rem;margin:1.3rem auto 0;
+    color:var(--paper);font-size:.64rem;letter-spacing:.3em;padding-left:.3em;
+  }
+  .hero .bill::before,.hero .bill::after{content:"";height:1px;width:clamp(2rem,5vw,4.5rem);background:currentColor;opacity:.75}
+  .hero .b-cta{margin-top:1.6rem}
+  .hero .btn{background:var(--paper);color:#5b1322;border-color:var(--paper)}
+  .hero .btn:hover{background:#fff;border-color:#fff;color:#5b1322}
+  .hero .btn svg{width:18px;height:10px;flex:0 0 auto}
+
+  /* Method steps, over the video */
+  .banner .b-steps{
+    position:relative;z-index:2;width:100%;max-width:1440px;margin:0 auto;
+    padding:0 clamp(1.25rem,4vw,3.5rem) clamp(2.4rem,5vh,3.6rem);
+  }
+  .steps-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;
+    border-top:1px solid var(--line-light);padding-top:1.5rem;
+  }
+  .steps-grid .st .num{font-family:var(--serif);font-style:italic;font-size:1.3rem;color:var(--pink-cloud)}
+  .steps-grid .st h3{font-family:var(--sans);font-weight:600;font-size:1.12rem;margin:.35rem 0 .3rem;line-height:1.2;text-transform:uppercase;letter-spacing:.14em}
+  .steps-grid .st h3 em{font-style:normal}
+  .steps-grid .st p{margin:0;font-size:.9rem;color:rgba(255,255,255,.82)}
+
+  /* ---------- Case detail (under its banner) ---------- */
+  .case-detail{background:var(--teal);color:var(--paper);padding:clamp(4rem,8vw,6.5rem) 0}
+  .case-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4rem}
+  .case-step{border-top:1px solid var(--line-light);padding-top:1.3rem}
+  .case-step .caps{color:var(--pink-cloud)}
+  .case-step h3{font-family:var(--sans);font-weight:600;font-size:1.3rem;margin:.55rem 0 .5rem;line-height:1.3;text-transform:uppercase;letter-spacing:.05em}
+  .case-step h3 em{font-style:normal}
+  .case-step p{margin:0;color:rgba(246,241,230,.85);font-size:.95rem}
+
+  /* ---------- Products: three lines on paper ---------- */
+  #servicios{padding:clamp(4.5rem,9vw,7.5rem) 0}
+  .sec-head{margin-bottom:3rem}
+  .sec-head .caps{color:var(--rose)}
+  .sec-head h2{font-family:var(--sans);font-weight:600;font-size:clamp(1.9rem,4vw,3rem);line-height:1.08;margin:.5rem 0 0;text-transform:uppercase;letter-spacing:.03em}
+  .sec-head h2 em{font-style:normal}
+  .products{display:flex;flex-direction:column}
+  details.product{border-bottom:1px solid var(--line)}
+  details.product:first-child{border-top:1px solid var(--line)}
+  details.product summary{
+    list-style:none;cursor:pointer;display:grid;grid-template-columns:110px 1fr auto;gap:2.2rem;align-items:baseline;
+    padding:2.2rem 0;min-height:2.75rem;
+  }
+  details.product summary::-webkit-details-marker{display:none}
+  details.product summary:hover .pname{color:var(--rose)}
+  .product .pnum{font-family:var(--serif);font-style:italic;font-size:2.2rem;line-height:.9;color:var(--rose)}
+  .product .pname{font-family:var(--sans);font-weight:600;font-size:clamp(1.35rem,2.6vw,2rem);line-height:1.15;transition:color .25s ease;text-transform:uppercase;letter-spacing:.04em}
+  .product .pname em{font-style:normal}
+  .product .pname .dash{color:var(--rose);font-style:normal}
+  .product .pline{font-style:italic}
+  .product .more{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;font-weight:600;color:var(--rose);white-space:nowrap}
+  details.product[open] .more .open-label{display:none}
+  details.product:not([open]) .more .close-label{display:none}
+  .product-detail{padding:0 0 2.4rem calc(110px + 2.2rem);max-width:52rem}
+  .product-detail p{color:#43545a;font-size:.95rem;margin:0 0 1rem;max-width:38em}
+  .product-detail ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+  .product-detail li{font-size:.92rem;padding-left:1.3rem;position:relative;color:var(--ink)}
+  .product-detail li::before{content:"—";position:absolute;left:0;color:var(--rose)}
+  .product-detail .ideal{margin-top:1.2rem;font-size:.9rem;color:#43545a}
+  .product-detail .ideal strong{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.05rem;color:var(--ink)}
+
+  /* ---------- Contact: video under a deep overlay ---------- */
+  #contacto{position:relative;overflow:hidden;background:var(--teal-deep);color:var(--paper);padding:clamp(4.5rem,9vw,7.5rem) 0}
+  #contacto .c-media{position:absolute;inset:0;z-index:0}
+  #contacto .c-media video{width:100%;height:100%;object-fit:cover;display:block}
+  #contacto::after{content:"";position:absolute;inset:0;z-index:1;background:rgba(11,27,36,.88);pointer-events:none}
+  #contacto .wrap{position:relative;z-index:2}
+  #contacto .caps{color:var(--rose-soft)}
+  .contact-phrase{
+    font-family:var(--sans);font-weight:600;font-size:clamp(1.7rem,3.8vw,2.8rem);
+    line-height:1.18;margin:1.2rem 0 3rem;max-width:19em;
+    text-transform:uppercase;letter-spacing:.03em;
+  }
+  .contact-phrase em{font-style:normal;color:var(--rose-soft)}
+  .brief-wrap{max-width:640px}
+  form.brief{display:grid;gap:1.1rem}
+  form.brief label{display:grid;gap:.4rem;font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;font-weight:600;color:var(--pink-cloud)}
+  form.brief input, form.brief select, form.brief textarea{
+    background:rgba(246,241,230,.06);border:1px solid var(--line-light);color:var(--paper);
+    padding:.8rem .95rem;font-size:1rem;border-radius:2px;width:100%;
+  }
+  form.brief textarea{min-height:6.5rem;resize:vertical}
+  form.brief select option{color:#1c2a2e}
+  form.brief input:focus, form.brief select:focus, form.brief textarea:focus{outline:2px solid var(--rose-soft);outline-offset:1px}
+  #contacto .btn{border-color:rgba(255,255,255,.85)}
+  #contacto .btn.solid{background:#fff;color:var(--teal-deep)}
+  #contacto .btn.solid:hover{background:var(--rose-soft);border-color:var(--rose-soft);color:#fff}
+  .brief-out{margin-top:1.4rem;background:rgba(0,0,0,.3);border:1px solid var(--line-light);padding:1.2rem;display:none}
+  .brief-out.show{display:block}
+  .brief-out h3{font-family:var(--sans);font-weight:600;font-size:1.05rem;margin:0 0 .6rem;text-transform:uppercase;letter-spacing:.14em}
+  .brief-out pre{white-space:pre-wrap;font-family:var(--sans);font-size:.88rem;line-height:1.6;margin:0 0 1.1rem;color:rgba(246,241,230,.92)}
+  .brief-actions{display:flex;flex-wrap:wrap;gap:.7rem}
+  .btn.small{padding:.65rem 1.25rem;min-height:2.6rem}
+  .copied{font-size:.8rem;color:var(--rose-soft);align-self:center}
+
+  /* ---------- Footer: the logo on white ---------- */
+  footer.site{
+    background:var(--white);color:var(--ink);text-align:center;
+    padding:clamp(3.5rem,7vw,5.5rem) 0 calc(clamp(3.5rem,7vw,5.5rem) + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  }
+  footer.site .flogo{width:min(220px,56vw);margin:0 auto}
+  footer.site .ftag{margin:1.6rem 0 0;font-family:var(--serif);font-style:italic;font-size:1.25rem;color:#43545a}
+  footer.site .flabs{margin:.9rem 0 0;color:#6b7a7f}
+
+
+  /* ---------- Work: films inside vintage televisions ---------- */
+  .tv-sec{position:relative;background:var(--paper)}
+  .scene{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden}
+  .stage{position:absolute;top:0;height:100%;width:100%;left:50%;transform:translateX(calc(-1 * var(--fx,50%)));background:center/100% 100% no-repeat}
+  .screen{position:absolute;overflow:hidden;background:#000;cursor:pointer;border-radius:var(--r,4%/6%)}
+  .screen video{width:100%;height:100%;object-fit:cover;display:block}
+  .screen .play{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transition:opacity .3s;z-index:2}
+  .screen .play span{background:rgba(246,241,230,.92);color:var(--teal-deep);font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;font-weight:600;padding:.7rem 1.2rem;border-radius:99px}
+  .screen:hover .play,.screen:focus-visible .play{opacity:1}
+  .screen:focus-visible{outline:2px solid var(--paper);outline-offset:4px}
+  .tv-copy{position:absolute;z-index:3}
+  .tv-copy .tv-label{margin:0 0 1rem}
+  .tv-copy h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,5.6vw,5.4rem);line-height:.98;margin:0 0 .3em;letter-spacing:-.01em}
+  .tv-copy .tv-line{font-family:var(--serif);font-style:italic;font-size:clamp(1.1rem,1.7vw,1.6rem);line-height:1.3;margin:0 0 1.6rem;max-width:20em}
+  .tv-btn{display:inline-flex;align-items:center;gap:.7rem;background:var(--paper);color:var(--teal-deep);border:0;border-radius:999px;padding:.85rem 1.6rem;font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;font-weight:600;cursor:pointer;min-height:2.75rem}
+  .tv-btn:hover{background:#fff}
+  .tv-btn svg{width:10px;height:10px}
+  .tv-spot .scene::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(70,25,20,.38),transparent 48%);z-index:1;pointer-events:none}
+  .tv-spot .tv-copy{left:6%;top:50%;transform:translateY(-50%);color:var(--paper);width:32%}
+  #duet .stage{background-image:url(img/bg_duet.jpg)}
+  #duet .screen{left:41.6%;top:15%;width:44%;height:57%;--r:5%/8%}
+  #road .stage{background-image:url(img/bg_road.jpg)}
+  #road .screen{left:46%;top:20.6%;width:33.7%;height:42.4%;--r:3%/4%}
+  #camp .stage{background-image:url(img/bg_camp.jpg)}
+  #camp-wrap .tv-copy{left:0;right:0;top:12%;text-align:center;color:#5b1322}
+  #camp-wrap .tv-copy .tv-line{margin-inline:auto}
+  #camp .s1{left:14.2%;top:51.7%;width:10.3%;height:14.4%;--r:8%/10%}
+  #camp .s2{left:41.3%;top:46.8%;width:13.6%;height:17.8%;--r:6%/8%}
+  #camp .s3{left:74.9%;top:54.5%;width:8.5%;height:12%;--r:8%/10%}
+  .cap{position:absolute;top:70.5%;z-index:3;transform:translateX(-50%);text-align:center;color:#5b1322;font-family:var(--serif);font-size:clamp(.8rem,1.25vw,1.15rem);line-height:1.2;width:20%;cursor:pointer}
+  .cap b{display:block;font-weight:400;font-style:italic;opacity:.7}
+  .tv-between{background:var(--paper);padding:clamp(3.5rem,8vw,7rem) clamp(1.25rem,6vw,5rem);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:2.5rem;align-items:end;max-width:1320px;margin:auto}
+  .tv-between h3{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,3.8vw,3.3rem);line-height:1.05;color:#5b1322;margin:0}
+  .tv-between h3 em{color:var(--rose)}
+  .tv-between p{margin:0;color:#43545a;max-width:34em}
+  #tvDlg{border:0;padding:0;background:transparent;max-width:min(1200px,94vw);width:100%}
+  #tvDlg::backdrop{background:rgba(13,33,43,.9)}
+  #tvDlg video{width:100%;max-height:82vh;display:block;background:#000;border-radius:8px}
+  #tvDlg .tv-bar{display:flex;justify-content:space-between;align-items:center;color:var(--paper);padding:0 0 .8rem;font-family:var(--serif);font-size:1.5rem}
+  #tvDlg button{background:none;border:1px solid rgba(246,241,230,.5);color:var(--paper);border-radius:99px;min-height:2.75rem;padding:0 1.2rem;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;cursor:pointer}
+  @media (max-width:760px){
+    .tv-sec{display:flex;flex-direction:column;padding:6rem 1.25rem 3.2rem;overflow:hidden;isolation:isolate}
+    .tv-sec::before{content:"";position:absolute;inset:-40px;z-index:-1;background:center/cover no-repeat;filter:blur(14px) saturate(1.1)}
+    .tv-sec::after{content:"";position:absolute;inset:0;z-index:-1}
+    #duet-wrap::before{background-image:url(img/bg_duet.jpg)}
+    #road-wrap::before{background-image:url(img/bg_road.jpg)}
+    #camp-wrap::before{background-image:url(img/bg_camp.jpg)}
+    .tv-spot::after{background:linear-gradient(180deg,rgba(60,22,18,.55),rgba(60,22,18,.25) 45%,rgba(60,22,18,.55))}
+    #camp-wrap::after{background:rgba(246,241,230,.35)}
+    .tv-spot .tv-copy,.tv-spot .tvm figcaption{color:var(--paper)!important}
+    .tv-spot .tv-copy h2,.tv-spot .tvm figcaption{text-shadow:0 2px 18px rgba(40,12,10,.45)!important}
+    .tv-sec .scene{display:none}
+    .tv-copy{position:static;transform:none!important;width:auto!important;padding:0 0 1.8rem;text-align:left!important;color:#5b1322;background:none}
+    .tv-copy h2{text-shadow:none!important;font-size:2.7rem}
+    .tv-copy .tv-line{margin:0}
+    .tv-copy .tv-btn{display:none}
+    .tv-sec .tv-mob{display:grid;gap:2.4rem}
+    .tv-between{grid-template-columns:1fr}
+    header.site.on-light.xx{background:rgba(246,241,230,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  }
+
+  .tv-mob{display:none}
+  .tvm{margin:0;cursor:pointer}
+  .tvm-frame{position:relative;aspect-ratio:1.479;background:center/100% 100% no-repeat;border-radius:14px;overflow:hidden;box-shadow:0 24px 40px -22px rgba(30,10,8,.7)}
+  .tvm.wood .tvm-frame{background-image:url(img/tv_wood.jpg)}
+  .tvm.cream .tvm-frame{background-image:url(img/tv_cream.jpg);aspect-ratio:1.468}
+  .tvm-frame video{position:absolute;object-fit:cover;display:block;background:#000}
+  .tvm.wood .tvm-frame video{left:6.4%;top:7.75%;width:74.07%;height:80.28%;border-radius:8%/11%}
+  .tvm.cream .tvm-frame video{left:8.98%;top:11.86%;width:68.78%;height:71.86%;border-radius:3%/4%}
+  .tvm figcaption{margin-top:1.1rem;font-family:var(--serif);color:#5b1322;font-size:1.2rem;line-height:1.25}
+  .tvm figcaption b{font-weight:400;font-style:italic;opacity:.65;margin-right:.45rem}
+  .tvm figcaption .pl{font-size:.8em;margin-right:.5rem}
+
+  /*GENCSS*/
+  .tv-sec.gen.near .stage{background-image:var(--bgi)}
+  .screen.fit-contain video,.tvm-frame video.fit-contain{object-fit:contain;background:#000}
+  .tv-sec.gen .tv-copy{left:6%;top:50%;transform:translateY(-50%);width:34%}
+  .tv-sec.gen.flip .tv-copy{left:auto;right:5%}
+  .tv-sec.lite .tv-copy{color:#5b1322}
+  .tv-sec.lite .scene::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(246,241,230,.42),transparent 46%);z-index:1;pointer-events:none}
+  .tv-sec.lite.flip .scene::before{background:linear-gradient(270deg,rgba(246,241,230,.42),transparent 46%)}
+  .tv-sec.tv-spot.flip .scene::before{background:linear-gradient(270deg,rgba(70,25,20,.38),transparent 48%)}
+  .tv-sec.lite .tv-btn{background:#5b1322;color:var(--paper)}
+  .tv-sec.lite .tv-btn:hover{background:#7a1d30}
+  .tv-sec.gen.top .tv-copy{left:0;right:0;top:9%;transform:none;width:auto;text-align:center}
+  .tv-sec.gen.top .tv-copy .tv-line{margin-inline:auto}
+  .tv-sec.gen.top .scene::before{background:linear-gradient(180deg,rgba(246,241,230,.4),transparent 40%)}
+  .tv-sec.gen .cap{width:16%}
+  .tvm.port .tvm-frame{width:68%;margin-inline:auto}
+  @media (max-width:760px){
+    .tv-sec.gen.near::before{background-image:var(--bgi)}
+    .tv-sec.lite::after{background:rgba(246,241,230,.38)}
+    .tv-sec.gen.flip .tv-copy{right:auto}
+    .tv-sec.gen.top .tv-copy{text-align:left}
+  }
+  /*/GENCSS*/
+
+  /*MCSS*/
+  .mscene{display:none}
+  @media (max-width:760px){
+    .tv-sec{display:block!important;padding:0!important;height:100svh;min-height:580px;overflow:hidden;position:relative}
+    .tv-sec::before,.tv-sec::after{display:none!important}
+    .tv-sec .scene,.tv-sec .tv-copy,.tv-sec .tv-mob{display:none!important}
+    .mscene{display:block;position:absolute;inset:0;overflow:hidden;background:#d9b3a6}
+    .mstage{position:absolute;top:50%;left:50%;height:max(100%,calc(100vw * 16 / 9));aspect-ratio:9/16;transform:translate(-50%,-50%);background:center/100% 100% no-repeat}
+    .tv-sec.near .mstage{background-image:var(--mbg)}
+    .mscreen{position:absolute;overflow:hidden;background:#000;cursor:pointer}
+    .mscreen video{width:100%;height:100%;object-fit:cover;display:block}
+    .mscreen.fit-contain video{object-fit:contain}
+    .mtop{position:absolute;left:6vw;right:6vw;top:calc(66px + env(safe-area-inset-top,0px));z-index:2}
+    .mtop .caps{margin:0 0 .45rem;font-size:.64rem}
+    .mtop h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,9.6vw,2.6rem);line-height:1;margin:0;letter-spacing:-.01em}
+    .ink-dark .mtop,.ink-dark .mline{color:#5b1322}
+    .ink-light .mtop,.ink-light .mline{color:var(--paper);text-shadow:0 1px 14px rgba(50,15,12,.35)}
+    .mbtn{position:absolute;left:50%;bottom:calc(5.5svh + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:2;display:inline-flex;align-items:center;gap:.7rem;background:#5b1322;color:var(--paper);border:0;border-radius:999px;padding:.95rem 1.8rem;font-family:var(--sans);font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;font-weight:600;min-height:2.9rem;box-shadow:0 10px 24px -10px rgba(40,10,8,.55);white-space:nowrap}
+    .mbtn svg{width:10px;height:10px}
+    .mline{position:absolute;left:8vw;right:8vw;bottom:calc(5svh + env(safe-area-inset-bottom,0px));margin:0;text-align:center;font-family:var(--serif);font-style:italic;font-size:1.15rem;z-index:2}
+    .mcap{position:absolute;font-family:var(--serif);font-size:.9rem;line-height:1.15;color:#5b1322;cursor:pointer}
+    .mcap.chip{transform:translateY(-100%);background:rgba(246,241,230,.93);border-radius:8px;padding:.28rem .5rem;font-size:.7rem;line-height:1.2;z-index:2}
+    .mcap.chip b{display:inline;font-size:1em;margin-right:.15rem}
+    .mcap.below{transform:translateX(-50%);width:30%;text-align:center}
+    .mcap b{display:block;font-weight:400;font-style:italic;opacity:.65;font-size:.85em}
+  }
+  /*/MCSS*/
+  /*LOGOCSS*/
+  .brand .mark{width:16px;height:42px}
+  .brand .brand-name{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .brand .wordmark{display:none;position:relative;height:64px;width:64px}
+  .brand .wordmark img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .45s ease}
+  .brand .wordmark .wm-black{opacity:0}
+  header.site.on-light .wordmark .wm-black{opacity:1}
+  header.site.on-light .wordmark .wm-white{opacity:0}
+  header.site.menu-open .wordmark .wm-white{opacity:1}
+  header.site.menu-open .wordmark .wm-black{opacity:0}
+  .brand .mark{display:none}.brand .wordmark{display:block}
+  @media (max-width:760px){.brand .wordmark{height:58px;width:58px}.mtop{top:calc(84px + env(safe-area-inset-top,0px))}}
+  #ideas2-wrap .tv-copy h2{max-width:4.6em}
+  /*/LOGOCSS*/
+  /*SNDCSS*/
+  .snd{width:44px;height:44px;border-radius:50%;border:0;padding:0;display:inline-grid;place-items:center;vertical-align:middle;margin-left:.7rem;background:rgba(91,19,34,.12);color:#5b1322;cursor:pointer;transition:transform .2s,background .2s,color .2s}
+  .tv-spot .tv-copy .snd{background:rgba(246,241,230,.16);color:var(--paper)}
+  .snd svg{width:20px;height:20px}
+  .snd:hover{transform:scale(1.06)}
+  .snd.on,.loud~.snd{background:#5b1322;color:var(--paper)}
+  .loud .play{opacity:0!important}
+  @media (max-width:760px){
+    html{scroll-snap-type:y proximity}
+    .tv-sec{height:100lvh!important;min-height:0!important;scroll-snap-align:start;scroll-snap-stop:always}
+    .tv-between{display:none!important}
+    .mbtn{bottom:calc(100lvh - 100svh + 4.5svh + env(safe-area-inset-bottom,0px))!important}
+    .mscene .snd{position:absolute;z-index:2;right:6vw;bottom:calc(100lvh - 100svh + 4.5svh + env(safe-area-inset-bottom,0px) + 1px);width:2.9rem;height:2.9rem;margin:0;background:rgba(246,241,230,.9);color:#5b1322;box-shadow:0 10px 24px -10px rgba(40,10,8,.55)}
+    .mscene .snd.on{background:#5b1322;color:var(--paper)}
+  }
+  /*/SNDCSS*/
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 960px){
+    .case-steps{grid-template-columns:1fr}
+    .steps-grid{grid-template-columns:1fr 1fr}
+    details.product summary{grid-template-columns:64px 1fr auto;gap:1.2rem}
+    .product-detail{padding-left:calc(64px + 1.2rem)}
+  }
+  @media (max-width: 860px){
+    .menu-toggle{display:inline-flex}
+    nav.main{
+      display:none;position:fixed;inset:0;z-index:-1;
+      background:rgba(11,27,36,.97);
+      flex-direction:column;align-items:flex-start;justify-content:center;gap:.4rem;
+      padding:6rem clamp(1.25rem,4vw,3rem) 3rem;
+    }
+    nav.main.open{display:flex}
+    nav.main a{
+      font-family:var(--sans);text-transform:uppercase;letter-spacing:.22em;font-weight:600;
+      font-size:1.35rem;color:#fff;min-height:3.4rem;border-bottom:none;padding:.2rem 0;
+    }
+    nav.main a:hover{color:var(--rose-soft)}
+  }
+  @media (max-width: 700px){
+    .brand .brand-name{display:none}
+    .brand .mark{width:58px;height:38px}
+    .banner .b-copy{padding-bottom:2.2rem}
+    .banner h2{font-size:clamp(2.1rem,10.5vw,3rem)}
+    .hero h1 .l1{font-size:clamp(2.1rem,10.4vw,2.9rem)}
+    .hero h1 .l2{width:min(80vw,28rem)}
+    .hero .bill{font-size:.6rem;letter-spacing:.2em;gap:.6rem;white-space:nowrap}
+    .hero .bill::before,.hero .bill::after{width:1.3rem}
+    .banner .b-line{font-size:1rem}
+    .steps-grid{gap:1.4rem}
+    details.product summary{grid-template-columns:1fr auto}
+    .product .pnum{display:none}
+    .product-detail{padding-left:0}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+  }
+  /*FXCSS*/
+  @media (max-width:760px) and (prefers-reduced-motion: no-preference){
+    html.fx-stack{scroll-snap-type:none!important}
+    .fx-stack .tv-sec{position:sticky!important;top:0;overflow:visible!important;background:transparent!important}
+    .fx-stack .tv-sec .mscene{transform-origin:50% 50%;overflow:hidden;box-shadow:0 -24px 50px -20px rgba(40,10,8,.45)}
+  }
+  /*/FXCSS*/
+  /*CRTCSS*/
+  /* curved glass: the picture swells a touch and the glass catches light, no noise or scanlines */
+  .screen video,.mscreen video{transform:scale(1.035)}
+  .screen::after,.mscreen::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;border-radius:inherit;
+    background:
+      radial-gradient(120% 90% at 28% 14%,rgba(255,255,255,.20) 0,rgba(255,255,255,.07) 22%,rgba(255,255,255,0) 42%),
+      radial-gradient(140% 120% at 50% 50%,rgba(0,0,0,0) 52%,rgba(0,0,0,.22) 78%,rgba(0,0,0,.55) 100%);
+    box-shadow:inset 0 0 28px 6px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.08)}
+  .screen .play{z-index:3}
+  /*/CRTCSS*/
+  /*CARDLOGOCSS*/
+  @media (max-width:760px){
+    /* phones: the logo and menu travel inside each banner instead of a fixed bar */
+    html.card-logo header.site{position:absolute}
+    html.card-logo header.site.menu-open{position:fixed}
+    .mscene .mlogo{position:absolute;z-index:4;left:calc(1.25rem - 2px);top:calc(1.1rem + env(safe-area-inset-top,0px));display:block;width:58px;height:58px}
+    .mscene .mlogo img{width:100%;height:100%;object-fit:contain;display:block}
+    .mscene .mmenu{position:absolute;z-index:4;right:1rem;top:calc(1.1rem + env(safe-area-inset-top,0px));width:44px;height:44px;display:grid;place-items:center;background:none;border:0;padding:0;color:#5b1322;cursor:pointer}
+    .mscene .mmenu.on-dark{color:#fff}
+    .mscene .mmenu svg{width:26px;height:26px}
+  }
+  /*/CARDLOGOCSS*/
+  /*POSTALESCSS*/
+  #postales{position:relative;background:var(--paper);color:var(--ink);padding:clamp(3.5rem,7vw,5.5rem) 0 clamp(2.5rem,5vw,4rem);overflow:hidden}
+  #postales .p-head{text-align:center;padding:0 1.25rem;margin-bottom:clamp(1.6rem,3vw,2.4rem)}
+  #postales .p-head .caps{color:#E25468;margin:0}
+  #postales .p-head h2{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(1.5rem,3.2vw,2.3rem);margin:.5rem 0 0;line-height:1.2}
+  #postales .p-track{display:flex;gap:clamp(.7rem,1.4vw,1.1rem);width:max-content;animation:postales 90s linear infinite}
+  #postales:hover .p-track{animation-play-state:paused}
+  #postales figure{margin:0;flex:0 0 auto;width:clamp(200px,22vw,290px);aspect-ratio:4/5;border-radius:6px;overflow:hidden;background:#eadfcd;box-shadow:0 10px 30px -18px rgba(29,42,46,.55)}
+  #postales figure:nth-child(odd){transform:rotate(-1.2deg)}
+  #postales figure:nth-child(even){transform:rotate(1deg) translateY(10px)}
+  #postales img{width:100%;height:100%;object-fit:cover;display:block}
+  @keyframes postales{to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){#postales .p-track{animation:none;overflow-x:auto;width:auto;padding:0 1.25rem}#postales .p-track [aria-hidden="true"]{display:none}}
+  /*/POSTALESCSS*/
+</style>
+<style>/*CATSCSS*/
+.tv-cat{display:flex;width:max-content;align-items:center;gap:.55rem;margin-top:1.1rem;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:inherit;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:.25rem;opacity:.85}
+.tv-cat:hover{opacity:1}.tv-cat svg,.mcat svg{width:16px;height:9px}
+.mcat{display:none}
+@media (max-width:760px){.mcat{display:inline-flex;align-items:center;gap:.45rem;margin-top:.7rem;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:inherit;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:.2rem;pointer-events:auto}}
+#categorias{background:var(--paper);padding:clamp(3.5rem,8vw,7rem) clamp(1.25rem,6vw,5rem);position:relative;z-index:2}
+.cat-head{max-width:1320px;margin:0 auto 2.4rem}
+.cat-head .caps{margin:0 0 .8rem;color:#5b1322}
+.cat-head h3{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,3.8vw,3.3rem);line-height:1.05;color:#5b1322;margin:0;max-width:18em}
+.cat-head h3 em{color:var(--rose)}
+.cat-grid{max-width:1320px;margin:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2vw,1.6rem)}
+.cat-card{display:flex;flex-direction:column;text-decoration:none;color:#5b1322}
+.cc-img{display:block;aspect-ratio:4/3;overflow:hidden;border-radius:14px;background:#e9dccb}
+.cc-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+.cat-card:hover .cc-img img{transform:scale(1.04)}
+.cc-t{font-family:var(--serif);font-size:clamp(1.5rem,2.2vw,2rem);margin-top:.8rem;line-height:1}
+.cc-n{font-size:.64rem;letter-spacing:.14em;margin-top:.45rem;color:var(--rose)}
+.cc-b{font-size:.92rem;color:#43545a;margin-top:.35rem}
+@media (max-width:760px){.cat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem .8rem}.cc-b{display:none}.cc-img{border-radius:10px}}
+.cat-hero{background:var(--paper);padding:calc(150px + env(safe-area-inset-top,0px)) clamp(1.25rem,6vw,5rem) clamp(2.5rem,5vw,4rem)}
+.cat-hero .in{max-width:1320px;margin:auto}
+.cat-hero .caps{margin:0 0 .9rem;color:#5b1322}
+.cat-hero .caps a{color:inherit}
+.cat-hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(3rem,8vw,6.5rem);line-height:.95;color:#5b1322;margin:0}
+.cat-hero p.lead{color:#43545a;margin:1rem 0 0;max-width:34em}
+.cat-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.8rem}
+.cat-chips a{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:#5b1322;border:1px solid rgba(91,19,34,.35);border-radius:99px;padding:.55rem .9rem}
+.cat-chips a span{opacity:.55;margin-left:.2rem}
+.cat-chips a[aria-current]{background:#5b1322;color:var(--paper);border-color:#5b1322}
+@media (max-width:760px){.cat-hero{padding-top:calc(120px + env(safe-area-inset-top,0px));min-height:0}}
+</style>
+</head>
+<body>
+
+<!-- MENU: transparent, over the image. No bar, no background, no border. -->
+<header class="site" id="siteHeader">
+  <div class="bar">
+    <a class="brand" href="#top" aria-label="The Iris Gaze — home">
+      <span class="mark" aria-hidden="true">
+        <img class="mark-white" src="img/logo/theirisgaze-sello-crema.svg" alt="" />
+        <img class="mark-black" src="img/logo/theirisgaze-sello.svg" alt="" />
+      </span>
+      <span class="wordmark" aria-hidden="true"><img class="wm-white" src="img/logo/theirisgaze-sello-crema.svg" alt=""><img class="wm-black" src="img/logo/theirisgaze-sello-granate.svg" alt=""></span><span class="brand-name">The Iris Gaze</span>
+    </a>
+    <button class="menu-toggle" type="button" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Open menu">
+      <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+      <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
+    <nav class="main" id="mainNav" aria-label="Main">
+      <a href="/#categorias">Work</a>
+      <a href="/work/campaigns/">Campaigns</a>
+      <a href="/#servicios">Products</a>
+      <a href="/#metodo">Method</a>
+      <a href="#contacto">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="cat-hero" data-theme="light"><div class="in">
+      <p class="caps"><a href="/">The Iris Gaze</a> · The work</p>
+      <h1>Brand films</h1>
+      <p class="lead">A brand, a house, a country — told through light.</p>
+      <nav class="cat-chips" aria-label="Work by category"><a href="/work/spots/">Spots <span>8</span></a><a href="/work/campaigns/">Campaigns <span>4</span></a><a href="/work/brand-films/" aria-current="page">Brand films <span>3</span></a><a href="/work/series/">Series <span>1</span></a><a href="/work/music-videos/">Music videos <span>1</span></a><a href="/work/films-social/">Short films & social <span>3</span></a></nav>
+    </div></section>
+
+  <!-- WORK: each film plays inside its own television. One screen = The Spot, several = The Campaign -->
+  <section class="tv-sec gen lite flip" id="aether1977-wrap" data-theme="light" style="--bgi:url(img/bg_orange_f.jpg)" data-top="#d1bfa6">
+    <div class="scene"><div class="stage">
+      <div class="screen fit-cover" style="left:18.86%;top:23.55%;width:28.35%;height:37.83%;--r:9%/11%;-webkit-mask:url(img/mk/d_orange_0_f.png) center/100% 100% no-repeat;mask:url(img/mk/d_orange_0_f.png) center/100% 100% no-repeat" tabindex="0" role="button" aria-label="Play Aether, 1977" data-film="aether1977" data-title="Aether, 1977"><video src="films/aether1977.mp4" poster="media/aether1977.jpg" muted loop playsinline preload="none"></video><div class="play"><span>Play</span></div></div>
+    </div></div>
+    <div class="tv-copy">
+      <p class="caps tv-label">Brand film · Aether Labs</p>
+      <h2>Aether, 1977</h2>
+      <p class="tv-line">The studio, as if it had opened in 1977.</p>
+      <button class="tv-btn" type="button" data-film="aether1977" data-title="Aether, 1977"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
+    </div>
+    <div class="mscene ink-dark" style="--mbg:url(img/m_orange_f.jpg)"><div class="mstage">
+      <div class="mscreen fit-cover" style="left:28.16%;top:38.32%;width:48.95%;height:21.88%;border-radius:9%/11%;-webkit-mask:url(img/mk/m_orange_0_f.png) center/100% 100% no-repeat;mask:url(img/mk/m_orange_0_f.png) center/100% 100% no-repeat" role="button" tabindex="0" aria-label="Play Aether, 1977" data-film="aether1977" data-title="Aether, 1977"><video src="films/aether1977.mp4" poster="media/aether1977.jpg" muted loop playsinline preload="none"></video></div>
+    </div>
+      <div class="mtop"><p class="caps">Brand film · Aether Labs</p><h2>Aether, 1977</h2></div>
+      <button class="mbtn" type="button" data-film="aether1977" data-title="Aether, 1977"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
+    </div><!--/mscene-->
+  </section>
+
+  <section class="tv-sec gen lite" id="casalumen-wrap" data-theme="light" style="--bgi:url(img/bg_wide.jpg)" data-top="#a7674d">
+    <div class="scene"><div class="stage">
+      <div class="screen fit-cover" style="left:42.00%;top:19.28%;width:51.04%;height:42.63%;--r:1%/2%;-webkit-mask:url(img/mk/d_wide_0.png) center/100% 100% no-repeat;mask:url(img/mk/d_wide_0.png) center/100% 100% no-repeat" tabindex="0" role="button" aria-label="Play Casa Lumen" data-film="casalumen" data-title="Casa Lumen"><video src="films/casalumen.mp4" poster="media/casalumen.jpg" muted loop playsinline preload="none"></video><div class="play"><span>Play</span></div></div>
+    </div></div>
+    <div class="tv-copy">
+      <p class="caps tv-label">Brand film · Architecture</p>
+      <h2>Casa Lumen</h2>
+      <p class="tv-line">A house told through its light.</p>
+      <button class="tv-btn" type="button" data-film="casalumen" data-title="Casa Lumen"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
+    </div>
+    <div class="mscene ink-dark" style="--mbg:url(img/m_wide.jpg)"><div class="mstage">
+      <div class="mscreen fit-cover" style="left:6.32%;top:29.91%;width:87.43%;height:26.34%;border-radius:1%/2%;-webkit-mask:url(img/mk/m_wide_0.png) center/100% 100% no-repeat;mask:url(img/mk/m_wide_0.png) center/100% 100% no-repeat" role="button" tabindex="0" aria-label="Play Casa Lumen" data-film="casalumen" data-title="Casa Lumen"><video src="films/casalumen.mp4" poster="media/casalumen.jpg" muted loop playsinline preload="none"></video></div>
+    </div>
+      <div class="mtop"><p class="caps">Brand film · Architecture</p><h2>Casa Lumen</h2></div>
+      <button class="mbtn" type="button" data-film="casalumen" data-title="Casa Lumen"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
+    </div><!--/mscene-->
+  </section>
+
+  <section class="tv-sec gen lite flip" id="espana-wrap" data-theme="light" style="--bgi:url(img/bg_egg_f.jpg)" data-top="#a1645c">
+    <div class="scene"><div class="stage">
+      <div class="screen fit-cover" style="left:17.08%;top:29.80%;width:32.55%;height:35.46%;--r:22%/28%;-webkit-mask:url(img/mk/d_egg_0_f.png) center/100% 100% no-repeat;mask:url(img/mk/d_egg_0_f.png) center/100% 100% no-repeat" tabindex="0" role="button" aria-label="Play Spain, in light" data-film="espana_luz" data-title="Spain, in light"><video src="films/espana_luz.mp4" poster="media/espana_luz.jpg" muted loop playsinline preload="none"></video><div class="play"><span>Play</span></div></div>
+    </div></div>
+    <div class="tv-copy">
+      <p class="caps tv-label">Brand film</p>
+      <h2>Spain, in light</h2>
+      <p class="tv-line">A country seen from above, one light at a time.</p>
+      <button class="tv-btn" type="button" data-film="espana_luz" data-title="Spain, in light"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
+    </div>
+    <div class="mscene ink-dark" style="--mbg:url(img/m_egg_f.jpg)"><div class="mstage">
+      <div class="mscreen fit-cover" style="left:18.55%;top:37.72%;width:63.82%;height:24.44%;border-radius:22%/30%;-webkit-mask:url(img/mk/m_egg_0_f.png) center/100% 100% no-repeat;mask:url(img/mk/m_egg_0_f.png) center/100% 100% no-repeat" role="button" tabindex="0" aria-label="Play Spain, in light" data-film="espana_luz" data-title="Spain, in light"><video src="films/espana_luz.mp4" poster="media/espana_luz.jpg" muted loop playsinline preload="none"></video></div>
+    </div>
+      <div class="mtop"><p class="caps">Brand film</p><h2>Spain, in light</h2></div>
+      <button class="mbtn" type="button" data-film="espana_luz" data-title="Spain, in light"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
+    </div><!--/mscene-->
+  </section>
+  <!--/GEN-->
+
+  <dialog id="tvDlg" aria-label="Film">
+    <div class="tv-bar"><span id="tvDlgT"></span><button type="button" id="tvDlgX">Close</button></div>
+    <video id="tvDlgV" controls playsinline></video>
+  </dialog>
+
+  <!-- CONTACT: one phrase + the briefing builder, over the hero film -->
+  <section id="contacto" data-theme="dark">
+    <div class="c-media" aria-hidden="true">
+      <video src="media/showreel.mp4" poster="media/showreel.jpg" muted loop playsinline preload="metadata" data-inview-autoplay tabindex="-1"></video>
+    </div>
+    <div class="wrap">
+      <p class="caps" style="margin:0">Contact</p>
+      <p class="contact-phrase">We take on a small number of brands each quarter. <em>Tell us the idea.</em></p>
+      <div class="brief-wrap">
+        <form class="brief" id="briefForm">
+          <label>Your brand
+            <input type="text" id="fBrand" autocomplete="organization" placeholder="Brand or company name" />
+          </label>
+          <label>What do you want to advertise
+            <input type="text" id="fProduct" placeholder="A product, a service, the whole brand…" />
+          </label>
+          <label>What do you need
+            <select id="fGoal">
+              <option value="Launch a product">Launch a product</option>
+              <option value="Get attention / build awareness">Get attention / build awareness</option>
+              <option value="Stand out from the competition">Stand out from the competition</option>
+              <option value="Sell more">Sell more</option>
+              <option value="Make a hard-to-produce idea possible">Make a hard-to-produce idea possible</option>
+              <option value="An ongoing creative studio (Creative Partner)">An ongoing creative studio (Creative Partner)</option>
+            </select>
+          </label>
+          <label>Which product fits you
+            <select id="fPack">
+              <option value="Not sure yet">Not sure yet</option>
+              <option value="01 · The Spot">01 · The Spot — one piece</option>
+              <option value="02 · The Campaign">02 · The Campaign — full campaign</option>
+              <option value="03 · Creative Partner">03 · Creative Partner — ongoing</option>
+            </select>
+          </label>
+          <label>Tell us more
+            <textarea id="fNotes" placeholder="Dates, references, the idea in your head…"></textarea>
+          </label>
+          <div>
+            <button class="btn solid" type="submit">Prepare my briefing <span class="arr">▸</span></button>
+          </div>
+        </form>
+        <div class="brief-out" id="briefOut" aria-live="polite">
+          <h3>Your briefing, ready</h3>
+          <pre id="briefText"></pre>
+          <div class="brief-actions">
+            <button class="btn small" type="button" id="copyBtn">Copy briefing</button>
+            <button class="btn small" type="button" id="dlBtn">Download .txt</button>
+            <span class="copied" id="copiedMsg" role="status"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="postales" data-theme="light" aria-label="Postcards from The Iris Gaze">
+    <div class="p-head"><p class="caps">Postcards</p><h2>Wherever there is an idea, we leave our gaze.</h2></div>
+    <div class="p-track"><figure><img src="img/ambient/01-shutter.webp" alt="The Iris Gaze seal painted on a shop shutter, butane bottles on the pavement" loading="lazy" decoding="async" width="544" height="680"></figure><figure><img src="img/ambient/02-neon.webp" alt="The Iris Gaze seal in pink neon over an orange vintage TV" loading="lazy" decoding="async" width="544" height="680"></figure><figure><img src="img/ambient/03-van.webp" alt="Cream camper van with The Iris Gaze seal, ready for a shoot" loading="lazy" decoding="async" width="544" height="680"></figure><figure><img src="img/ambient/04-popcorn.webp" alt="Striped popcorn tub with The Iris Gaze seal, film reels and tickets" loading="lazy" decoding="async" width="544" height="680"></figure><figure><img src="img/ambient/05-cafe.webp" alt="Coffee and newspaper at a Madrid café window with The Iris Gaze sticker" loading="lazy" decoding="async" width="544" height="680"></figure><figure><img src="img/ambient/06-clapper.webp" alt="Clapperboard with The Iris Gaze seal on a pink film set" loading="lazy" decoding="async" width="544" height="680"></figure><figure><img src="img/ambient/07-sweatshirt.webp" alt="Cream sweatshirt with The Iris Gaze seal in a 70s living room" loading="lazy" decoding="async" width="544" height="680"></figure><figure><img src="img/ambient/08-poster.webp" alt="The Iris Gaze poster pasted on a green wall with a bicycle" loading="lazy" decoding="async" width="544" height="680"></figure><figure><img src="img/ambient/09-editing.webp" alt="Vintage TV with The Iris Gaze seal on an editing desk" loading="lazy" decoding="async" width="544" height="680"></figure><figure><img src="img/ambient/10-studio.webp" alt="Pink studio with The Iris Gaze rug" loading="lazy" decoding="async" width="544" height="680"></figure><figure><img src="img/ambient/11-linen.webp" alt="Linen shirt with The Iris Gaze label drying in the sun" loading="lazy" decoding="async" width="544" height="680"></figure><figure><img src="img/ambient/12-plaza.webp" alt="Camera bag with The Iris Gaze patch on a bench in a Spanish square" loading="lazy" decoding="async" width="544" height="680"></figure><figure><img src="img/ambient/13-lens.webp" alt="Cinema camera with The Iris Gaze sticker on the lens" loading="lazy" decoding="async" width="544" height="680"></figure><figure><img src="img/ambient/14-livingroom.webp" alt="70s living room with a cream TV set" loading="lazy" decoding="async" width="544" height="680"></figure><figure aria-hidden="true"><img src="img/ambient/01-shutter.webp" alt="" loading="lazy" decoding="async" width="544" height="680"></figure><figure aria-hidden="true"><img src="img/ambient/02-neon.webp" alt="" loading="lazy" decoding="async" width="544" height="680"></figure><figure aria-hidden="true"><img src="img/ambient/03-van.webp" alt="" loading="lazy" decoding="async" width="544" height="680"></figure><figure aria-hidden="true"><img src="img/ambient/04-popcorn.webp" alt="" loading="lazy" decoding="async" width="544" height="680"></figure><figure aria-hidden="true"><img src="img/ambient/05-cafe.webp" alt="" loading="lazy" decoding="async" width="544" height="680"></figure><figure aria-hidden="true"><img src="img/ambient/06-clapper.webp" alt="" loading="lazy" decoding="async" width="544" height="680"></figure><figure aria-hidden="true"><img src="img/ambient/07-sweatshirt.webp" alt="" loading="lazy" decoding="async" width="544" height="680"></figure><figure aria-hidden="true"><img src="img/ambient/08-poster.webp" alt="" loading="lazy" decoding="async" width="544" height="680"></figure><figure aria-hidden="true"><img src="img/ambient/09-editing.webp" alt="" loading="lazy" decoding="async" width="544" height="680"></figure><figure aria-hidden="true"><img src="img/ambient/10-studio.webp" alt="" loading="lazy" decoding="async" width="544" height="680"></figure><figure aria-hidden="true"><img src="img/ambient/11-linen.webp" alt="" loading="lazy" decoding="async" width="544" height="680"></figure><figure aria-hidden="true"><img src="img/ambient/12-plaza.webp" alt="" loading="lazy" decoding="async" width="544" height="680"></figure><figure aria-hidden="true"><img src="img/ambient/13-lens.webp" alt="" loading="lazy" decoding="async" width="544" height="680"></figure><figure aria-hidden="true"><img src="img/ambient/14-livingroom.webp" alt="" loading="lazy" decoding="async" width="544" height="680"></figure></div>
+  </section>
+</main>
+
+<footer class="site" data-theme="light">
+  <div class="wrap">
+    <img class="flogo" src="img/logo/theirisgaze-sello.svg" alt="The Iris Gaze — round 70s seal with THE IRIS GAZE lettering" />
+    <p class="ftag">We make ideas visible.</p>
+    <p class="caps flabs">An Aether Labs Company</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Briefing builder
+  var form = document.getElementById('briefForm');
+  var out = document.getElementById('briefOut');
+  var pre = document.getElementById('briefText');
+  var msg = document.getElementById('copiedMsg');
+  var lastBrief = '';
+  function val(id){ return document.getElementById(id).value.trim(); }
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var lines = [
+      'BRIEFING — THE IRIS GAZE',
+      '------------------------',
+      'Brand: ' + (val('fBrand') || '—'),
+      'What it advertises: ' + (val('fProduct') || '—'),
+      'Goal: ' + val('fGoal'),
+      'The Iris Gaze product: ' + val('fPack')
+    ];
+    var notes = val('fNotes');
+    if (notes) lines.push('Notes: ' + notes);
+    lastBrief = lines.join('\n');
+    pre.textContent = lastBrief;
+    out.classList.add('show');
+    msg.textContent = '';
+    out.scrollIntoView({behavior:'smooth', block:'nearest'});
+  });
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    function done(){ msg.textContent = 'Copied. Paste it wherever you want to send it to us.'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(lastBrief).then(done, function(){ msg.textContent = 'Select the text and copy it manually.'; });
+    } else {
+      var r = document.createRange(); r.selectNodeContents(pre);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      try { document.execCommand('copy'); done(); } catch(e){ msg.textContent = 'Select the text and copy it manually.'; }
+    }
+  });
+  document.getElementById('dlBtn').addEventListener('click', function(){
+    var blob = new Blob([lastBrief], {type:'text/plain;charset=utf-8'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'briefing-the-iris-gaze.txt';
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
+  });
+
+  // Hamburger menu (mobile) — full-screen overlay, header stays transparent
+  var header = document.getElementById('siteHeader');
+  var toggle = document.getElementById('menuToggle');
+  var nav = document.getElementById('mainNav');
+  if (toggle && nav) {
+    toggle.addEventListener('click', function(){
+      var open = nav.classList.toggle('open');
+      header.classList.toggle('menu-open', open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    });
+    nav.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click', function(){
+        nav.classList.remove('open');
+        header.classList.remove('menu-open');
+        toggle.setAttribute('aria-expanded','false');
+        toggle.setAttribute('aria-label','Open menu');
+      });
+    });
+  }
+
+  // Header colour: white over video, ink over the light sections — never a background
+  if ('IntersectionObserver' in window) {
+    var tio = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) {
+          header.classList.toggle('on-light', en.target.getAttribute('data-theme') === 'light');
+        }
+      });
+    }, {rootMargin: '-12% 0px -78% 0px'});
+    document.querySelectorAll('[data-theme]').forEach(function(el){ tio.observe(el); });
+  }
+
+  // Videos: respect prefers-reduced-motion; otherwise play only while in view
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion) {
+    document.querySelectorAll('video').forEach(function(v){
+      v.removeAttribute('autoplay');
+      v.pause();
+    });
+  } else if ('IntersectionObserver' in window) {
+    var vio = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        var v = en.target;
+        if (en.isIntersecting) {
+          var p = v.play();
+          if (p && p.catch) p.catch(function(){});
+        } else {
+          v.pause();
+        }
+      });
+    }, {threshold: .3});
+    document.querySelectorAll('video[data-inview-autoplay]').forEach(function(v){ vio.observe(v); });
+  } else {
+    document.querySelectorAll('video[data-inview-autoplay]').forEach(function(v){
+      var p = v.play();
+      if (p && p.catch) p.catch(function(){});
+    });
+  }
+
+  // Work televisions: switch on when in view, open the full film on click
+  (function(){
+    var screens = document.querySelectorAll('.screen');
+    if ('IntersectionObserver' in window) {
+      var sio = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          var v = en.target.querySelector('video');
+          if (en.isIntersecting) { en.target.classList.add('on'); if (!reduceMotion) { var p = v.play(); if (p && p.catch) p.catch(function(){}); } }
+          else { en.target.classList.remove('on'); v.pause(); }
+        });
+      }, {threshold:.35});
+      screens.forEach(function(s){ sio.observe(s); });
+    } else { screens.forEach(function(s){ s.classList.add('on'); }); }
+    // banners near the viewport: load the scene; phone TVs play only in view
+    var gens = document.querySelectorAll('.tv-sec');
+    var mvs = document.querySelectorAll('.mscreen video');
+    if ('IntersectionObserver' in window) {
+      var nio = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){ if (en.isIntersecting) { en.target.classList.add('near'); nio.unobserve(en.target); } });
+      }, {rootMargin:'900px 0px'});
+      gens.forEach(function(g){ nio.observe(g); });
+      var mio = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          var v = en.target;
+          if (en.isIntersecting) { if (!reduceMotion) { var p = v.play(); if (p && p.catch) p.catch(function(){}); } }
+          else { v.pause(); }
+        });
+      }, {threshold:.3});
+      mvs.forEach(function(v){ mio.observe(v); });
+    } else { gens.forEach(function(g){ g.classList.add('near'); }); }
+    var dlg = document.getElementById('tvDlg'), dv = document.getElementById('tvDlgV'), dt = document.getElementById('tvDlgT');
+    function openFilm(el){
+      dt.textContent = el.getAttribute('data-title');
+      dv.src = 'films/' + el.getAttribute('data-film') + '.mp4';
+      if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open','');
+      var p = dv.play(); if (p && p.catch) p.catch(function(){});
+    }
+    function closeFilm(){ dv.pause(); dv.removeAttribute('src'); dv.load(); if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
+    document.querySelectorAll('[data-film]').forEach(function(el){
+      el.addEventListener('click', function(){ openFilm(el); });
+      el.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openFilm(el); } });
+    });
+    document.getElementById('tvDlgX').addEventListener('click', closeFilm);
+    dlg.addEventListener('click', function(e){ if (e.target === dlg) closeFilm(); });
+    dlg.addEventListener('cancel', function(e){ e.preventDefault(); closeFilm(); });
+  })();
+})();
+</script>
+<script>/*SNDJS*/
+(function(){
+  var OFF='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+  var ON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+  var live=null;
+  function quiet(box){
+    if(!box) return; var v=box.querySelector('video'), b=box._snd;
+    v.muted=true; box.classList.remove('loud'); if(b) b.classList.remove('on'); if(b) b.innerHTML=OFF; b.setAttribute('aria-label','Sound on');
+    if(live===box) live=null;
+  }
+  function loud(box){
+    if(live&&live!==box) quiet(live);
+    var v=box.querySelector('video'), b=box._snd;
+    v.muted=false; if(v.paused){ var p=v.play(); if(p&&p.catch)p.catch(function(){}); }
+    box.classList.add('loud'); b.classList.add('on'); b.innerHTML=ON; b.setAttribute('aria-label','Sound off'); live=box;
+  }
+  var boxes=[];
+  var io='IntersectionObserver' in window ? new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(!e.isIntersecting){ if(e.target===live) quiet(live); var v=e.target.querySelector('video'); if(v && v.currentTime>0){ v.pause(); try{ v.currentTime=0; }catch(_){} } } });
+  },{threshold:0}) : null;
+  document.querySelectorAll('.screen[data-film],.mscreen[data-film]').forEach(function(box){ if(io) io.observe(box); });
+  function addBtn(play, box){
+    if(!play||!box) return;
+    var b=document.createElement('button'); b.type='button'; b.className='snd'; b.innerHTML=OFF; b.setAttribute('aria-label','Sound on');
+    b.addEventListener('click',function(e){ e.stopPropagation(); e.preventDefault(); if(live===box) quiet(box); else loud(box); });
+    box._snd=b; play.insertAdjacentElement('afterend',b);
+  }
+  document.querySelectorAll('.tv-sec').forEach(function(sec){
+    addBtn(sec.querySelector('.mbtn'), sec.querySelector('.mscreen[data-film]'));
+    addBtn(sec.querySelector('.tv-copy .tv-btn'), sec.querySelector('.scene .screen[data-film]'));
+  });
+  document.querySelectorAll('[data-film]').forEach(function(el){ el.addEventListener('click',function(){ if(live) quiet(live); }); });
+  // phone: paint Safari's bars and the page edge with the visible banner's wall colour
+  var meta=document.querySelector('meta[name="theme-color"]'), base=meta.getAttribute('content');
+  var mq=window.matchMedia('(max-width:760px)');
+  if('IntersectionObserver' in window){
+    var tio=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(!mq.matches) return;
+        if(e.isIntersecting){ var c=e.target.getAttribute('data-top')||base; meta.setAttribute('content',c); document.documentElement.style.backgroundColor=c; }
+      });
+    },{rootMargin:'-45% 0px -45% 0px'});
+    document.querySelectorAll('.tv-sec[data-top]').forEach(function(s){ tio.observe(s); });
+    var hero=document.querySelector('.banner.hero');
+    if(hero){ new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ meta.setAttribute('content',base); document.documentElement.style.backgroundColor=''; } }); },{rootMargin:'-45% 0px -45% 0px'}).observe(hero); }
+  }
+})();
+</script>
+<script>/*FXJS*/
+(function(){
+  var mq=window.matchMedia('(max-width:760px)');
+  if(!mq.matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.documentElement.classList.add('fx-stack');
+  var secs=[].slice.call(document.querySelectorAll('.tv-sec'));
+  if(!secs.length) return;
+  var meta=document.querySelector('meta[name="theme-color"]'), cur=-1, vh=window.innerHeight;
+  function cl(x){return x<0?0:x>1?1:x}
+  function frame(){
+    var lead=-1;
+    for(var i=0;i<secs.length;i++){
+      var s=secs[i], m=s.querySelector('.mscene'); if(!m) continue;
+      var top=s.getBoundingClientRect().top;
+      var n=secs[i+1], nt=n?n.getBoundingClientRect().top:vh;
+      var p=cl(1-nt/vh), q=cl(1-top/vh);
+      if(top<=vh*0.5) lead=i;
+      m.style.transform=p>0?'scale('+(1-0.09*p).toFixed(4)+')':'';
+      m.style.filter=p>0?'brightness('+(1-0.5*p).toFixed(3)+')':'';
+      var r=top>1?Math.round(28*(1-q)):Math.round(28*p);
+      m.style.borderRadius=r?r+'px':'';
+      // a banner fully covered by the next one stops, mutes and rewinds; it plays again when uncovered
+      // fully covered: hide it (frees its layer) and unload its film (frees the decoder); restore when uncovered
+      var covered=p>0.995, v=s.querySelector('.mscreen video');
+      if(covered && !s._fxoff){
+        s._fxoff=true; s.style.visibility='hidden'; s.classList.remove('near');
+        if(v){ var b=s.querySelector('.snd.on'); if(b) b.click(); v.pause(); if(v.getAttribute('src')){ v.dataset.src=v.getAttribute('src'); v.removeAttribute('src'); v.load(); } }
+      } else if(!covered && s._fxoff){
+        s._fxoff=false; s.style.visibility=''; s.classList.add('near');
+        if(v && v.dataset.src){ v.setAttribute('src',v.dataset.src); delete v.dataset.src; v.load(); var pr=v.play(); if(pr&&pr.catch)pr.catch(function(){}); }
+      }
+    }
+    if(lead!==cur && meta){ cur=lead; var c=lead>=0?secs[lead].getAttribute('data-top'):null; if(c){ meta.setAttribute('content',c); document.documentElement.style.backgroundColor=c; } }
+  }
+  var ticking=false;
+  window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; requestAnimationFrame(function(){ ticking=false; frame(); }); } },{passive:true});
+  window.addEventListener('resize',function(){ vh=window.innerHeight; frame(); });
+  frame();
+})();
+</script>
+<script>/*CARDLOGO*/
+(function(){
+  if(!window.matchMedia('(max-width:760px)').matches) return;
+  var tg=document.getElementById('menuToggle');
+  var HB='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>';
+  document.documentElement.classList.add('card-logo');
+  document.querySelectorAll('.tv-sec .mscene').forEach(function(m){
+    var dark=m.classList.contains('ink-dark');
+    var a=document.createElement('a'); a.className='mlogo'; a.href='#top'; a.setAttribute('aria-label','The Iris Gaze — home');
+    a.innerHTML='<img src="img/logo/theirisgaze-sello'+(dark?'-granate':'-crema')+'.svg" alt="">';
+    var b=document.createElement('button'); b.type='button'; b.className='mmenu'+(dark?'':' on-dark'); b.setAttribute('aria-label','Open menu'); b.innerHTML=HB;
+    b.addEventListener('click',function(e){ e.stopPropagation(); if(tg) tg.click(); });
+    m.appendChild(a); m.appendChild(b);
+  });
+})();
+</script>
+<script>/*MEMJS*/
+(function(){
+  // phones: only the banners around the screen keep their scene picture and film in memory
+  if(!window.matchMedia('(max-width:760px)').matches || !('IntersectionObserver' in window)) return;
+  var secs=[].slice.call(document.querySelectorAll('.tv-sec'));
+  var near=new IntersectionObserver(function(es){
+    es.forEach(function(e){ e.target.classList.toggle('near', e.isIntersecting); });
+  },{rootMargin:'100% 0px'});
+  var films=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      var v=e.target;
+      if(e.isIntersecting){ if(v.dataset.src){ v.setAttribute('src',v.dataset.src); delete v.dataset.src; v.load(); } }
+      else if(v.getAttribute('src')){
+        var box=v.closest('.mscreen'); if(box && box._snd && box._snd.classList.contains('on')) box._snd.click();
+        v.pause(); v.dataset.src=v.getAttribute('src'); v.removeAttribute('src'); v.load();
+      }
+    });
+  },{rootMargin:'50% 0px'});
+  secs.forEach(function(s){ near.observe(s); });
+  document.querySelectorAll('.mscreen video').forEach(function(v){ films.observe(v); });
+  // the contact backdrop shows its poster on phones instead of a second 1080p film
+  document.querySelectorAll('.c-media video').forEach(function(v){ var i=document.createElement('img'); i.src=v.getAttribute('poster'); i.alt=''; i.setAttribute('style','position:absolute;inset:0;width:100%;height:100%;object-fit:cover'); v.pause(); v.removeAttribute('src'); v.load(); v.replaceWith(i); });
+  // the hero film only runs while the hero is on screen
+  var hv=document.querySelector('.banner.hero video');
+  if(hv){ new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var p=hv.play(); if(p&&p.catch)p.catch(function(){}); } else hv.pause(); }); },{threshold:0}).observe(hv); }
+})();
+</script>
+</body>
+</html>
