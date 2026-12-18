@@ -539,6 +539,18 @@
 .cat-chips a span{opacity:.55;margin-left:.2rem}
 .cat-chips a[aria-current]{background:#5b1322;color:var(--paper);border-color:#5b1322}
 @media (max-width:760px){.cat-hero{padding-top:calc(120px + env(safe-area-inset-top,0px));min-height:0}}
+/* home: logo and copy in white over every banner */
+.w5 .tv-copy{color:#fff!important;text-shadow:0 2px 22px rgba(40,10,8,.55)}
+.w5 .tv-copy .tv-line{color:#fff!important}
+.tv-sec.lite.w5 .scene::before{background:linear-gradient(90deg,rgba(40,14,10,.42),transparent 52%)}
+.tv-sec.lite.w5.flip .scene::before{background:linear-gradient(270deg,rgba(40,14,10,.42),transparent 52%)}
+header.site .mark-white,header.site .wm-white{filter:brightness(0) invert(1)}
+@media (max-width:760px){
+  .tv-sec.lite.w5::after{background:linear-gradient(180deg,rgba(40,14,10,.45),transparent 34%)}
+  .w5 .mtop,.w5 .mtop *{color:#fff!important;text-shadow:0 1px 18px rgba(40,10,8,.6)}
+  .w5 .mscene .mlogo img{filter:brightness(0) invert(1)}
+  .w5 .mscene .mmenu{color:#fff}
+}
 </style>
 </head>
 <body>
