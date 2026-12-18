@@ -561,6 +561,65 @@ header.site .mark-white,header.site .wm-white{filter:brightness(0) invert(1)}
   .w5 .mscene .mmenu{color:#fff}
 }
 </style>
+<style>/*REELSCSS*/
+#all-reels{background:var(--paper);padding:clamp(3.5rem,8vw,6.5rem) clamp(1.25rem,6vw,5rem);position:relative;z-index:2}
+.rs-head{max-width:1320px;margin:0 auto 2.2rem}
+.rs-head .caps{margin:0 0 .8rem;color:#5b1322}
+.rs-head h3{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,3.8vw,3.3rem);line-height:1.05;color:#5b1322;margin:0}
+.rs-head h3 em{color:var(--rose)}
+.rs-grid{max-width:1320px;margin:auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(.7rem,1.4vw,1.2rem)}
+.rs-card{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;color:#5b1322;min-width:0}
+.rs-card:focus-visible .rs-img{outline:3px solid var(--rose);outline-offset:3px}
+.rs-img{position:relative;display:block;aspect-ratio:var(--card,9/16);border-radius:12px;overflow:hidden;background:#e9dccb}
+.rs-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+.rs-card:hover .rs-img img{transform:scale(1.04)}
+.rs-img .rs-p{position:absolute;left:.6rem;bottom:.6rem;width:2rem;height:2rem;border-radius:50%;background:rgba(246,241,230,.92);color:#5b1322;display:flex;align-items:center;justify-content:center}
+.rs-img .rs-p svg{width:10px;height:10px;margin-left:2px}
+.rs-t{font-family:var(--serif);font-size:clamp(1.05rem,1.5vw,1.3rem);line-height:1.05;margin-top:.55rem}
+.rs-c{font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;margin-top:.3rem;color:var(--rose)}
+@media (max-width:1100px){.rs-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:760px){.rs-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem .7rem}.rs-img{border-radius:10px}}
+
+/* the full-screen feed */
+.rv{position:fixed;inset:0;z-index:300;background:#140a08;color:#fff}
+.rv[hidden]{display:none}
+.rv-feed{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rv-feed::-webkit-scrollbar{display:none}
+.rv-item{position:relative;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.rv-frame{position:relative;height:100%;aspect-ratio:9/16;max-width:100%;background:#000;overflow:hidden}
+.rv-frame>img,.rv-frame>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.rv-frame>video{z-index:1}
+.rv-frame.wide>video{object-fit:contain}
+.rv-frame.wide>img{filter:blur(22px) brightness(.55);transform:scale(1.15)}
+@media (max-width:760px){.rv-frame{width:100%;aspect-ratio:auto}}
+.rv-info{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:5rem 1.1rem calc(1.4rem + env(safe-area-inset-bottom,0px));background:linear-gradient(0deg,rgba(20,8,6,.78),rgba(20,8,6,0));pointer-events:none}
+.rv-info .caps{margin:0 0 .45rem;color:rgba(255,255,255,.82);font-size:.6rem}
+.rv-info h4{font-family:var(--serif);font-weight:400;font-size:2rem;line-height:1;margin:0}
+.rv-info p{margin:.45rem 0 0;font-size:.88rem;line-height:1.35;color:rgba(255,255,255,.88);max-width:26em}
+.rv-n{position:absolute;top:calc(1rem + env(safe-area-inset-top,0px));left:1.1rem;z-index:4;font-size:.62rem;letter-spacing:.2em;color:rgba(255,255,255,.8)}
+.rv-bar{position:absolute;left:0;right:0;bottom:0;height:3px;z-index:4;background:rgba(255,255,255,.18)}
+.rv-bar i{display:block;height:100%;width:0;background:var(--rose-soft)}
+.rv-paused{position:absolute;inset:0;margin:auto;width:4.2rem;height:4.2rem;border-radius:50%;z-index:4;background:rgba(246,241,230,.9);color:#5b1322;display:none;align-items:center;justify-content:center;pointer-events:none}
+.rv-paused svg{width:18px;height:18px;margin-left:4px}
+.rv-item.paused .rv-paused{display:flex}
+.rv-ui{position:fixed;top:calc(.7rem + env(safe-area-inset-top,0px));right:.8rem;z-index:310;display:flex;gap:.5rem}
+.rv-ui button,.rv-nav button{all:unset;box-sizing:border-box;cursor:pointer;width:2.75rem;height:2.75rem;border-radius:50%;background:rgba(20,8,6,.45);color:#fff;display:flex;align-items:center;justify-content:center;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.rv-ui button:focus-visible,.rv-nav button:focus-visible{outline:2px solid #fff}
+.rv-ui svg,.rv-nav svg{width:20px;height:20px}
+.rv-ui .on{display:none}.rv.sound .rv-ui .on{display:block}.rv.sound .rv-ui .off{display:none}
+.rv-nav{position:fixed;right:1.4rem;top:50%;transform:translateY(-50%);z-index:310;display:none;flex-direction:column;gap:.7rem}
+.rv-hint{position:fixed;left:50%;bottom:calc(6.5rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:310;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;background:rgba(20,8,6,.55);padding:.55rem .9rem;border-radius:99px;pointer-events:none;transition:opacity .6s ease}
+.rv-hint.gone{opacity:0}
+.rv-hint .k{display:none}
+@media (min-width:761px){
+  .rv-frame{aspect-ratio:var(--a,.5625);height:auto;width:min(92vw,calc(94dvh * var(--a,.5625)));border-radius:14px}
+  .rv-nav{display:flex}
+  .rv-hint .t{display:none}.rv-hint .k{display:inline}
+  .rv-n{top:1rem}
+  .rv-info{padding-left:1.4rem;padding-right:1.4rem}
+}
+html.rv-open,html.rv-open body{overflow:hidden}
+</style>
 </head>
 <body>
 
@@ -592,7 +651,7 @@ header.site .mark-white,header.site .wm-white{filter:brightness(0) invert(1)}
       <p class="caps"><a href="/">The Iris Gaze</a> · The work</p>
       <h1>Advertising</h1>
       <p class="lead">Spots, campaigns and brand films. One idea, made visible.</p>
-      <nav class="cat-chips" aria-label="Work by category"><a href="/work/advertising/" aria-current="page">Advertising <span>15</span></a><a href="/work/social/">Social <span>2</span></a><a href="/work/films/">Films <span>1</span></a><a href="/work/series/">Series <span>1</span></a><a href="/work/music-videos/">Music videos <span>1</span></a></nav>
+      <nav class="cat-chips" aria-label="Work by category"><a href="/work/advertising/" aria-current="page">Advertising <span>18</span></a><a href="/work/social/">Social <span>18</span></a><a href="/work/films/">Films <span>1</span></a><a href="/work/series/">Series <span>1</span></a><a href="/work/music-videos/">Music videos <span>1</span></a></nav>
     </div></section>
 
   <!-- WORK: each film plays inside its own television. One screen = The Spot, several = The Campaign -->
@@ -670,37 +729,37 @@ header.site .mark-white,header.site .wm-white{filter:brightness(0) invert(1)}
 
   <section class="tv-sec gen lite" id="ideas2-wrap" data-theme="light" style="--bgi:url(img/bg_unit.jpg)" data-top="#b7654b">
     <div class="scene"><div class="stage">
-      <div class="screen fit-cover" style="left:52.34%;top:21.38%;width:34.23%;height:32.24%;--r:1%/2%;-webkit-mask:url(img/mk/d_unit_0.png) center/100% 100% no-repeat;mask:url(img/mk/d_unit_0.png) center/100% 100% no-repeat" tabindex="0" role="button" aria-label="Play The idea machine" data-film="maquina_v4" data-title="The idea machine"><video src="films/maquina_v4.mp4" poster="media/maquina_v4.jpg" muted loop playsinline preload="none"></video><div class="play"><span>Play</span></div></div>
+      <div class="screen fit-cover" style="left:52.34%;top:21.38%;width:34.23%;height:32.24%;--r:1%/2%;-webkit-mask:url(img/mk/d_unit_0.png) center/100% 100% no-repeat;mask:url(img/mk/d_unit_0.png) center/100% 100% no-repeat" tabindex="0" role="button" aria-label="Play The idea machine" data-film="a_maquina" data-title="The idea machine"><video src="films/a_maquina.mp4" poster="media/a_maquina.jpg" muted loop playsinline preload="none"></video><div class="play"><span>Play</span></div></div>
     </div></div>
     <div class="tv-copy">
       <p class="caps tv-label">The campaign of ideas · 02</p>
       <h2>The idea machine</h2>
       <p class="tv-line">An idea, made real before it was finished.</p>
-      <button class="tv-btn" type="button" data-film="maquina_v4" data-title="The idea machine"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
+      <button class="tv-btn" type="button" data-film="a_maquina" data-title="The idea machine"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
     </div>
     <div class="mscene ink-dark" style="--mbg:url(img/m_unit.jpg)"><div class="mstage">
-      <div class="mscreen fit-cover" style="left:21.91%;top:28.91%;width:58.75%;height:20.31%;border-radius:1%/2%;-webkit-mask:url(img/mk/m_unit_0.png) center/100% 100% no-repeat;mask:url(img/mk/m_unit_0.png) center/100% 100% no-repeat" role="button" tabindex="0" aria-label="Play The idea machine" data-film="maquina_v4" data-title="The idea machine"><video src="films/maquina_v4.mp4" poster="media/maquina_v4.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="mscreen fit-cover" style="left:21.91%;top:28.91%;width:58.75%;height:20.31%;border-radius:1%/2%;-webkit-mask:url(img/mk/m_unit_0.png) center/100% 100% no-repeat;mask:url(img/mk/m_unit_0.png) center/100% 100% no-repeat" role="button" tabindex="0" aria-label="Play The idea machine" data-film="a_maquina" data-title="The idea machine"><video src="films/a_maquina.mp4" poster="media/a_maquina.jpg" muted loop playsinline preload="none"></video></div>
     </div>
       <div class="mtop"><p class="caps">The campaign of ideas · 02</p><h2>The idea machine</h2></div>
-      <button class="mbtn" type="button" data-film="maquina_v4" data-title="The idea machine"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
+      <button class="mbtn" type="button" data-film="a_maquina" data-title="The idea machine"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
     </div><!--/mscene-->
   </section>
 
   <section class="tv-sec gen lite flip" id="ideas3-wrap" data-theme="light" style="--bgi:url(img/bg_plinth_f.jpg)" data-top="#af7d69">
     <div class="scene"><div class="stage">
-      <div class="screen fit-cover" style="left:18.56%;top:38.82%;width:26.34%;height:25.07%;--r:2%/3%;-webkit-mask:url(img/mk/d_plinth_0_f.png) center/100% 100% no-repeat;mask:url(img/mk/d_plinth_0_f.png) center/100% 100% no-repeat" tabindex="0" role="button" aria-label="Play Saturnino draws the method" data-film="cartoon50" data-title="Saturnino draws the method"><video src="films/cartoon50.mp4" poster="media/cartoon50.jpg" muted loop playsinline preload="none"></video><div class="play"><span>Play</span></div></div>
+      <div class="screen fit-cover" style="left:18.56%;top:38.82%;width:26.34%;height:25.07%;--r:2%/3%;-webkit-mask:url(img/mk/d_plinth_0_f.png) center/100% 100% no-repeat;mask:url(img/mk/d_plinth_0_f.png) center/100% 100% no-repeat" tabindex="0" role="button" aria-label="Play Saturnino draws the method" data-film="a_saturnino" data-title="Saturnino draws the method"><video src="films/a_saturnino.mp4" poster="media/a_saturnino.jpg" muted loop playsinline preload="none"></video><div class="play"><span>Play</span></div></div>
     </div></div>
     <div class="tv-copy">
       <p class="caps tv-label">The campaign of ideas · 03</p>
       <h2>Saturnino draws the method</h2>
       <p class="tv-line">The method, drawn by hand.</p>
-      <button class="tv-btn" type="button" data-film="cartoon50" data-title="Saturnino draws the method"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
+      <button class="tv-btn" type="button" data-film="a_saturnino" data-title="Saturnino draws the method"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
     </div>
     <div class="mscene ink-dark" style="--mbg:url(img/m_plinth_f.jpg)"><div class="mstage">
-      <div class="mscreen fit-cover" style="left:23.55%;top:41.11%;width:56.32%;height:16.15%;border-radius:2%/3%;-webkit-mask:url(img/mk/m_plinth_0_f.png) center/100% 100% no-repeat;mask:url(img/mk/m_plinth_0_f.png) center/100% 100% no-repeat" role="button" tabindex="0" aria-label="Play Saturnino draws the method" data-film="cartoon50" data-title="Saturnino draws the method"><video src="films/cartoon50.mp4" poster="media/cartoon50.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="mscreen fit-cover" style="left:23.55%;top:41.11%;width:56.32%;height:16.15%;border-radius:2%/3%;-webkit-mask:url(img/mk/m_plinth_0_f.png) center/100% 100% no-repeat;mask:url(img/mk/m_plinth_0_f.png) center/100% 100% no-repeat" role="button" tabindex="0" aria-label="Play Saturnino draws the method" data-film="a_saturnino" data-title="Saturnino draws the method"><video src="films/a_saturnino.mp4" poster="media/a_saturnino.jpg" muted loop playsinline preload="none"></video></div>
     </div>
       <div class="mtop"><p class="caps">The campaign of ideas · 03</p><h2>Saturnino draws the method</h2></div>
-      <button class="mbtn" type="button" data-film="cartoon50" data-title="Saturnino draws the method"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
+      <button class="mbtn" type="button" data-film="a_saturnino" data-title="Saturnino draws the method"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>Play film</button>
     </div><!--/mscene-->
   </section>
 
@@ -871,6 +930,52 @@ header.site .mark-white,header.site .wm-white{filter:brightness(0) invert(1)}
     </div><!--/mscene-->
   </section>
   <!--/GEN-->
+
+  <!--REELS-->
+  <section id="all-reels" data-theme="light" style="--card:4/5">
+    <div class="rs-head">
+      <p class="caps">All advertising · 18 pieces</p>
+      <h3>Tap one. <em>Swipe up for the next.</em></h3>
+    </div>
+    <div class="rs-grid">
+      <button class="rs-card" type="button" data-reel="0" aria-label="Watch Claude Duet"><span class="rs-img"><img src="media/c_duet.jpg" alt="" loading="lazy" decoding="async"><span class="rs-p"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg></span></span><span class="rs-t">Claude Duet</span><span class="rs-c">The Spot · Anthropic (unofficial spec)</span></button>
+      <button class="rs-card" type="button" data-reel="1" aria-label="Watch The Roadster, 1977"><span class="rs-img"><img src="media/c_roadster.jpg" alt="" loading="lazy" decoding="async"><span class="rs-p"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg></span></span><span class="rs-t">The Roadster, 1977</span><span class="rs-c">The Spot · Tesla (unofficial spec)</span></button>
+      <button class="rs-card" type="button" data-reel="2" aria-label="Watch Breaking news"><span class="rs-img"><img src="media/c_ultimahora.jpg" alt="" loading="lazy" decoding="async"><span class="rs-p"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg></span></span><span class="rs-t">Breaking news</span><span class="rs-c">The Spot · Aether Labs</span></button>
+      <button class="rs-card" type="button" data-reel="3" aria-label="Watch Who do you talk to about your ideas?"><span class="rs-img"><img src="media/c_conquien.jpg" alt="" loading="lazy" decoding="async"><span class="rs-p"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg></span></span><span class="rs-t">Who do you talk to about your ideas?</span><span class="rs-c">The campaign of ideas · 01</span></button>
+      <button class="rs-card" type="button" data-reel="4" aria-label="Watch The idea machine"><span class="rs-img"><img src="media/c_maquina.jpg" alt="" loading="lazy" decoding="async"><span class="rs-p"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg></span></span><span class="rs-t">The idea machine</span><span class="rs-c">The campaign of ideas · 02</span></button>
+      <button class="rs-card" type="button" data-reel="5" aria-label="Watch Saturnino draws the method"><span class="rs-img"><img src="media/c_saturnino.jpg" alt="" loading="lazy" decoding="async"><span class="rs-p"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg></span></span><span class="rs-t">Saturnino draws the method</span><span class="rs-c">The campaign of ideas · 03</span></button>
+      <button class="rs-card" type="button" data-reel="6" aria-label="Watch You&#x27;re all AI specialists now"><span class="rs-img"><img src="media/c_especialistas.jpg" alt="" loading="lazy" decoding="async"><span class="rs-p"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg></span></span><span class="rs-t">You&#x27;re all AI specialists now</span><span class="rs-c">The Spot · Aether Labs</span></button>
+      <button class="rs-card" type="button" data-reel="7" aria-label="Watch Encarna"><span class="rs-img"><img src="media/c_encarna.jpg" alt="" loading="lazy" decoding="async"><span class="rs-p"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg></span></span><span class="rs-t">Encarna</span><span class="rs-c">The Spot · Aether Labs</span></button>
+      <button class="rs-card" type="button" data-reel="8" aria-label="Watch Robin"><span class="rs-img"><img src="media/c_robin.jpg" alt="" loading="lazy" decoding="async"><span class="rs-p"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg></span></span><span class="rs-t">Robin</span><span class="rs-c">The Spot · Aether Labs</span></button>
+      <button class="rs-card" type="button" data-reel="9" aria-label="Watch Aether, 1977"><span class="rs-img"><img src="media/c_aether1977.jpg" alt="" loading="lazy" decoding="async"><span class="rs-p"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg></span></span><span class="rs-t">Aether, 1977</span><span class="rs-c">Brand film · Aether Labs</span></button>
+      <button class="rs-card" type="button" data-reel="10" aria-label="Watch AI Partner"><span class="rs-img"><img src="media/c_aipartner.jpg" alt="" loading="lazy" decoding="async"><span class="rs-p"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg></span></span><span class="rs-t">AI Partner</span><span class="rs-c">The Spot · Aether Labs</span></button>
+      <button class="rs-card" type="button" data-reel="11" aria-label="Watch Aura × Opus"><span class="rs-img"><img src="media/c_auraopus.jpg" alt="" loading="lazy" decoding="async"><span class="rs-p"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg></span></span><span class="rs-t">Aura × Opus</span><span class="rs-c">The Spot · Aura Studio</span></button>
+      <button class="rs-card" type="button" data-reel="12" aria-label="Watch The signature"><span class="rs-img"><img src="media/c_kmeleon.jpg" alt="" loading="lazy" decoding="async"><span class="rs-p"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg></span></span><span class="rs-t">The signature</span><span class="rs-c">The Spot · Kmeleon</span></button>
+      <button class="rs-card" type="button" data-reel="13" aria-label="Watch Munch&#x27;s ASMR"><span class="rs-img"><img src="media/c_munchs.jpg" alt="" loading="lazy" decoding="async"><span class="rs-p"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg></span></span><span class="rs-t">Munch&#x27;s ASMR</span><span class="rs-c">The Spot · Food</span></button>
+      <button class="rs-card" type="button" data-reel="14" aria-label="Watch Casa Lumen"><span class="rs-img"><img src="media/c_casalumen.jpg" alt="" loading="lazy" decoding="async"><span class="rs-p"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg></span></span><span class="rs-t">Casa Lumen</span><span class="rs-c">Brand film · Architecture</span></button>
+      <button class="rs-card" type="button" data-reel="15" aria-label="Watch Spain, in light"><span class="rs-img"><img src="media/c_espana.jpg" alt="" loading="lazy" decoding="async"><span class="rs-p"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg></span></span><span class="rs-t">Spain, in light</span><span class="rs-c">Brand film</span></button>
+      <button class="rs-card" type="button" data-reel="16" aria-label="Watch The savannah"><span class="rs-img"><img src="media/c_sabana.jpg" alt="" loading="lazy" decoding="async"><span class="rs-p"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg></span></span><span class="rs-t">The savannah</span><span class="rs-c">Artiverse · Side B</span></button>
+      <button class="rs-card" type="button" data-reel="17" aria-label="Watch The western"><span class="rs-img"><img src="media/c_western.jpg" alt="" loading="lazy" decoding="async"><span class="rs-p"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg></span></span><span class="rs-t">The western</span><span class="rs-c">Artiverse · Side B</span></button>
+    </div>
+  </section>
+
+  <div class="rv" id="rv" hidden role="dialog" aria-modal="true" aria-label="All advertising">
+    <div class="rv-feed" id="rvFeed"></div>
+    <div class="rv-ui">
+      <button type="button" id="rvSnd" aria-label="Sound on or off"><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 8.5a5 5 0 0 1 0 7M19.5 6a8.5 8.5 0 0 1 0 12"/></svg></button>
+      <button type="button" id="rvX" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    </div>
+    <div class="rv-nav">
+      <button type="button" id="rvUp" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+      <button type="button" id="rvDn" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+    </div>
+    <div class="rv-hint" id="rvHint"><span class="t">Swipe up for the next</span><span class="k">Scroll or press ↓ for the next</span></div>
+  </div>
+  <script>window.REELS=[{"s": "duet", "v": "films/duet_yes_v36.mp4", "p": "media/duet_yes.jpg", "t": "Claude Duet", "l": "The Spot · Anthropic (unofficial spec)", "d": "The office that learned to say yes.", "a": 0.8}, {"s": "roadster", "v": "films/tesla_tele.mp4", "p": "media/tesla_tele.jpg", "t": "The Roadster, 1977", "l": "The Spot · Tesla (unofficial spec)", "d": "A car that didn't exist yet, sold on 70s television.", "a": 1.3333}, {"s": "ultimahora", "v": "films/a_ultimahora.mp4", "p": "media/a_ultimahora.jpg", "t": "Breaking news", "l": "The Spot · Aether Labs", "d": "The news bulletin that announces your AI partner.", "a": 1.3333}, {"s": "conquien", "v": "films/conquien.mp4", "p": "media/conquien.jpg", "t": "Who do you talk to about your ideas?", "l": "The campaign of ideas · 01", "d": "Aether Labs, on the people who listen.", "a": 1.7778}, {"s": "maquina", "v": "films/a_maquina.mp4", "p": "media/a_maquina.jpg", "t": "The idea machine", "l": "The campaign of ideas · 02", "d": "An idea, made real before it was finished.", "a": 1.7778}, {"s": "saturnino", "v": "films/a_saturnino.mp4", "p": "media/a_saturnino.jpg", "t": "Saturnino draws the method", "l": "The campaign of ideas · 03", "d": "The method, drawn by hand.", "a": 1.7729}, {"s": "especialistas", "v": "films/a_especialistas.mp4", "p": "media/a_especialistas.jpg", "t": "You're all AI specialists now", "l": "The Spot · Aether Labs", "d": "A course, the diplomas and the people who took it.", "a": 1.7778}, {"s": "encarna", "v": "films/encarna.mp4", "p": "media/encarna.jpg", "t": "Encarna", "l": "The Spot · Aether Labs", "d": "The receptionist who picks up every call.", "a": 1.7778}, {"s": "robin", "v": "films/robin.mp4", "p": "media/robin.jpg", "t": "Robin", "l": "The Spot · Aether Labs", "d": "Robin reads your website so you don't have to.", "a": 0.5625}, {"s": "aether1977", "v": "films/aether1977.mp4", "p": "media/aether1977.jpg", "t": "Aether, 1977", "l": "Brand film · Aether Labs", "d": "The studio, as if it had opened in 1977.", "a": 1.3333}, {"s": "aipartner", "v": "films/aipartner.mp4", "p": "media/aipartner.jpg", "t": "AI Partner", "l": "The Spot · Aether Labs", "d": "Someone in charge of your AI, every single day.", "a": 1.3333}, {"s": "auraopus", "v": "films/higgsopus.mp4", "p": "media/higgsopus.jpg", "t": "Aura × Opus", "l": "The Spot · Aura Studio", "d": "Our answer to Higgsfield: Aura, driven by Claude Opus.", "a": 1.7778}, {"s": "kmeleon", "v": "films/kmeleon.mp4", "p": "media/kmeleon.jpg", "t": "The signature", "l": "The Spot · Kmeleon", "d": "One signature. The whole story in a single cut.", "a": 0.7988}, {"s": "munchs", "v": "films/munchs_v5.mp4", "p": "media/munchs_v5.jpg", "t": "Munch's ASMR", "l": "The Spot · Food", "d": "Close enough to hear it.", "a": 1.7778}, {"s": "casalumen", "v": "films/casalumen.mp4", "p": "media/casalumen.jpg", "t": "Casa Lumen", "l": "Brand film · Architecture", "d": "A house told through its light.", "a": 1.7778}, {"s": "espana", "v": "films/espana_luz.mp4", "p": "media/espana_luz.jpg", "t": "Spain, in light", "l": "Brand film", "d": "A country seen from above, one light at a time.", "a": 1.7647}, {"s": "sabana", "v": "films/artiv_sabana.mp4", "p": "media/artiv_sabana.jpg", "t": "The savannah", "l": "Artiverse · Side B", "d": "A manager hunts a gig; the theatre runs away.", "a": 0.5625}, {"s": "western", "v": "films/artiv_western.mp4", "p": "media/artiv_western.jpg", "t": "The western", "l": "Artiverse · Side B", "d": "Wanted: a band. Won by drawing Artiverse.", "a": 0.5625}];</script>
+  <!--/REELS-->
+
+
+  
 
   <dialog id="tvDlg" aria-label="Film">
     <div class="tv-bar"><span id="tvDlgT"></span><button type="button" id="tvDlgX">Close</button></div>
@@ -1227,6 +1332,102 @@ header.site .mark-white,header.site .wm-white{filter:brightness(0) invert(1)}
   // the hero film only runs while the hero is on screen
   var hv=document.querySelector('.banner.hero video');
   if(hv){ new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var p=hv.play(); if(p&&p.catch)p.catch(function(){}); } else hv.pause(); }); },{threshold:0}).observe(hv); }
+})();
+</script>
+<script>/*REELSJS*/
+(function(){
+  var R = window.REELS || [], rv = document.getElementById('rv'), feed = document.getElementById('rvFeed');
+  if(!rv || !R.length) return;
+  var PLAY = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>';
+  var items = [], cur = -1, built = false, io = null, pushed = false, raf = 0;
+  /* ONE video element travels from item to item: once a tap unlocks sound on iOS,
+     the next reels keep it, and only one film is ever decoded (Safari memory). */
+  var v = document.createElement('video');
+  v.setAttribute('playsinline',''); v.playsInline = true; v.loop = true; v.preload = 'auto'; v.muted = true;
+  function build(){
+    if(built) return; built = true;
+    R.forEach(function(r, i){
+      var it = document.createElement('div'); it.className = 'rv-item'; it.dataset.i = i;
+      it.innerHTML = '<div class="rv-frame"><img src="'+r.p+'" alt="" decoding="async"'+(i>2?' loading="lazy"':'')+'>'+
+        '<div class="rv-paused">'+PLAY+'</div><div class="rv-bar"><i></i></div>'+
+        '<span class="rv-n">'+String(i+1).padStart(2,'0')+' / '+String(R.length).padStart(2,'0')+'</span>'+
+        '<div class="rv-info"><p class="caps"></p><h4></h4><p class="d"></p></div></div>';
+      var fr0 = it.querySelector('.rv-frame'); fr0.style.setProperty('--a', r.a || .5625); if((r.a||0) > 1) fr0.classList.add('wide');
+      it.querySelector('.caps').textContent = r.l; it.querySelector('h4').textContent = r.t; it.querySelector('.d').textContent = r.d;
+      it.querySelector('.rv-frame').addEventListener('click', function(){
+        if(+it.dataset.i !== cur) return;
+        if(v.paused){ v.play().catch(function(){}); it.classList.remove('paused'); }
+        else { v.pause(); it.classList.add('paused'); }
+      });
+      feed.appendChild(it); items.push(it);
+    });
+    io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting && e.intersectionRatio > .6) activate(+e.target.dataset.i); });
+    }, {root: feed, threshold: [.6]});
+    items.forEach(function(it){ io.observe(it); });
+  }
+  function tick(){
+    if(cur >= 0 && v.duration){ var b = items[cur].querySelector('.rv-bar i'); b.style.width = (100*v.currentTime/v.duration)+'%'; }
+    raf = requestAnimationFrame(tick);
+  }
+  function activate(i){
+    if(i === cur || i < 0 || i >= R.length) return;
+    if(cur >= 0) items[cur].classList.remove('paused');
+    cur = i;
+    var fr = items[i].querySelector('.rv-frame');
+    v.pause(); fr.appendChild(v);
+    v.src = R[i].v; v.currentTime = 0;
+    v.onloadedmetadata = function(){ if(v.videoWidth > v.videoHeight) fr.classList.add('wide'); };
+    v.play().catch(function(){ v.muted = true; rv.classList.remove('sound'); v.play().catch(function(){}); });
+    if(history.replaceState && pushed) history.replaceState({rv:1}, '', '#'+R[i].s);
+  }
+  function open(i, withSound){
+    build();
+    rv.hidden = false; document.documentElement.classList.add('rv-open');
+    document.querySelectorAll('#top video').forEach(function(x){ try{ x.pause(); }catch(e){} });
+    if(withSound){ v.muted = false; rv.classList.add('sound'); }
+    feed.scrollTop = i * feed.clientHeight; cur = -1; activate(i);
+    if(!pushed){ history.pushState({rv:1}, '', '#'+R[i].s); pushed = true; }
+    cancelAnimationFrame(raf); raf = requestAnimationFrame(tick);
+    var h = document.getElementById('rvHint'); h.classList.remove('gone'); setTimeout(function(){ h.classList.add('gone'); }, 2600);
+    document.getElementById('rvX').focus({preventScroll:true});
+  }
+  function close(fromPop){
+    if(rv.hidden) return;
+    v.pause(); v.removeAttribute('src'); v.load(); cur = -1;
+    cancelAnimationFrame(raf);
+    rv.hidden = true; document.documentElement.classList.remove('rv-open');
+    if(pushed && !fromPop){ pushed = false; history.back(); } else pushed = false;
+  }
+  function go(d){ var n = Math.max(0, Math.min(R.length-1, (cur < 0 ? 0 : cur) + d)); feed.scrollTo({top: n*feed.clientHeight, behavior:'smooth'}); }
+  document.getElementById('rvX').addEventListener('click', function(){ close(false); });
+  document.getElementById('rvUp').addEventListener('click', function(){ go(-1); });
+  document.getElementById('rvDn').addEventListener('click', function(){ go(1); });
+  document.getElementById('rvSnd').addEventListener('click', function(){
+    v.muted = !v.muted; rv.classList.toggle('sound', !v.muted); if(v.paused) v.play().catch(function(){});
+  });
+  window.addEventListener('popstate', function(){ if(!rv.hidden) close(true); });
+  document.addEventListener('keydown', function(e){
+    if(rv.hidden) return;
+    if(e.key === 'Escape'){ e.preventDefault(); close(false); }
+    else if(e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === 'j'){ e.preventDefault(); go(1); }
+    else if(e.key === 'ArrowUp' || e.key === 'PageUp' || e.key === 'k'){ e.preventDefault(); go(-1); }
+    else if(e.key === 'm'){ document.getElementById('rvSnd').click(); }
+  });
+  window.addEventListener('resize', function(){ if(!rv.hidden && cur >= 0) feed.scrollTop = cur * feed.clientHeight; });
+  document.querySelectorAll('[data-reel]').forEach(function(b){
+    b.addEventListener('click', function(){ open(+b.dataset.reel, true); });
+  });
+  /* the banners' "Play film" buttons open the feed too (the screens keep playing inline) */
+  var idx = {}; R.forEach(function(r, i){ idx[r.s] = i; });
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('.tv-btn[data-film],.mbtn[data-film]');
+    if(!b || !(b.getAttribute('data-film') in idx)) return;
+    e.preventDefault(); e.stopPropagation(); open(idx[b.getAttribute('data-film')], true);
+  }, true);
+  /* deep link: /work/social/#tobogan opens that reel (muted until a tap) */
+  var h0 = location.hash.slice(1);
+  if(h0 in idx){ history.replaceState(null, '', location.pathname); open(idx[h0], false); }
 })();
 </script>
 </body>
