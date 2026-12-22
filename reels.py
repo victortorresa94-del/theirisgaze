@@ -45,7 +45,7 @@ ADVERTISING = [
     ("aipartner", "films/aipartner.mp4", "media/aipartner.jpg", "AI Partner", "The Spot · Aether Labs", "Someone in charge of your AI, every single day."),
     ("auraopus", "films/higgsopus.mp4", "media/higgsopus.jpg", "Aura × Opus", "The Spot · Aura Studio", "Our answer to Higgsfield: Aura, driven by Claude Opus."),
     ("kmeleon", "films/kmeleon.mp4", "media/kmeleon.jpg", "The signature", "The Spot · Kmeleon", "One signature. The whole story in a single cut."),
-    ("munchs", "films/munchs_v5.mp4", "media/munchs_v5.jpg", "Munch's ASMR", "The Spot · Food", "Close enough to hear it."),
+    ("munchs", "films/munchs_v8.mp4", "media/munchs_v8.jpg", "Munch's ASMR", "The Spot · Food", "Close enough to hear it."),
     ("casalumen", "films/casalumen.mp4", "media/casalumen.jpg", "Casa Lumen", "Brand film · Architecture", "A house told through its light."),
     ("espana", "films/espana_luz.mp4", "media/espana_luz.jpg", "Spain, in light", "Brand film", "A country seen from above, one light at a time."),
     ("sabana", "films/artiv_sabana.mp4", "media/artiv_sabana.jpg", "The savannah", "Artiverse · Side B", "A manager hunts a gig; the theatre runs away."),
